@@ -1,0 +1,33 @@
+{
+  "name": "@dwk/anglesite",
+  "type": "module",
+  "version": "0.9.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "ai-setup": "tsx scripts/setup.ts",
+    "ai-check": "tsx scripts/check-prereqs.ts",
+    "ai-cleanup": "tsx scripts/cleanup.ts"
+  },
+  "dependencies": {
+    "@astrojs/markdoc": "0.14.0",
+    "@astrojs/react": "4.2.1",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "3.3.1",
+    "@keystatic/astro": "5.0.6",
+    "@keystatic/core": "0.5.47",
+    "astro": "5.16.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "consola": "^3.4.0",
+    "execa": "^9.5.0",
+    "tsx": "^4.19.0",
+    "wrangler": "4.14.0"
+  }
+}

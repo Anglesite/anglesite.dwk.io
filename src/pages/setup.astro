@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Setup — Anglesite"
+  description="How to install and run Anglesite, the AI-powered webmaster. Requires Claude Code on macOS."
+>
+  <h1>Getting started</h1>
+
+  <p>Anglesite runs inside <a href="https://claude.ai/code">Claude Code</a> as a plugin. Here's how to set it up.</p>
+
+  <h2>Prerequisites</h2>
+
+  <ul>
+    <li><strong>macOS</strong> — Anglesite currently supports macOS only (Windows and Linux support is planned)</li>
+    <li><strong>Claude Code</strong> — Install from <a href="https://claude.ai/code">claude.ai/code</a></li>
+    <li>A Claude subscription (Pro, Team, or Enterprise) for Claude Code access</li>
+  </ul>
+
+  <h2>Install the plugin</h2>
+
+  <p>Open Claude Code and run:</p>
+
+  <pre><code>/install-plugin https://github.com/Anglesite/anglesite</code></pre>
+
+  <h2>Create your website</h2>
+
+  <p>Create a new directory for your site, open it in Claude Code, and run:</p>
+
+  <pre><code>/anglesite:start</code></pre>
+
+  <p>The AI webmaster will walk you through everything:</p>
+
+  <ol>
+    <li>Describe your website — business, personal, blog, portfolio</li>
+    <li>Design it together — colors, typography, layout, pages</li>
+    <li>Preview it locally — runs securely on your computer with HTTPS</li>
+    <li>Go live — publish to the web with free hosting</li>
+  </ol>
+
+  <h2>After setup</h2>
+
+  <p>Once your site is running, you can:</p>
+
+  <ul>
+    <li><strong><code>/anglesite:deploy</code></strong> — Publish to the web (walks you through hosting and domain setup)</li>
+    <li><strong><code>/anglesite:design-interview</code></strong> — Redesign your site's visual identity</li>
+    <li><strong><code>/anglesite:new-page</code></strong> — Add a new page with SEO and accessibility built in</li>
+    <li><strong><code>/anglesite:check</code></strong> — Full health audit: build, privacy, security, accessibility</li>
+    <li><strong><code>/anglesite:fix</code></strong> — Diagnose and fix common problems</li>
+  </ul>
+
+  <h2>Need help?</h2>
+
+  <p>File an issue on <a href="https://github.com/Anglesite/anglesite/issues">GitHub</a>. That's where bugs, feature requests, and questions all live.</p>
+</BaseLayout>

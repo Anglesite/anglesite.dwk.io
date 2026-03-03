@@ -1,0 +1,6 @@
+SITE_TYPE=business
+OWNER_NAME=DWK
+SITE_NAME=Anglesite
+BUSINESS_TYPE=service
+DEV_HOSTNAME=anglesite.dwk.io.local
+AI_MODEL=Claude Opus 4.6
