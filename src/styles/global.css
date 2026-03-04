@@ -139,11 +139,18 @@ header {
 }
 
 header .site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
   text-decoration: none;
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-text);
+}
+
+header .logo {
+  flex-shrink: 0;
 }
 
 nav ul {
