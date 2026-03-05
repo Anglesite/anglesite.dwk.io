@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Release Notes — Anglesite"
+  description="What's new in Anglesite. User-friendly release notes for every version."
+>
+  <h1>Release notes</h1>
+
+  <p>What's new, what's changed, and what's gone — in plain English.</p>
+
+  <section class="release">
+    <h2>Version 0.9.14 <span class="release-date">March 4, 2026</span></h2>
+    <p>Five more import platforms and better guidance for every migration.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>5 more import platforms</strong> — Webflow, GoDaddy Website Builder, Carrd, Micro.blog, and WriteFreely/Write.as now supported, bringing the total to 25+ platforms.</li>
+      <li><strong>Calendly integration</strong> — Documentation for adding Calendly scheduling to your site as an alternative to Cal.com.</li>
+      <li><strong>Import quality principles</strong> — 9 universal rules the AI follows during every import: content accuracy, local images, provenance tracking, no third-party embeds, and more.</li>
+    </ul>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Shared import guidance</strong> — Common migration patterns (HTML-to-Markdown, image CDN handling, pagination, redirects) are now documented once and referenced across all 25 platform guides. Less duplication, more consistency.</li>
+      <li><strong>Clearer expectations</strong> — After an import, the AI now tells you that design tweaks come next — so you know the migration isn't the final step.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.9.13 <span class="release-date">March 4, 2026</span></h2>
+    <p>Import your existing site, send newsletters, and understand why every technical choice was made.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Import your existing website</strong> — The new <code>/import</code> command migrates content from 25+ platforms including WordPress, Squarespace, Wix, Ghost, Medium, Substack, Shopify, Weebly, and 10 static site generators. Blog posts, images, and pages come over with redirect mappings so you don't lose search traffic.</li>
+      <li><strong>Newsletter integration</strong> — Use Ghost as a headless newsletter backend or Buttondown as a lightweight alternative. Write posts in Keystatic, then push them to subscribers via email.</li>
+      <li><strong>Transparent decisions</strong> — 12 architectural decision records explain why Anglesite uses Astro, Cloudflare, vanilla CSS, system fonts, and every other technical choice. Each one documents the tradeoffs so you can change anything with full context.</li>
+    </ul>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Plugin best practices</strong> — Skill permissions moved to per-skill frontmatter. A deploy hook now blocks publishing if the security scan fails.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.9.11 <span class="release-date">March 3, 2026</span></h2>
+    <p>Smoother setup, fewer surprises, and the option to let the AI make all the design choices for you.</p>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Questions first, actions later</strong> — The AI now asks all its questions before doing anything, so you're never surprised by a permission prompt you don't understand.</li>
+      <li><strong>"Design it for me" option</strong> — If you don't want to make design decisions, tell the AI to pick for you. It'll choose something appropriate for your site type.</li>
+      <li><strong>Deploy fixes</strong> — First-time deploys now create the Cloudflare project automatically instead of failing. Domain setup authentication issues resolved.</li>
+      <li><strong>Cleaner caches</strong> — Stale build artifacts from previous projects are cleared automatically so you don't see someone else's site in your preview.</li>
+      <li><strong>Dev toolbar hidden</strong> — The Astro developer toolbar no longer appears in your preview. One less confusing thing on screen.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Standalone <code>/setup</code> command — Consolidated into <code>/start</code>, which now handles first-run setup automatically.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.9.1 <span class="release-date">March 3, 2026</span></h2>
+    <p>Plugin distribution fixes, inclusive site types, and a version stamp on every page.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Generator meta tag</strong> — Every page now includes the Anglesite version, AI model, and Astro version. Useful for debugging and knowing exactly what built your site.</li>
+      <li><strong>GitHub plugin install</strong> — Added marketplace.json so the plugin can be installed directly from GitHub in Claude Code.</li>
+    </ul>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>All site types, not just business</strong> — Portfolios, personal sites, blogs, nonprofits, and more are now first-class citizens alongside small business sites.</li>
+      <li><strong>TypeScript setup scripts</strong> — Internal scripts converted from shell to TypeScript for better error handling and cross-platform support.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.9.0 <span class="release-date">March 3, 2026</span></h2>
+    <p>First public pre-release. Anglesite ships as a Claude Code plugin with everything you need to build, design, and publish a website.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>9 slash commands</strong> — <code>/start</code>, <code>/deploy</code>, <code>/design-interview</code>, <code>/check</code>, <code>/fix</code>, <code>/update</code>, <code>/new-page</code>, <code>/setup</code>, and <code>/domain</code> give you a full webmaster toolkit.</li>
+      <li><strong>56 business types</strong> — Tell the AI what kind of site you need and it tailors the structure, content prompts, and structured data to match.</li>
+      <li><strong>Astro 5 + Keystatic CMS</strong> — Your site is built on a modern static site generator with a visual content editor for writing blog posts.</li>
+      <li><strong>Local HTTPS</strong> — Preview your site securely on your own machine with a custom hostname, powered by mkcert.</li>
+      <li><strong>One-command deploy</strong> — Publish to Cloudflare Pages with a built-in privacy and security scan that runs before every deploy.</li>
+      <li><strong>DNS management</strong> — Set up email forwarding, verify your Bluesky handle, add Google site verification — all through the AI, no dashboard needed.</li>
+      <li><strong>Design system</strong> — Colors, typography, and layout tokens generated from a design interview, with per-industry guidance so your bakery doesn't look like a law firm.</li>
+      <li><strong>IndieWeb support</strong> — Microformats (h-card, h-entry, h-feed), Webmention, and RSS built in. Your site is a citizen of the open web from day one.</li>
+      <li><strong>Token efficiency</strong> — A built-in calculator helps the AI use your Claude subscription efficiently, so you get more done per conversation.</li>
+      <li><strong>Dual license</strong> — Code is ISC licensed (do what you want). Content templates are CC BY 4.0 (use freely, give credit).</li>
+    </ul>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Plugin format</strong> — Anglesite installs as a Claude Code plugin instead of requiring a separate project clone.</li>
+      <li><strong>All DNS through the API</strong> — No more switching to the Cloudflare dashboard for DNS records. The AI handles it directly.</li>
+      <li><strong>Plain-English health checks</strong> — <code>/check</code> reports problems in language anyone can understand, not developer jargon.</li>
+      <li><strong>Silent git</strong> — The AI manages version control behind the scenes. You never need to think about commits or branches.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Customer management feature (not a core webmaster task)</li>
+      <li>iCloud sync workarounds (no longer needed)</li>
+      <li>Separate AI model configuration files (consolidated into one guide)</li>
+    </ul>
+  </section>
+</BaseLayout>

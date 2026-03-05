@@ -278,6 +278,49 @@ footer a:hover {
   color: var(--color-primary);
 }
 
+/* Releases */
+.release {
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.release:last-child {
+  border-bottom: none;
+}
+
+.release h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.release-date {
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.release h3 {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+  margin-top: var(--space-lg);
+}
+
+.release ul {
+  padding-left: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.release li {
+  margin-bottom: var(--space-sm);
+  line-height: 1.5;
+}
+
+.release li strong {
+  color: var(--color-text);
+}
+
 /* Blog */
 .post-list {
   list-style: none;

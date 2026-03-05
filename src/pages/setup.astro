@@ -14,7 +14,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <ul>
     <li><strong>macOS</strong> — Anglesite currently supports macOS only (Windows and Linux support is planned)</li>
-    <li><strong>Claude Code</strong> — Install from <a href="https://claude.ai/code">claude.ai/code</a></li>
+    <li><strong>Claude Code</strong> — Install from <a href="https://claude.ai/code">claude.ai/code</a>. Support for all top large language models is also planned, including local models.</li>
     <li>A Claude subscription (Pro, Team, or Enterprise) for Claude Code access</li>
   </ul>
 
@@ -48,14 +48,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <h2>After setup</h2>
 
-  <p>Once your site is running, you can:</p>
+  <p>Once your site is running, you have 9 commands at your disposal:</p>
 
   <ul>
-    <li><strong><code>/anglesite:deploy</code></strong> — Publish to the web (walks you through hosting and domain setup)</li>
+    <li><strong><code>/anglesite:start</code></strong> — Create a new website from scratch</li>
+    <li><strong><code>/anglesite:deploy</code></strong> — Publish to the web with a security scan before every deploy</li>
     <li><strong><code>/anglesite:design-interview</code></strong> — Redesign your site's visual identity</li>
     <li><strong><code>/anglesite:new-page</code></strong> — Add a new page with SEO and accessibility built in</li>
     <li><strong><code>/anglesite:check</code></strong> — Full health audit: build, privacy, security, accessibility</li>
     <li><strong><code>/anglesite:fix</code></strong> — Diagnose and fix common problems</li>
+    <li><strong><code>/anglesite:update</code></strong> — Update dependencies safely</li>
+    <li><strong><code>/anglesite:domain</code></strong> — Manage DNS: email forwarding, Bluesky handle, Google verification</li>
+    <li><strong><code>/anglesite:import</code></strong> — Migrate content from WordPress, Squarespace, Wix, and 20+ other platforms</li>
   </ul>
 
   <h2>Need help?</h2>

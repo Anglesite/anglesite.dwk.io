@@ -7,7 +7,7 @@ const jsonLd = {
   name: "Anglesite",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "macOS",
-  description: "An AI-powered webmaster that helps anyone build their indie web or small business website.",
+  description: "An AI-powered webmaster that helps anyone build a website they own.",
   url: "https://anglesite.dwk.io",
   offers: {
     "@type": "Offer",
@@ -19,7 +19,7 @@ const jsonLd = {
 
 <BaseLayout
   title="Anglesite — Your AI Webmaster"
-  description="An AI-powered webmaster that helps anyone build their indie web or small business website. Free, open source, and yours to keep."
+  description="An AI-powered webmaster that helps anyone build a website they own. Free, open source, and yours to keep."
   jsonLd={jsonLd}
 >
   <section class="hero">
@@ -39,7 +39,7 @@ const jsonLd = {
       </div>
       <div class="step">
         <h3>Design together</h3>
-        <p>Pick colors, set the mood, choose what pages matter. The AI builds it while you watch.</p>
+        <p>Pick colors, set the mood, choose what pages matter — or say "design it for me" and the AI picks for you.</p>
       </div>
       <div class="step">
         <h3>Go live</h3>
@@ -68,12 +68,20 @@ const jsonLd = {
         <p>Microformats, RSS feeds, semantic HTML, rel="me" links. Your site is a first-class citizen of the open web.</p>
       </div>
       <div class="card">
-        <h3>Small business ready</h3>
-        <p>Industry-specific guidance for 60+ business types. Hours, maps, booking links, structured data — handled.</p>
+        <h3>Import your old site</h3>
+        <p>Migrate from WordPress, Squarespace, Wix, and 20+ other platforms. Posts, images, and redirects come with you.</p>
+      </div>
+      <div class="card">
+        <h3>56 site types</h3>
+        <p>Industry-specific guidance for businesses, portfolios, nonprofits, and more. Hours, maps, booking links, DNS, email — handled.</p>
+      </div>
+      <div class="card">
+        <h3>Newsletter ready</h3>
+        <p>Send posts to subscribers via Ghost or Buttondown. Write in Keystatic, deliver by email — no separate tool needed.</p>
       </div>
       <div class="card">
         <h3>Open source</h3>
-        <p>ISC licensed. Read the code, fork it, contribute. Built in the open on GitHub.</p>
+        <p>Code is ISC licensed, content templates are CC BY 4.0. Read the code, fork it, contribute. Built in the open on GitHub.</p>
       </div>
     </div>
   </section>
@@ -83,8 +91,8 @@ const jsonLd = {
     <p>Anyone who wants a website without the usual tradeoffs.</p>
     <div class="feature-grid">
       <div class="card">
-        <h3>Small business owners</h3>
-        <p>Get a professional website without paying a web agency or learning to code. Your bakery, your studio, your practice — online in minutes.</p>
+        <h3>Website owners</h3>
+        <p>Get a professional website without paying a web agency or learning to code. Your business, your art, your nonprofit — online in minutes.</p>
       </div>
       <div class="card">
         <h3>Indie web builders</h3>
@@ -92,7 +100,7 @@ const jsonLd = {
       </div>
       <div class="card">
         <h3>Developers</h3>
-        <p>An Astro project with sane defaults, good structure, and zero lock-in. Use it as a starter, extend it, make it yours.</p>
+        <p>An Astro project with sane defaults, good structure, and zero lock-in. Use it as a starter, extend it, fork it, make it yours.</p>
       </div>
     </div>
   </section>
@@ -101,5 +109,6 @@ const jsonLd = {
     <h2>Ready to build?</h2>
     <p>Anglesite runs inside Claude Code. Install it and type <code>/anglesite:start</code>.</p>
     <a href="/setup" class="btn btn-primary" style="margin-top: var(--space-md);">Setup guide</a>
+    <p style="margin-top: var(--space-lg); color: var(--color-muted);">Already have a site on WordPress, Squarespace, or Wix? Use <code>/anglesite:import</code> to bring it with you.</p>
   </section>
 </BaseLayout>

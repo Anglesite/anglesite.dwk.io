@@ -24,7 +24,8 @@ System fonts only (no external font loading).
 
 - `/` — Marketing home page: hero, how-it-works steps, feature grid, audience cards, CTA
 - `/about` — Product philosophy, what makes it different, open source, who built it
-- `/setup` — Installation, prerequisites, usage, available commands, support link
+- `/setup` — Installation, prerequisites, usage, all 9 commands, support link
+- `/releases` — User-friendly release notes generated from the CHANGELOG
 - GitHub (external link) — Source code, issues, contributions
 
 Blog infrastructure (content collections, Keystatic CMS, RSS feed) is scaffolded but not active. Can be enabled later.
@@ -32,3 +33,33 @@ Blog infrastructure (content collections, Keystatic CMS, RSS feed) is scaffolded
 ## Output
 
 `static` mode in Astro config. All pages pre-rendered at build time. Keystatic integration runs server-side in dev mode only.
+
+## Keeping in sync with the Anglesite plugin
+
+This marketing site tracks the Anglesite plugin at `/Users/dwk/Developer/github.com/anglesite/`. When a new plugin version is released, update this site:
+
+### What to check
+
+| Plugin change | Marketing site update |
+|---|---|
+| New or removed skill | `setup.astro` command list, `index.astro` feature cards |
+| New platform support (import, etc.) | `index.astro` cards, `about.astro` differentiators |
+| Business/site type count changed | `index.astro` ("56 site types"), `about.astro` ("56 site types") |
+| Version bump with CHANGELOG entry | `releases.astro` — add a new `<section class="release">` block |
+| License change | `index.astro`, `about.astro`, `releases.astro` |
+| Breaking change or renamed command | `setup.astro` command list, relevant feature cards |
+
+### How to update release notes
+
+1. Read the plugin's `CHANGELOG.md` and `git log` since the last release
+2. Add a new `<section class="release">` block at the top of `releases.astro`
+3. Rewrite each entry in plain English — no developer jargon
+4. Group entries as **New**, **Improved**, and **Removed**
+5. Update `index.astro` and `about.astro` if any headline features changed
+
+### Sources of truth
+
+- **Plugin version**: `package.json` in the plugin repo (`/Users/dwk/Developer/github.com/anglesite/`)
+- **CHANGELOG**: `CHANGELOG.md` in the plugin repo (may lag behind git history)
+- **Git history**: `git log --oneline` in the plugin repo (always up to date)
+- **Marketing site version**: `package.json` in this repo (tracks the site, not the plugin)
