@@ -6,7 +6,7 @@ const jsonLd = {
   "@type": "SoftwareApplication",
   name: "Anglesite",
   applicationCategory: "DeveloperApplication",
-  operatingSystem: "macOS",
+  operatingSystem: "macOS, Linux, Windows",
   description: "An AI-powered webmaster that helps anyone build a website they own.",
   url: "https://anglesite.dwk.io",
   offers: {
@@ -81,7 +81,11 @@ const jsonLd = {
       </div>
       <div class="card">
         <h3>Works with your AI tool</h3>
-        <p>Built for Claude Code, but generates instructions for Codex, Cursor, Copilot, Gemini CLI, and 20+ other coding assistants.</p>
+        <p>Use Cursor, Copilot, Codex, Gemini CLI, Claude Code, or any agent. <code>npx anglesite init</code> gets you started from any terminal.</p>
+      </div>
+      <div class="card">
+        <h3>macOS, Linux, and Windows</h3>
+        <p>Runs everywhere. Cross-platform setup, local HTTPS, and build scripts work natively on every OS.</p>
       </div>
       <div class="card">
         <h3>Open source</h3>
@@ -111,7 +115,8 @@ const jsonLd = {
 
   <section class="section" style="text-align: center;">
     <h2>Ready to build?</h2>
-    <p>Anglesite runs inside Claude Code — and works with Codex, Cursor, Copilot, and more. Install it and type <code>/anglesite:start</code>.</p>
+    <p>One command gets you started from any terminal. Works with every major AI coding tool on macOS, Linux, and Windows.</p>
+    <pre style="display: inline-block; text-align: left; margin-top: var(--space-md);"><code>npx anglesite init</code></pre>
     <a href="/setup" class="btn btn-primary" style="margin-top: var(--space-md);">Setup guide</a>
     <p style="margin-top: var(--space-lg); color: var(--color-muted);">Already have a site on WordPress, Squarespace, or Wix? Use <code>/anglesite:import</code> to bring it with you.</p>
   </section>

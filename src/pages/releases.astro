@@ -11,6 +11,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <p>What's new, what's changed, and what's gone — in plain English.</p>
 
   <section class="release">
+    <h2>Version 0.11.0 <span class="release-date">March 4, 2026</span></h2>
+    <p>Runs on macOS, Linux, and Windows. Create a site without the Claude Code plugin.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Works on macOS, Linux, and Windows</strong> — A new cross-platform layer handles OS differences automatically. Local HTTPS, setup scripts, cleanup, and prerequisite checks all work natively on every platform. No more "macOS only."</li>
+      <li><strong><code>npx anglesite init</code></strong> — Create a new Anglesite site from any terminal, without installing the Claude Code plugin. Works with any AI coding tool — open the generated project in Cursor, Copilot, Codex, or whatever you prefer.</li>
+      <li><strong>Portable workflow docs</strong> — Step-by-step guides for deploying, health checks, DNS, and importing now live in <code>docs/workflows/</code> inside your project. Any AI agent can discover and follow them via <code>AGENTS.md</code>.</li>
+      <li><strong>Deploy scans in the build script</strong> — The mandatory pre-deploy security scans (PII, tokens, third-party scripts, Keystatic routes) now run as part of <code>npm run deploy</code>. Every agent gets the same hard security gate, not just Claude Code.</li>
+    </ul>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Platform-aware setup</strong> — Port forwarding auto-configures on macOS, with clear manual instructions for Linux and Windows. Image processing uses Sharp everywhere instead of macOS-only <code>sips</code>.</li>
+      <li><strong>Skills updated for all platforms</strong> — Start, deploy, check, domain, and import skills no longer assume macOS commands. Platform-specific behavior is handled automatically.</li>
+    </ul>
+  </section>
+
+  <section class="release">
     <h2>Version 0.10.0 <span class="release-date">March 4, 2026</span></h2>
     <p>Fewer commands, more AI tools, and support for every major coding assistant.</p>
 

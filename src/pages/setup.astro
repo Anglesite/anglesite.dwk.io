@@ -4,44 +4,48 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Setup — Anglesite"
-  description="How to install and run Anglesite, the AI-powered webmaster. Works with Cursor, Windsurf, VS Code + Copilot, Claude Code, Codex, Gemini CLI, and more."
+  description="How to install and run Anglesite, the AI-powered webmaster. Works on macOS, Linux, and Windows with Cursor, Windsurf, Copilot, Claude Code, Codex, Gemini CLI, and more."
 >
   <h1>Getting started</h1>
 
-  <p>Anglesite works with all major AI coding tools. Create your site with Claude Code, then use any agent you like day-to-day.</p>
+  <p>Anglesite works on macOS, Linux, and Windows with all major AI coding tools. Pick the setup path that fits your workflow.</p>
 
   <h2>Prerequisites</h2>
 
   <ul>
-    <li><strong>macOS</strong> — Windows and Linux support is planned</li>
-    <li><strong>An AI coding tool</strong> — Any of the agents listed below. Claude Code is required for initial site creation; all others work for ongoing maintenance.</li>
-    <li>Support for all top large language models is planned, including local models</li>
+    <li><strong>Node.js 20+</strong> — required for all setup paths</li>
+    <li><strong>An AI coding tool</strong> — any of the agents listed below</li>
   </ul>
 
-  <h2>Step 1 — Create your site</h2>
+  <h2>Create your site</h2>
 
-  <p>Site creation uses <a href="https://claude.ai/code">Claude Code</a> and the Anglesite plugin. You only need to do this once.</p>
+  <p>Two ways to get started. Pick whichever fits your tool.</p>
 
-  <h3>Install the plugin</h3>
+  <h3>Option A — Any terminal</h3>
+
+  <p>Works with every AI agent. No plugin required.</p>
+
+  <pre><code>npx anglesite init</code></pre>
+
+  <p>This scaffolds a complete Anglesite project — Astro, Keystatic, local HTTPS, and instruction files for every supported AI tool. Open the generated folder in your preferred agent and tell it to finish setup.</p>
+
+  <h3>Option B — Claude Code plugin</h3>
+
+  <p>The richest experience, with slash commands and scoped permissions.</p>
 
   <ol>
-    <li>Open Claude Code</li>
-    <li>Go to the <strong>Code</strong> tab</li>
-    <li>Press the <strong>+</strong> button</li>
-    <li>Select <strong>Plugins</strong> &gt; <strong>Add Plugin</strong></li>
-    <li>Select the <strong>Personal</strong> tab</li>
-    <li>Press the <strong>+</strong> button</li>
-    <li>Select <strong>Add Marketplace from GitHub</strong></li>
-    <li>Type <code>Anglesite/anglesite</code> as the URL and press <strong>Sync</strong></li>
+    <li>Open Claude Code → <strong>Code</strong> tab → <strong>+</strong> → <strong>Plugins</strong> → <strong>Add Plugin</strong></li>
+    <li>Select <strong>Personal</strong> tab → <strong>+</strong> → <strong>Add Marketplace from GitHub</strong></li>
+    <li>Enter <code>Anglesite/anglesite</code> and press <strong>Sync</strong></li>
   </ol>
 
-  <h3>Create a website</h3>
-
-  <p>Create a new directory for your site, open it in Claude Code, and run:</p>
+  <p>Then create a new directory, open it in Claude Code, and run:</p>
 
   <pre><code>/anglesite:start</code></pre>
 
-  <p>The AI webmaster walks you through everything:</p>
+  <h3>What happens next</h3>
+
+  <p>Either path walks you through the same steps:</p>
 
   <ol>
     <li>Describe your website — business, personal, blog, portfolio</li>
@@ -50,11 +54,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <li>Go live — publish to the web with free hosting</li>
   </ol>
 
-  <p>When it's done, your project contains <code>AGENTS.md</code> — a universal instruction file that tells any AI coding tool how to be your webmaster.</p>
+  <h2>Supported agents</h2>
 
-  <h2>Step 2 — Use any agent</h2>
-
-  <p>Once your site exists, open the project folder in any of these tools. They read <code>AGENTS.md</code> automatically and know how to edit your site, add pages, change the design, and update dependencies.</p>
+  <p>Your project contains <code>AGENTS.md</code> — a universal instruction file that tells any AI coding tool how to be your webmaster. Open the project folder and start talking.</p>
 
   <h3>GUI editors</h3>
 
@@ -78,7 +80,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <div class="feature-grid" style="margin-bottom: var(--space-lg);">
     <div class="card">
       <h4><a href="https://claude.ai/code">Claude Code</a> <span class="release-date">(full plugin support)</span></h4>
-      <p>The primary agent. Has slash commands for creating sites, deploying, health checks, DNS, and importing. All other agents can maintain sites, but only Claude Code can create them.</p>
+      <p>Slash commands for deploying, health checks, DNS, and importing. The only agent that doesn't need <code>npx anglesite init</code> — the plugin handles everything.</p>
     </div>
     <div class="card">
       <h4><a href="https://openai.com/index/introducing-codex/">Codex</a></h4>
