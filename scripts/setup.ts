@@ -5,6 +5,8 @@
  * certificates, configures port forwarding, and runs `npm install`.
  * Idempotent — safe to rerun. Logs to `~/.anglesite/logs/setup.log`.
  *
+ * Cross-platform: works on macOS, Linux, and Windows.
+ *
  * Usage: `npm run ai-setup` or `npx tsx scripts/setup.ts [--dry-run]`
  *
  * @module
@@ -17,12 +19,33 @@ import {
   mkdirSync,
   appendFileSync,
   chmodSync,
+  rmSync,
 } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { arch } from "node:os";
 import { execa, execaCommand } from "execa";
 import consola from "consola";
+import {
+  platform,
+  isMacos,
+  isLinux,
+  isWindows,
+  HOME,
+  HOSTS_FILE,
+  shellProfile,
+  fnmDir,
+  localBinDir,
+  mkcertBin as mkcertBinPath,
+  mkcertDownloadUrl,
+  ghCliBin as ghCliBinPath,
+  ghCliDownloadUrl,
+  needsXcodeTools,
+  hasPfctl,
+  notifyCommand,
+  fnmShellInit,
+} from "./platform.js";
+import { readConfig } from "./config.js";
 
 // ---------------------------------------------------------------------------
 // Paths
@@ -34,11 +57,8 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 /** Project root (one level up from `scripts/`). */
 const PROJECT_DIR = resolve(SCRIPT_DIR, "..");
 
-/** Path to `.site-config` in the project root. */
-const CONFIG_FILE = resolve(PROJECT_DIR, ".site-config");
-
 /** Log directory under the user's home folder. */
-const LOG_DIR = resolve(process.env.HOME ?? "~", ".anglesite/logs");
+const LOG_DIR = resolve(HOME, ".anglesite/logs");
 
 /** Log file path. */
 const LOG_FILE = resolve(LOG_DIR, "setup.log");
@@ -50,22 +70,12 @@ const LOG_FILE = resolve(LOG_DIR, "setup.log");
 /** When true, log what would happen without executing. */
 const DRY_RUN = process.argv.includes("--dry-run") || process.argv.includes("-n");
 
+/** Steps that failed non-fatally and were skipped. Reported at the end. */
+const skipped: string[] = [];
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-/**
- * Read a value from `.site-config` (KEY=value, one per line).
- *
- * @param key - Config key to look up
- * @returns The trimmed value, or `undefined` if missing
- */
-function readConfig(key: string): string | undefined {
-  if (!existsSync(CONFIG_FILE)) return undefined;
-  const content = readFileSync(CONFIG_FILE, "utf-8");
-  const match = content.match(new RegExp(`^${key}=(.+)$`, "m"));
-  return match?.[1]?.trim();
-}
 
 /**
  * Append a timestamped message to the log file and display it.
@@ -98,26 +108,14 @@ async function run(cmd: string, opts: Record<string, unknown> = {}) {
 }
 
 /**
- * Run a command with sudo. Prompts the user for their password.
- *
- * @param args - Arguments to pass after `sudo`
- */
-async function sudo(...args: string[]) {
-  if (DRY_RUN) {
-    log(`[dry-run] would run: sudo ${args.join(" ")}`);
-    return;
-  }
-  await execa("sudo", args, { stdio: "inherit" });
-}
-
-/**
  * Check if a command exists in PATH.
  *
  * @param cmd - Command name
  */
 async function commandExists(cmd: string): Promise<boolean> {
   try {
-    await execaCommand(`command -v ${cmd}`, { shell: true });
+    const which = isWindows ? "where" : "command -v";
+    await execaCommand(`${which} ${cmd}`, { shell: true });
     return true;
   } catch {
     return false;
@@ -137,8 +135,24 @@ function sleep(ms: number): Promise<void> {
 // Setup steps
 // ---------------------------------------------------------------------------
 
-/** Install Xcode Command Line Tools if missing. */
+/** Install Xcode Command Line Tools if missing (macOS only). */
 async function installXcodeTools(): Promise<void> {
+  if (!needsXcodeTools) {
+    // On Linux/Windows, check for git separately
+    if (await commandExists("git")) {
+      log("Git already installed.");
+    } else {
+      log("Git is not installed.");
+      if (isLinux) {
+        consola.warn("Install Git with your package manager (e.g. sudo apt install git).");
+      } else if (isWindows) {
+        consola.warn("Install Git from https://git-scm.com/download/win");
+      }
+      skipped.push("git (not installed — install manually)");
+    }
+    return;
+  }
+
   try {
     await execaCommand("xcode-select -p");
     log("Xcode tools already installed.");
@@ -167,7 +181,8 @@ async function installXcodeTools(): Promise<void> {
 
 /** Install fnm (Fast Node Manager) if missing. */
 async function installFnm(): Promise<void> {
-  const fnmBin = resolve(process.env.HOME ?? "~", ".local/share/fnm/fnm");
+  const fnmBinName = isWindows ? "fnm.exe" : "fnm";
+  const fnmBin = resolve(fnmDir(), fnmBinName);
   if ((await commandExists("fnm")) || existsSync(fnmBin)) {
     log("fnm already installed.");
     return;
@@ -180,12 +195,20 @@ async function installFnm(): Promise<void> {
     return;
   }
 
+  if (isWindows) {
+    consola.warn("On Windows, install fnm manually: https://github.com/Schniz/fnm#installation");
+    consola.warn("Or run: winget install Schniz.fnm");
+    skipped.push("fnm install (manual install needed on Windows)");
+    return;
+  }
+
   // Download installer to a temp location
   const response = await fetch("https://fnm.vercel.app/install");
   const installer = await response.text();
   if (!installer.startsWith("#!")) {
-    consola.fail("fnm installer download failed or was corrupted.");
-    process.exit(1);
+    consola.warn("fnm installer download failed — Node.js setup will be skipped.");
+    skipped.push("fnm install (download failed)");
+    return;
   }
 
   const tmpFile = resolve(LOG_DIR, "fnm-installer.sh");
@@ -198,9 +221,10 @@ async function installFnm(): Promise<void> {
 
 /** Ensure fnm is in PATH for this session. */
 function addFnmToPath(): void {
-  const fnmDir = resolve(process.env.HOME ?? "~", ".local/share/fnm");
-  if (!process.env.PATH?.includes(fnmDir)) {
-    process.env.PATH = `${fnmDir}:${process.env.PATH}`;
+  const dir = fnmDir();
+  if (!process.env.PATH?.includes(dir)) {
+    const sep = isWindows ? ";" : ":";
+    process.env.PATH = `${dir}${sep}${process.env.PATH}`;
   }
 }
 
@@ -222,10 +246,20 @@ async function installNode(): Promise<void> {
   log(`Node.js ${stdout.trim()} ready.`);
 }
 
-/** Add fnm initialization to `~/.zshrc` if not already present. */
+/** Add fnm initialization to the user's shell profile if not already present. */
 async function ensureShellProfile(): Promise<void> {
-  const zshrc = resolve(process.env.HOME ?? "~", ".zshrc");
-  const content = existsSync(zshrc) ? readFileSync(zshrc, "utf-8") : "";
+  const profile = shellProfile();
+
+  if (!profile) {
+    if (isWindows) {
+      log("On Windows, add fnm to your PowerShell profile manually.");
+      log('Run: fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression');
+      skipped.push("shell profile (manual setup needed on Windows)");
+    }
+    return;
+  }
+
+  const content = existsSync(profile) ? readFileSync(profile, "utf-8") : "";
 
   if (content.includes("fnm env")) {
     return;
@@ -234,20 +268,11 @@ async function ensureShellProfile(): Promise<void> {
   log("Adding fnm to shell profile…");
 
   if (DRY_RUN) {
-    log("[dry-run] would append fnm init to ~/.zshrc");
+    log(`[dry-run] would append fnm init to ${profile}`);
     return;
   }
 
-  appendFileSync(
-    zshrc,
-    [
-      "",
-      "# fnm (Node.js manager)",
-      'export PATH="$HOME/.local/share/fnm:$PATH"',
-      'eval "$(fnm env --shell zsh)"',
-      "",
-    ].join("\n"),
-  );
+  appendFileSync(profile, fnmShellInit().join("\n"));
 }
 
 /** Run `npm install` in the project directory. */
@@ -259,9 +284,9 @@ async function installDependencies(): Promise<void> {
 
 /** Install mkcert binary if missing. */
 async function installMkcert(): Promise<void> {
-  const mkcertBin = resolve(process.env.HOME ?? "~", ".local/bin/mkcert");
+  const mkcertPath = mkcertBinPath();
 
-  if (existsSync(mkcertBin)) {
+  if (existsSync(mkcertPath)) {
     log("mkcert already installed.");
     return;
   }
@@ -273,56 +298,154 @@ async function installMkcert(): Promise<void> {
     return;
   }
 
-  const binDir = resolve(process.env.HOME ?? "~", ".local/bin");
+  const binDir = localBinDir();
   mkdirSync(binDir, { recursive: true });
 
   const cpuArch = arch();
-  const mkcertArch = cpuArch === "arm64" ? "arm64" : "amd64";
-  const url = `https://dl.filippo.io/mkcert/latest?for=darwin/${mkcertArch}`;
+  const url = mkcertDownloadUrl(cpuArch);
 
   const response = await fetch(url);
   if (!response.ok) {
-    consola.fail("Failed to download mkcert.");
-    process.exit(1);
+    consola.warn("Failed to download mkcert — HTTPS setup will be skipped.");
+    skipped.push("mkcert download");
+    return;
   }
 
   const buffer = Buffer.from(await response.arrayBuffer());
-  writeFileSync(mkcertBin, buffer);
-  chmodSync(mkcertBin, 0o755);
+  writeFileSync(mkcertPath, buffer);
+  if (!isWindows) {
+    chmodSync(mkcertPath, 0o755);
+  }
   log("mkcert installed.");
 }
 
-/** Trust the local CA in macOS Keychain (one-time prompt). */
-async function trustLocalCA(): Promise<void> {
-  const mkcertBin = resolve(process.env.HOME ?? "~", ".local/bin/mkcert");
-  process.env.PATH = `${resolve(process.env.HOME ?? "~", ".local/bin")}:${process.env.PATH}`;
+/** Install the GitHub CLI (`gh`) if missing. */
+async function installGhCli(): Promise<void> {
+  if (await commandExists("gh")) {
+    log("GitHub CLI already installed.");
+    return;
+  }
 
-  if (!existsSync(mkcertBin)) {
+  const ghPath = ghCliBinPath();
+  if (existsSync(ghPath)) {
+    log("GitHub CLI already installed.");
+    return;
+  }
+
+  log("Installing GitHub CLI (for backup and issue tracking)…");
+
+  if (DRY_RUN) {
+    log("[dry-run] would download GitHub CLI binary");
+    return;
+  }
+
+  if (isWindows) {
+    consola.warn("On Windows, install the GitHub CLI: winget install GitHub.cli");
+    skipped.push("GitHub CLI (install manually: winget install GitHub.cli)");
+    return;
+  }
+
+  // Fetch latest version tag from the GitHub API
+  let version: string;
+  try {
+    const res = await fetch("https://api.github.com/repos/cli/cli/releases/latest");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json()) as { tag_name: string };
+    version = data.tag_name.replace(/^v/, "");
+  } catch {
+    consola.warn("Could not determine latest GitHub CLI version — skipping.");
+    skipped.push("GitHub CLI (version check failed)");
+    return;
+  }
+
+  const cpuArch = arch();
+  const url = ghCliDownloadUrl(version, cpuArch);
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    consola.warn("Failed to download GitHub CLI — skipping.");
+    skipped.push("GitHub CLI download");
+    return;
+  }
+
+  const binDir = localBinDir();
+  mkdirSync(binDir, { recursive: true });
+
+  // Download tarball and extract the `gh` binary
+  const tarball = resolve(LOG_DIR, "gh.tar.gz");
+  const buffer = Buffer.from(await response.arrayBuffer());
+  writeFileSync(tarball, buffer);
+
+  const extractDir = resolve(LOG_DIR, "gh-extract");
+  mkdirSync(extractDir, { recursive: true });
+  await run(`tar -xzf ${tarball} -C ${extractDir}`);
+
+  // The tarball extracts to gh_VERSION_OS_ARCH/bin/gh
+  const os = isMacos ? "macOS" : "linux";
+  const archName = cpuArch === "arm64" ? "arm64" : "amd64";
+  const extractedBin = resolve(extractDir, `gh_${version}_${os}_${archName}`, "bin", "gh");
+
+  if (existsSync(extractedBin)) {
+    const dest = resolve(binDir, "gh");
+    writeFileSync(dest, readFileSync(extractedBin));
+    chmodSync(dest, 0o755);
+    log("GitHub CLI installed.");
+  } else {
+    consola.warn("Could not find gh binary in downloaded archive — skipping.");
+    skipped.push("GitHub CLI (extraction failed)");
+  }
+
+  // Clean up temp files
+  try { rmSync(tarball, { force: true }); } catch {}
+  try { rmSync(extractDir, { recursive: true, force: true }); } catch {}
+}
+
+/** Trust the local CA in the system certificate store. */
+async function trustLocalCA(): Promise<void> {
+  const mkcertPath = mkcertBinPath();
+  const binDir = localBinDir();
+  const sep = isWindows ? ";" : ":";
+  process.env.PATH = `${binDir}${sep}${process.env.PATH}`;
+
+  if (!existsSync(mkcertPath)) {
     if (DRY_RUN) {
       log("[dry-run] would trust local CA");
       return;
     }
-    consola.fail("mkcert not found — run setup without --dry-run first.");
-    process.exit(1);
+    consola.warn("mkcert not found — skipping CA trust.");
+    skipped.push("local CA trust (mkcert not available)");
+    return;
   }
 
-  const { stdout: caRoot } = await execa(mkcertBin, ["-CAROOT"]);
+  const { stdout: caRoot } = await execa(mkcertPath, ["-CAROOT"]);
   if (existsSync(resolve(caRoot.trim(), "rootCA.pem"))) {
     log("Local CA already trusted.");
     return;
   }
 
   log("Trusting the local certificate authority…");
-  log("A macOS Keychain dialog will appear — enter your password or click Allow.");
-  await run(`${mkcertBin} -install`);
-  log("Local CA trusted.");
+  if (isMacos) {
+    log("A macOS Keychain dialog will appear — enter your password or click Allow.");
+  } else if (isWindows) {
+    log("A Windows security dialog may appear — click Yes to trust the certificate.");
+  } else {
+    log("You may be prompted for your password to trust the certificate.");
+  }
+
+  try {
+    await run(`${mkcertPath} -install`);
+    log("Local CA trusted.");
+  } catch {
+    log("Could not trust the local CA (this may require running manually).");
+    skipped.push("mkcert -install (local CA trust)");
+  }
 }
 
 /** Generate local HTTPS certificate for the dev hostname. */
 async function generateCert(): Promise<void> {
-  const mkcertBin = resolve(process.env.HOME ?? "~", ".local/bin/mkcert");
+  const mkcertPath = mkcertBinPath();
 
-  if (DRY_RUN && !existsSync(mkcertBin)) {
+  if (DRY_RUN && !existsSync(mkcertPath)) {
     log("[dry-run] would generate HTTPS certificate");
     return;
   }
@@ -346,7 +469,7 @@ async function generateCert(): Promise<void> {
 
   log(`Generating HTTPS certificate for ${devHostname}…`);
   await run(
-    `${mkcertBin} -cert-file ${certFile} -key-file ${keyFile} ${devHostname} localhost 127.0.0.1`,
+    `${mkcertPath} -cert-file ${certFile} -key-file ${keyFile} ${devHostname} localhost 127.0.0.1`,
   );
   if (!DRY_RUN) {
     writeFileSync(hostnameFile, devHostname);
@@ -355,93 +478,103 @@ async function generateCert(): Promise<void> {
 }
 
 /**
- * Configure system-level HTTPS: `/etc/hosts` entry and pfctl port forwarding.
- * Requires sudo when changes are needed.
+ * Configure system-level HTTPS: hosts file entry and port forwarding.
+ * Platform-specific: pfctl on macOS, manual instructions on Linux/Windows.
  */
 async function configureSystemHttps(): Promise<void> {
   const devHostname = readConfig("DEV_HOSTNAME") ?? "localhost";
-  const pfctlAnchor = "com.anglesite";
-  const pfctlFile = `/etc/pf.anchors/${pfctlAnchor}`;
 
-  let needsSudo = false;
-
+  // --- Hosts file entry ---
   if (devHostname !== "localhost") {
     try {
-      const hosts = readFileSync("/etc/hosts", "utf-8");
-      if (!hosts.includes(devHostname)) needsSudo = true;
-    } catch {
-      needsSudo = true;
-    }
-  }
-
-  if (!existsSync(pfctlFile)) needsSudo = true;
-
-  if (needsSudo) {
-    log("Some setup steps need your Mac password (admin access).");
-    log("Type your password below — nothing will appear as you type. Press Enter.");
-    if (!DRY_RUN) {
-      await execa("sudo", ["-v"], { stdio: "inherit" });
-    }
-  }
-
-  // /etc/hosts entry
-  if (devHostname !== "localhost") {
-    try {
-      const hosts = readFileSync("/etc/hosts", "utf-8");
+      const hosts = readFileSync(HOSTS_FILE, "utf-8");
       if (!hosts.includes(devHostname)) {
         log(`Adding ${devHostname} to hosts file…`);
-        await sudo("tee", "-a", "/etc/hosts");
-        // Use a more direct approach with echo pipe
-        if (!DRY_RUN) {
-          await execa("sudo", ["bash", "-c", `echo "127.0.0.1 ${devHostname}" >> /etc/hosts`], {
-            stdio: "inherit",
-          });
+
+        if (isWindows) {
+          log(`On Windows, run as Administrator and add to ${HOSTS_FILE}:`);
+          log(`127.0.0.1 ${devHostname}`);
+          skipped.push(`hosts file entry (add manually to ${HOSTS_FILE})`);
+        } else {
+          // macOS / Linux: use sudo
+          log("Your password is needed to update the hosts file (admin access).");
+          log("Type your password below — nothing will appear as you type. Press Enter.");
+          if (!DRY_RUN) {
+            try {
+              await execa("sudo", ["-v"], { stdio: "inherit" });
+              await execa("sudo", ["bash", "-c", `echo "127.0.0.1 ${devHostname}" >> ${HOSTS_FILE}`], {
+                stdio: "inherit",
+              });
+              log("Hosts file updated.");
+            } catch {
+              consola.warn("Could not update hosts file — skipping.");
+              skipped.push("hosts file entry");
+            }
+          }
         }
-        log("Hosts file updated.");
       } else {
         log(`${devHostname} already in hosts file.`);
       }
     } catch {
-      log(`Could not check /etc/hosts.`);
+      log(`Could not read ${HOSTS_FILE}.`);
+      if (isWindows) {
+        skipped.push(`hosts file (run as Administrator to access ${HOSTS_FILE})`);
+      }
     }
   }
 
-  // pfctl port forwarding: 443 → 4321
-  const pfctlRule =
-    "rdr pass on lo0 inet proto tcp from any to 127.0.0.1 port 443 -> 127.0.0.1 port 4321";
+  // --- Port forwarding (443 → 4321) ---
+  if (hasPfctl) {
+    // macOS: use pfctl
+    const pfctlAnchor = "com.anglesite";
+    const pfctlFile = `/etc/pf.anchors/${pfctlAnchor}`;
+    const pfctlRule =
+      "rdr pass on lo0 inet proto tcp from any to 127.0.0.1 port 443 -> 127.0.0.1 port 4321";
 
-  if (!existsSync(pfctlFile)) {
-    log("Setting up port forwarding (443 → 4321)…");
+    if (!existsSync(pfctlFile)) {
+      log("Setting up port forwarding (443 → 4321)…");
 
-    if (!DRY_RUN) {
-      // Backup pf.conf
-      await execa("sudo", ["cp", "/etc/pf.conf", "/etc/pf.conf.anglesite-backup"]).catch(
-        () => {},
-      );
+      if (!DRY_RUN) {
+        // Backup pf.conf
+        await execa("sudo", ["cp", "/etc/pf.conf", "/etc/pf.conf.anglesite-backup"]).catch(
+          () => {},
+        );
 
-      // Write anchor file
-      await execa("sudo", ["bash", "-c", `echo '${pfctlRule}' > ${pfctlFile}`]);
+        // Write anchor file
+        await execa("sudo", ["bash", "-c", `echo '${pfctlRule}' > ${pfctlFile}`]);
 
-      // Add anchor references to pf.conf if not present
-      const pfConf = readFileSync("/etc/pf.conf", "utf-8");
-      if (!pfConf.includes(pfctlAnchor)) {
-        await execa("sudo", [
-          "bash",
-          "-c",
-          `echo 'rdr-anchor "${pfctlAnchor}"' >> /etc/pf.conf && echo 'load anchor "${pfctlAnchor}" from "${pfctlFile}"' >> /etc/pf.conf`,
-        ]);
+        // Add anchor references to pf.conf if not present
+        const pfConf = readFileSync("/etc/pf.conf", "utf-8");
+        if (!pfConf.includes(pfctlAnchor)) {
+          await execa("sudo", [
+            "bash",
+            "-c",
+            `echo 'rdr-anchor "${pfctlAnchor}"' >> /etc/pf.conf && echo 'load anchor "${pfctlAnchor}" from "${pfctlFile}"' >> /etc/pf.conf`,
+          ]);
+        }
+
+        await execa("sudo", ["pfctl", "-ef", "/etc/pf.conf"]).catch(() => {});
       }
 
-      await execa("sudo", ["pfctl", "-ef", "/etc/pf.conf"]).catch(() => {});
+      log("Port forwarding configured.");
+    } else {
+      // Ensure rules are loaded (may have been lost after reboot)
+      if (!DRY_RUN) {
+        await execa("sudo", ["pfctl", "-ef", "/etc/pf.conf"]).catch(() => {});
+      }
+      log("Port forwarding already configured.");
     }
-
-    log("Port forwarding configured.");
   } else {
-    // Ensure rules are loaded (may have been lost after reboot)
-    if (!DRY_RUN) {
-      await execa("sudo", ["pfctl", "-ef", "/etc/pf.conf"]).catch(() => {});
+    // Linux / Windows: provide instructions
+    log("Port forwarding (443 → 4321) is not auto-configured on this platform.");
+    if (isLinux) {
+      log("To forward port 443 → 4321, run:");
+      log("  sudo iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 4321");
+    } else if (isWindows) {
+      log("To forward port 443 → 4321, run as Administrator:");
+      log("  netsh interface portproxy add v4tov4 listenport=443 connectport=4321 connectaddress=127.0.0.1");
     }
-    log("Port forwarding already configured.");
+    skipped.push("port forwarding (manual setup — see log for instructions)");
   }
 }
 
@@ -453,7 +586,7 @@ async function initGit(): Promise<void> {
   }
 
   log("Initializing git…");
-  await run("git init", { cwd: PROJECT_DIR });
+  await run("git init -b draft", { cwd: PROJECT_DIR });
   await run("git add -A", { cwd: PROJECT_DIR });
   await run('git commit -m "Initial setup"', { cwd: PROJECT_DIR });
   log("Git initialized.");
@@ -483,13 +616,13 @@ function saveProjectDir(): void {
   log("Project directory saved to .site-config");
 }
 
-/** Show a macOS notification. */
+/** Show a desktop notification (best-effort, cross-platform). */
 async function notify(title: string, message: string): Promise<void> {
   if (DRY_RUN) return;
-  await execa("osascript", [
-    "-e",
-    `display notification "${message}" with title "${title}"`,
-  ]).catch(() => {});
+  const cmd = notifyCommand(title, message);
+  if (cmd) {
+    await execa(cmd.cmd, cmd.args).catch(() => {});
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -502,8 +635,9 @@ async function main(): Promise<void> {
   writeFileSync(LOG_FILE, ""); // reset log
 
   if (DRY_RUN) consola.warn("Dry-run mode — no changes will be made.");
-  consola.start("Starting site setup…");
+  consola.start(`Starting site setup on ${platform}…`);
   log(`Project directory: ${PROJECT_DIR}`);
+  log(`Platform: ${platform} (${process.platform}/${arch()})`);
 
   await installXcodeTools();
   await installFnm();
@@ -511,14 +645,22 @@ async function main(): Promise<void> {
   await ensureShellProfile();
   await installDependencies();
   await installMkcert();
+  await installGhCli();
   await trustLocalCA();
   await generateCert();
   await configureSystemHttps();
   await initGit();
   saveProjectDir();
 
-  consola.success("Setup complete!");
-  await notify("Site Setup Complete", "Everything is installed and ready.");
+  if (skipped.length > 0) {
+    consola.warn(`Setup finished with ${skipped.length} skipped step(s):`);
+    for (const s of skipped) consola.warn(`  • ${s}`);
+    consola.info("Run `npm run ai-setup` again to retry, or use `/anglesite:check` for help.");
+    await notify("Setup Finished", `${skipped.length} step(s) need attention.`);
+  } else {
+    consola.success("Setup complete!");
+    await notify("Site Setup Complete", "Everything is installed and ready.");
+  }
 }
 
 main().catch(async (err) => {
