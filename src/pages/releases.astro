@@ -87,9 +87,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h3>New</h3>
     <ul>
       <li><strong>Works on macOS, Linux, and Windows</strong> — A new cross-platform layer handles OS differences automatically. Local HTTPS, setup scripts, cleanup, and prerequisite checks all work natively on every platform. No more "macOS only."</li>
-      <li><strong><code>npx anglesite init</code></strong> — Create a new Anglesite site from any terminal, without installing the Claude Code plugin. Works with any AI coding tool — open the generated project in Cursor, Copilot, Codex, or whatever you prefer.</li>
-      <li><strong>Portable workflow docs</strong> — Step-by-step guides for deploying, health checks, DNS, and importing now live in <code>docs/workflows/</code> inside your project. Any AI agent can discover and follow them via <code>AGENTS.md</code>.</li>
-      <li><strong>Deploy scans in the build script</strong> — The mandatory pre-deploy security scans (PII, tokens, third-party scripts, Keystatic routes) now run as part of <code>npm run deploy</code>. Every agent gets the same hard security gate, not just Claude Code.</li>
+      <li><strong>Portable workflow docs</strong> — Step-by-step guides for deploying, health checks, DNS, and importing now live in <code>docs/workflows/</code> inside your project.</li>
+      <li><strong>Deploy scans in the build script</strong> — The mandatory pre-deploy security scans (PII, tokens, third-party scripts, Keystatic routes) now run as part of <code>npm run predeploy</code>.</li>
     </ul>
 
     <h3>Improved</h3>
@@ -105,7 +104,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <h3>New</h3>
     <ul>
-      <li><strong>Works with more than Claude</strong> — Anglesite now generates instructions for Codex, Cursor, Copilot, Gemini CLI, and 20+ other AI coding tools. A universal <code>AGENTS.md</code> file means your website works with whatever AI tool you prefer.</li>
       <li><strong>CSS animations</strong> — Ask the AI to add hover effects, scroll reveals, page transitions, or any CSS animation. It uses modern CSS features like scroll-driven animations and view transitions, with automatic reduced-motion support for accessibility.</li>
       <li><strong>Verbose or quiet mode</strong> — During setup, choose whether the AI explains each step before doing it, or just gets things done silently. Saved as a preference in your site config.</li>
       <li><strong>Automatic share images</strong> — OG images and Apple touch icons are now generated from your brand colors during setup and design changes. No more bare link previews in iMessage, Slack, or social media.</li>
