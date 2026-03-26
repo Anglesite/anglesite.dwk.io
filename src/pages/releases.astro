@@ -11,6 +11,76 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <p>What's new, what's changed, and what's gone — in plain English.</p>
 
   <section class="release">
+    <h2>Version 0.16.0 <span class="release-date">March 25, 2026</span></h2>
+    <p>Contact forms, analytics, GitHub backups, social media syndication, and seasonal content ideas.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Contact form</strong> — <code>/anglesite:contact</code> sets up a contact page with Cloudflare Turnstile spam protection and a Worker backend that forwards messages to your email. No data stored, no third-party services beyond Cloudflare.</li>
+      <li><strong>Analytics in plain English</strong> — <code>/anglesite:stats</code> fetches your Cloudflare Web Analytics and presents traffic, top pages, referrers, and device breakdown as a plain-English summary. Includes week-over-week comparison and actionable suggestions.</li>
+      <li><strong>GitHub backup</strong> — <code>/anglesite:backup</code> commits your changes with a descriptive message and pushes to GitHub automatically. Shows backup history so you can see what changed and when.</li>
+      <li><strong>Social media syndication</strong> — After publishing a blog post, the AI generates platform-specific posts for Instagram, Facebook, Bluesky, X, Google Business Profile, and Nextdoor. Syndication URLs are saved in your post frontmatter for IndieWeb verification.</li>
+      <li><strong>Seasonal content ideas</strong> — The AI surfaces 3–5 timely blog post suggestions based on your business type and the current date. Tax prep reminders in February, holiday content in November, industry awareness days year-round.</li>
+      <li><strong>CSS animations</strong> — Ask the AI to add hover effects, scroll reveals, or page transitions. Uses modern CSS features like scroll-driven animations and view transitions, with automatic reduced-motion support.</li>
+      <li><strong>Update command</strong> — <code>/anglesite:update</code> compares your site against the latest template, applies safe updates, and explains what changed. Version-stamped so future updates know where you left off.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.15.0 <span class="release-date">March 23, 2026</span></h2>
+    <p>Smarter Wix imports with better content extraction.</p>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Better Wix content</strong> — Tags extracted from post footers. FAQ accordions expanded before extraction. Inline images preserved as Markdown. Hyperlinks in posts and pages no longer stripped.</li>
+      <li><strong>Smarter slug naming</strong> — Opaque Wix slugs like <code>general-5</code> are renamed to meaningful names like <code>endorsements</code>, with automatic redirects so old links still work.</li>
+      <li><strong>Text fidelity</strong> — Split words across adjacent elements are rejoined. Superscript ordinals (27th, 1st) no longer break apart.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.14.0 <span class="release-date">March 23, 2026</span></h2>
+    <p>Wix imports now capture your design — colors, fonts, and layout — not just your content.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Design-aware Wix import</strong> — A Playwright-based extractor captures your Wix site's computed CSS: colors, fonts, and spacing. Your new site starts with your existing brand, not generic defaults.</li>
+      <li><strong>Color classification</strong> — Extracted colors are automatically classified as primary, accent, background, text, and muted based on luminance and saturation. No manual color-picking required.</li>
+    </ul>
+
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Reliable Wix extraction</strong> — Wix sites that returned empty content via standard fetch now work via Playwright. Fallback methods (curl, WebFetch) handle edge cases.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.13.0 <span class="release-date">March 20, 2026</span></h2>
+    <p>Convert an existing static site to Anglesite without starting from scratch.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Convert existing sites</strong> — <code>/anglesite:convert</code> migrates local Hugo, Jekyll, Eleventy, Gatsby, Next.js, and other SSG projects to Anglesite/Astro. Content, images, and structure come over — you don't start from a blank page.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li><strong>Import is for URLs, convert is for local projects</strong> — <code>/anglesite:import</code> now focuses on website URLs (WordPress, Squarespace, Wix). Local SSG projects use <code>/convert</code> instead.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>Version 0.12.0 <span class="release-date">March 20, 2026</span></h2>
+    <p>Import works standalone — no setup required first.</p>
+
+    <h3>New</h3>
+    <ul>
+      <li><strong>Standalone import</strong> — <code>/anglesite:import</code> now works in an empty directory. Give it a URL and it scaffolds the project, imports your content, and sets everything up in one step.</li>
+      <li><strong>SSG detection</strong> — Opening an existing Hugo, Jekyll, or Gatsby project? Anglesite detects it and offers to convert in place.</li>
+    </ul>
+  </section>
+
+  <section class="release">
     <h2>Version 0.11.0 <span class="release-date">March 4, 2026</span></h2>
     <p>Runs on macOS, Linux, and Windows. Create a site without the Claude Code plugin.</p>
 
