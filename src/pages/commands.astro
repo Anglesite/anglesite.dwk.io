@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Commands — Anglesite"
+  description="Reference for all Anglesite slash commands in Claude Code. What each command does, when to use it, and what to expect."
+>
+  <h1>Commands</h1>
+
+  <p>These slash commands are available in <a href="https://claude.ai/code">Claude Code</a> with the Anglesite plugin. For other AI tools, the same workflows are described in <code>AGENTS.md</code> and <code>docs/workflows/</code> inside your project.</p>
+
+  <p>For everything not listed here — adding a page, changing the design, writing a blog post, adding animations — just ask in plain English. The AI handles it.</p>
+
+  <nav aria-label="Command list">
+    <ul>
+      <li><a href="#start"><code>/anglesite:start</code></a> — Create a new website</li>
+      <li><a href="#deploy"><code>/anglesite:deploy</code></a> — Publish to the web</li>
+      <li><a href="#check"><code>/anglesite:check</code></a> — Audit and fix problems</li>
+      <li><a href="#update"><code>/anglesite:update</code></a> — Update template and dependencies</li>
+      <li><a href="#domain"><code>/anglesite:domain</code></a> — Manage DNS records</li>
+      <li><a href="#import"><code>/anglesite:import</code></a> — Migrate from a website URL</li>
+      <li><a href="#convert"><code>/anglesite:convert</code></a> — Convert a local SSG project</li>
+      <li><a href="#contact"><code>/anglesite:contact</code></a> — Set up a contact form</li>
+      <li><a href="#backup"><code>/anglesite:backup</code></a> — Save work to GitHub</li>
+      <li><a href="#stats"><code>/anglesite:stats</code></a> — View site analytics</li>
+    </ul>
+  </nav>
+
+  <section id="start">
+    <h2><code>/anglesite:start</code></h2>
+    <p><strong>Create a new website from scratch.</strong></p>
+    <p>This is the entry point for new sites. The AI walks you through a guided conversation: what kind of site you need, who it's for, what pages matter, and how it should look. Then it scaffolds the project, installs tools, sets up local HTTPS, and opens a live preview.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>A few questions about your business or project</li>
+      <li>Design choices — colors, typography, layout — or say "design it for me"</li>
+      <li>A working site running on your computer within a few minutes</li>
+      <li>A <code>.site-config</code> file that records your choices for future sessions</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>None. This command handles everything, including installing Node.js dependencies and setting up HTTPS certificates.</p>
+  </section>
+
+  <section id="deploy">
+    <h2><code>/anglesite:deploy</code></h2>
+    <p><strong>Build, scan, and publish your site to the web.</strong></p>
+    <p>Builds the site, runs mandatory security scans (PII, API tokens, third-party scripts, Keystatic admin routes), and deploys to Cloudflare Pages. On first deploy, it also helps you create a Cloudflare account and connect your domain.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>A build and security scan — if either fails, deployment is blocked</li>
+      <li>First time: account setup and domain configuration (about 5 minutes)</li>
+      <li>Subsequent deploys: push to <code>main</code> triggers production, push to <code>draft</code> creates a preview</li>
+      <li>A live URL when it's done</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>A Cloudflare account (free). The command helps you create one if you don't have it.</p>
+    <h3>Security scans</h3>
+    <p>Every deploy is gated by automated scans. These cannot be bypassed, even if you ask. The scans check for:</p>
+    <ul>
+      <li>Customer PII (emails, phone numbers) accidentally left in pages</li>
+      <li>API tokens or secrets in the build output</li>
+      <li>Third-party scripts (only Cloudflare Web Analytics is allowed)</li>
+      <li>Keystatic admin routes (should not be in production)</li>
+    </ul>
+  </section>
+
+  <section id="check">
+    <h2><code>/anglesite:check</code></h2>
+    <p><strong>Run a full health audit — or diagnose a specific problem.</strong></p>
+    <p>If you describe a problem ("my images are broken", "the deploy failed"), it diagnoses that first. Otherwise, it runs a comprehensive audit covering build health, accessibility, SEO, IndieWeb compliance, and security.</p>
+    <h3>What it checks</h3>
+    <ul>
+      <li><strong>Build</strong> — TypeScript errors, successful compilation, page metadata</li>
+      <li><strong>Accessibility</strong> — WCAG AA compliance: color contrast, alt text, heading hierarchy, keyboard navigation</li>
+      <li><strong>SEO</strong> — Meta descriptions, Open Graph tags, canonical URLs, sitemap</li>
+      <li><strong>IndieWeb</strong> — Microformats (h-card, h-entry), RSS feed, rel="me" links</li>
+      <li><strong>Security</strong> — Third-party scripts, CSP headers, exposed secrets</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>None. Works on any Anglesite project.</p>
+  </section>
+
+  <section id="update">
+    <h2><code>/anglesite:update</code></h2>
+    <p><strong>Update your site to the latest Anglesite template and dependencies.</strong></p>
+    <p>Compares your site against the latest template, applies safe updates (new files, script improvements, dependency bumps), and leaves your customizations untouched. Explains everything it changed.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>A baseline build to verify your site is healthy before changes</li>
+      <li>New template files added automatically</li>
+      <li>Modified files reviewed carefully — your brand colors, custom pages, and content are never overwritten</li>
+      <li>Dependencies updated to tested versions</li>
+      <li>A verification build after changes</li>
+      <li>A plain-English summary of what changed and what was left alone</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>An existing Anglesite project. First-time updates set up version tracking automatically.</p>
+  </section>
+
+  <section id="domain">
+    <h2><code>/anglesite:domain</code></h2>
+    <p><strong>Manage DNS records for your domain.</strong></p>
+    <p>Add, change, or remove DNS records through the AI — no Cloudflare dashboard needed. Common tasks include email forwarding, Bluesky handle verification, Google site verification, and custom subdomains.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>First time: a one-time setup to create a scoped Cloudflare API token (~30 seconds)</li>
+      <li>DNS changes made directly via the Cloudflare API</li>
+      <li>Verification that records are working</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>A custom domain set up through <code>/anglesite:deploy</code>. If you haven't deployed yet, the command will tell you.</p>
+  </section>
+
+  <section id="import">
+    <h2><code>/anglesite:import</code></h2>
+    <p><strong>Migrate content from an existing website.</strong></p>
+    <p>Give it a URL and it detects the platform automatically. Blog posts, pages, and images are migrated into your Anglesite project with redirect mappings so you don't lose search traffic.</p>
+    <h3>Supported platforms</h3>
+    <p>WordPress, Squarespace, Wix, Webflow, GoDaddy, Ghost, Medium, Substack, Blogger, Shopify, Weebly, Tumblr, Micro.blog, WriteFreely, Carrd, and more — 25+ platforms total.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>Automatic platform detection from the URL</li>
+      <li>Content converted to Markdoc (Anglesite's content format)</li>
+      <li>Images downloaded and stored locally — no external CDN references</li>
+      <li>Redirect mappings for old URLs</li>
+      <li>A note that design tweaks come next — the import focuses on content accuracy</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>A website URL. Works in an empty directory — it will scaffold the project and import in one step. For local SSG projects (Hugo, Jekyll, etc.), use <code>/anglesite:convert</code> instead.</p>
+  </section>
+
+  <section id="convert">
+    <h2><code>/anglesite:convert</code></h2>
+    <p><strong>Convert a local static site generator project to Anglesite.</strong></p>
+    <p>Migrates content from Hugo, Jekyll, Eleventy, Gatsby, Next.js, Nuxt, Docusaurus, VuePress, MkDocs, or Hexo. Posts, pages, and images come over. Original files are preserved.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>Automatic SSG detection from your project files</li>
+      <li>Frontmatter mapped to Anglesite's content schema</li>
+      <li>Template syntax stripped, content converted to Markdoc</li>
+      <li>Images copied to <code>public/images/</code></li>
+      <li>Original project files left intact alongside the new Anglesite files</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>An existing SSG project in the current directory. For hosted websites (WordPress, Squarespace, etc.), use <code>/anglesite:import</code> instead.</p>
+  </section>
+
+  <section id="contact">
+    <h2><code>/anglesite:contact</code></h2>
+    <p><strong>Set up a contact form with spam protection.</strong></p>
+    <p>Creates a <code>/contact</code> page with a working form that forwards messages to your email. Uses a Cloudflare Worker as the backend and Cloudflare Turnstile for spam protection. No data is stored — messages are forwarded and discarded.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>The AI asks for your contact email address</li>
+      <li>A Turnstile widget is configured for spam protection (invisible to most visitors)</li>
+      <li>A Cloudflare Worker is deployed to handle form submissions</li>
+      <li>A <code>/contact</code> page and <code>/contact/thanks</code> confirmation page are created</li>
+      <li>Security headers updated to allow the Turnstile script</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>Your site must be deployed at least once (<code>/anglesite:deploy</code>) with a custom domain configured.</p>
+  </section>
+
+  <section id="backup">
+    <h2><code>/anglesite:backup</code></h2>
+    <p><strong>Save your work to GitHub.</strong></p>
+    <p>Commits all changes with a descriptive message and pushes to your GitHub repository. The AI categorizes your changes (new blog posts, style updates, config changes) and writes a clear commit summary.</p>
+    <h3>What to expect</h3>
+    <ul>
+      <li>If no changes: "Everything is already backed up"</li>
+      <li>If changes exist: a categorized summary and a push to GitHub</li>
+      <li>Backup history on request</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>A GitHub repository connected to your project. The backup always pushes to the <code>draft</code> branch — it never pushes to <code>main</code> (that's what <code>/anglesite:deploy</code> is for).</p>
+  </section>
+
+  <section id="stats">
+    <h2><code>/anglesite:stats</code></h2>
+    <p><strong>See your site analytics in plain English.</strong></p>
+    <p>Fetches traffic data from Cloudflare Web Analytics and presents it as a readable summary — no dashboard to navigate.</p>
+    <h3>What you'll see</h3>
+    <ul>
+      <li>Total visits for the past 7 days vs. the previous week</li>
+      <li>Top pages, traffic sources, and device breakdown</li>
+      <li>Busiest day and time patterns</li>
+      <li>Actionable suggestions — stale popular pages, content timing, SEO opportunities</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>A deployed site with Cloudflare Web Analytics (enabled automatically). First time: a one-time setup to create a scoped API token for analytics access (~1 minute).</p>
+    <h3>Privacy</h3>
+    <p>Cloudflare Web Analytics is cookieless and privacy-respecting. No personal data is collected. It's the only analytics tool Anglesite uses.</p>
+  </section>
+</BaseLayout>
