@@ -24,8 +24,8 @@ System fonts only (no external font loading).
 
 - `/` — Marketing home page: hero, how-it-works steps, feature grid, audience cards, CTA
 - `/about` — Product philosophy, what makes it different, open source, who built it
-- `/setup` — Installation, prerequisites, supported agents
-- `/commands` — Reference docs for all 10 slash commands
+- `/getting-started` — Installation, prerequisites
+- `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes generated from the CHANGELOG
 - GitHub (external link) — Source code, issues, contributions
 
@@ -43,7 +43,7 @@ This marketing site tracks the Anglesite plugin at `/Users/dwk/Developer/github.
 
 | Plugin change | Marketing site update |
 |---|---|
-| New or removed skill | `commands.astro` reference, `setup.astro` command list, `index.astro` feature cards |
+| New or removed skill | `documentation.astro` reference, `getting-started.astro` command list, `index.astro` feature cards |
 | New platform support (import, etc.) | `index.astro` cards, `about.astro` differentiators |
 | Business/site type count changed | `index.astro` ("56 site types"), `about.astro` ("56 site types") |
 | Version bump with CHANGELOG entry | `releases.astro` — add a new `<section class="release">` block |
