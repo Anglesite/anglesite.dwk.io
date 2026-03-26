@@ -14,7 +14,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.16.0 <span class="release-date">March 25, 2026</span></h2>
     <p>Contact forms, analytics, GitHub backups, social media syndication, and seasonal content ideas.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Contact form</strong> — <code>/anglesite:contact</code> sets up a contact page with Cloudflare Turnstile spam protection and a Worker backend that forwards messages to your email. No data stored, no third-party services beyond Cloudflare.</li>
       <li><strong>Analytics in plain English</strong> — <code>/anglesite:stats</code> fetches your Cloudflare Web Analytics and presents traffic, top pages, referrers, and device breakdown as a plain-English summary. Includes week-over-week comparison and actionable suggestions.</li>
@@ -30,7 +30,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.15.0 <span class="release-date">March 23, 2026</span></h2>
     <p>Smarter Wix imports with better content extraction.</p>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Better Wix content</strong> — Tags extracted from post footers. FAQ accordions expanded before extraction. Inline images preserved as Markdown. Hyperlinks in posts and pages no longer stripped.</li>
       <li><strong>Smarter slug naming</strong> — Opaque Wix slugs like <code>general-5</code> are renamed to meaningful names like <code>endorsements</code>, with automatic redirects so old links still work.</li>
@@ -42,13 +42,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.14.0 <span class="release-date">March 23, 2026</span></h2>
     <p>Wix imports now capture your design — colors, fonts, and layout — not just your content.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Design-aware Wix import</strong> — A Playwright-based extractor captures your Wix site's computed CSS: colors, fonts, and spacing. Your new site starts with your existing brand, not generic defaults.</li>
       <li><strong>Color classification</strong> — Extracted colors are automatically classified as primary, accent, background, text, and muted based on luminance and saturation. No manual color-picking required.</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Reliable Wix extraction</strong> — Wix sites that returned empty content via standard fetch now work via Playwright. Fallback methods (curl, WebFetch) handle edge cases.</li>
     </ul>
@@ -58,12 +58,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.13.0 <span class="release-date">March 20, 2026</span></h2>
     <p>Convert an existing static site to Anglesite without starting from scratch.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Convert existing sites</strong> — <code>/anglesite:convert</code> migrates local Hugo, Jekyll, Eleventy, Gatsby, Next.js, and other SSG projects to Anglesite/Astro. Content, images, and structure come over — you don't start from a blank page.</li>
     </ul>
 
-    <h3>Changed</h3>
+    <h3>🔄 Changed</h3>
     <ul>
       <li><strong>Import is for URLs, convert is for local projects</strong> — <code>/anglesite:import</code> now focuses on website URLs (WordPress, Squarespace, Wix). Local SSG projects use <code>/convert</code> instead.</li>
     </ul>
@@ -73,7 +73,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.12.0 <span class="release-date">March 20, 2026</span></h2>
     <p>Import works standalone — no setup required first.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Standalone import</strong> — <code>/anglesite:import</code> now works in an empty directory. Give it a URL and it scaffolds the project, imports your content, and sets everything up in one step.</li>
       <li><strong>SSG detection</strong> — Opening an existing Hugo, Jekyll, or Gatsby project? Anglesite detects it and offers to convert in place.</li>
@@ -84,14 +84,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.11.0 <span class="release-date">March 4, 2026</span></h2>
     <p>Runs on macOS, Linux, and Windows. Create a site without the Claude Code plugin.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Works on macOS, Linux, and Windows</strong> — A new cross-platform layer handles OS differences automatically. Local HTTPS, setup scripts, cleanup, and prerequisite checks all work natively on every platform. No more "macOS only."</li>
       <li><strong>Portable workflow docs</strong> — Step-by-step guides for deploying, health checks, DNS, and importing now live in <code>docs/workflows/</code> inside your project.</li>
       <li><strong>Deploy scans in the build script</strong> — The mandatory pre-deploy security scans (PII, tokens, third-party scripts, Keystatic routes) now run as part of <code>npm run predeploy</code>.</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Platform-aware setup</strong> — Port forwarding auto-configures on macOS, with clear manual instructions for Linux and Windows. Image processing uses Sharp everywhere instead of macOS-only <code>sips</code>.</li>
       <li><strong>Skills updated for all platforms</strong> — Start, deploy, check, domain, and import skills no longer assume macOS commands. Platform-specific behavior is handled automatically.</li>
@@ -102,20 +102,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.10.0 <span class="release-date">March 4, 2026</span></h2>
     <p>Fewer commands, more AI tools, and support for every major coding assistant.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>CSS animations</strong> — Ask the AI to add hover effects, scroll reveals, page transitions, or any CSS animation. It uses modern CSS features like scroll-driven animations and view transitions, with automatic reduced-motion support for accessibility.</li>
       <li><strong>Verbose or quiet mode</strong> — During setup, choose whether the AI explains each step before doing it, or just gets things done silently. Saved as a preference in your site config.</li>
       <li><strong>Automatic share images</strong> — OG images and Apple touch icons are now generated from your brand colors during setup and design changes. No more bare link previews in iMessage, Slack, or social media.</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>5 commands instead of 9</strong> — Slash commands streamlined to <code>/start</code>, <code>/deploy</code>, <code>/check</code>, <code>/domain</code>, and <code>/import</code>. Everything else — adding pages, changing the design, updating dependencies, adding animations — you just ask in plain English. The AI handles it.</li>
       <li><strong>Check and fix are one command</strong> — <code>/check</code> now diagnoses <em>and</em> fixes problems. No more switching between separate audit and repair commands.</li>
     </ul>
 
-    <h3>Removed</h3>
+    <h3>🗑️ Removed</h3>
     <ul>
       <li><code>/design-interview</code>, <code>/animate</code>, <code>/new-page</code> as slash commands — these still work, but the AI invokes them automatically when you describe what you want.</li>
       <li><code>/fix</code> and <code>/update</code> commands — merged into <code>/check</code> and conversational maintenance respectively.</li>
@@ -126,14 +126,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.9.14 <span class="release-date">March 4, 2026</span></h2>
     <p>Five more import platforms and better guidance for every migration.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>5 more import platforms</strong> — Webflow, GoDaddy Website Builder, Carrd, Micro.blog, and WriteFreely/Write.as now supported, bringing the total to 25+ platforms.</li>
       <li><strong>Calendly integration</strong> — Documentation for adding Calendly scheduling to your site as an alternative to Cal.com.</li>
       <li><strong>Import quality principles</strong> — 9 universal rules the AI follows during every import: content accuracy, local images, provenance tracking, no third-party embeds, and more.</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Shared import guidance</strong> — Common migration patterns (HTML-to-Markdown, image CDN handling, pagination, redirects) are now documented once and referenced across all 25 platform guides. Less duplication, more consistency.</li>
       <li><strong>Clearer expectations</strong> — After an import, the AI now tells you that design tweaks come next — so you know the migration isn't the final step.</li>
@@ -144,14 +144,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.9.13 <span class="release-date">March 4, 2026</span></h2>
     <p>Import your existing site, send newsletters, and understand why every technical choice was made.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Import your existing website</strong> — The new <code>/import</code> command migrates content from 25+ platforms including WordPress, Squarespace, Wix, Ghost, Medium, Substack, Shopify, Weebly, and 10 static site generators. Blog posts, images, and pages come over with redirect mappings so you don't lose search traffic.</li>
       <li><strong>Newsletter integration</strong> — Use Ghost as a headless newsletter backend or Buttondown as a lightweight alternative. Write posts in Keystatic, then push them to subscribers via email.</li>
       <li><strong>Transparent decisions</strong> — 12 architectural decision records explain why Anglesite uses Astro, Cloudflare, vanilla CSS, system fonts, and every other technical choice. Each one documents the tradeoffs so you can change anything with full context.</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Plugin best practices</strong> — Skill permissions moved to per-skill frontmatter. A deploy hook now blocks publishing if the security scan fails.</li>
     </ul>
@@ -161,7 +161,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.9.11 <span class="release-date">March 3, 2026</span></h2>
     <p>Smoother setup, fewer surprises, and the option to let the AI make all the design choices for you.</p>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Questions first, actions later</strong> — The AI now asks all its questions before doing anything, so you're never surprised by a permission prompt you don't understand.</li>
       <li><strong>"Design it for me" option</strong> — If you don't want to make design decisions, tell the AI to pick for you. It'll choose something appropriate for your site type.</li>
@@ -170,7 +170,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><strong>Dev toolbar hidden</strong> — The Astro developer toolbar no longer appears in your preview. One less confusing thing on screen.</li>
     </ul>
 
-    <h3>Removed</h3>
+    <h3>🗑️ Removed</h3>
     <ul>
       <li>Standalone <code>/setup</code> command — Consolidated into <code>/start</code>, which now handles first-run setup automatically.</li>
     </ul>
@@ -180,13 +180,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.9.1 <span class="release-date">March 3, 2026</span></h2>
     <p>Plugin distribution fixes, inclusive site types, and a version stamp on every page.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>Generator meta tag</strong> — Every page now includes the Anglesite version, AI model, and Astro version. Useful for debugging and knowing exactly what built your site.</li>
       <li><strong>GitHub plugin install</strong> — Added marketplace.json so the plugin can be installed directly from GitHub in Claude Code.</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>All site types, not just business</strong> — Portfolios, personal sites, blogs, nonprofits, and more are now first-class citizens alongside small business sites.</li>
       <li><strong>TypeScript setup scripts</strong> — Internal scripts converted from shell to TypeScript for better error handling and cross-platform support.</li>
@@ -197,7 +197,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Version 0.9.0 <span class="release-date">March 3, 2026</span></h2>
     <p>First public pre-release. Anglesite ships as a Claude Code plugin with everything you need to build, design, and publish a website.</p>
 
-    <h3>New</h3>
+    <h3>✨ New</h3>
     <ul>
       <li><strong>9 slash commands</strong> — <code>/start</code>, <code>/deploy</code>, <code>/design-interview</code>, <code>/check</code>, <code>/fix</code>, <code>/update</code>, <code>/new-page</code>, <code>/setup</code>, and <code>/domain</code> give you a full webmaster toolkit.</li>
       <li><strong>56 business types</strong> — Tell the AI what kind of site you need and it tailors the structure, content prompts, and structured data to match.</li>
@@ -211,7 +211,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><strong>Dual license</strong> — Code is ISC licensed (do what you want). Content templates are CC BY 4.0 (use freely, give credit).</li>
     </ul>
 
-    <h3>Improved</h3>
+    <h3>🔧 Improved</h3>
     <ul>
       <li><strong>Plugin format</strong> — Anglesite installs as a Claude Code plugin instead of requiring a separate project clone.</li>
       <li><strong>All DNS through the API</strong> — No more switching to the Cloudflare dashboard for DNS records. The AI handles it directly.</li>
@@ -219,7 +219,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><strong>Silent git</strong> — The AI manages version control behind the scenes. You never need to think about commits or branches.</li>
     </ul>
 
-    <h3>Removed</h3>
+    <h3>🗑️ Removed</h3>
     <ul>
       <li>Customer management feature (not a core webmaster task)</li>
       <li>iCloud sync workarounds (no longer needed)</li>
