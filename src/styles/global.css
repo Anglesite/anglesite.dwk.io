@@ -153,7 +153,7 @@ header .logo {
   flex-shrink: 0;
 }
 
-nav ul {
+header nav ul {
   display: flex;
   gap: var(--space-md);
   list-style: none;
@@ -161,15 +161,15 @@ nav ul {
   margin: 0;
 }
 
-nav a {
+header nav a {
   text-decoration: none;
   color: var(--color-muted);
   font-weight: 500;
   transition: color 0.15s;
 }
 
-nav a:hover,
-nav a[aria-current="page"] {
+header nav a:hover,
+header nav a[aria-current="page"] {
   color: var(--color-primary);
 }
 
