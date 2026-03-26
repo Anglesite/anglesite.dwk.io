@@ -12,7 +12,7 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
 
 <BaseLayout title="Contact" description={`Get in touch with ${siteName}.`}>
   <h1>Contact</h1>
-  <p>Send us a message and we'll get back to you.</p>
+  <p>Send a message and I'll make sure it gets to the right person.</p>
 
   <form method="POST" action={workerUrl} class="contact-form">
     <div class="form-field">
