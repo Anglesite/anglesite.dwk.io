@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Sustainability — Anglesite"
+  description="How Anglesite uses static hosting to reduce website carbon emissions by up to 90% compared to traditional CMS platforms."
+>
+  <h1>Lighter on the planet</h1>
+
+  <p>Static websites don't run servers around the clock. Every page is pre-built HTML served from the edge — no database queries, no PHP execution, no always-on application server. That architectural difference translates directly into lower energy use and lower carbon emissions.</p>
+
+  <h2>The numbers</h2>
+
+  <p>Using the Sustainable Web Design Model v4 (SWDM v4) from the <a href="https://www.thegreenwebfoundation.org/">Green Web Foundation</a>, cross-validated against the OneByte model, and sourced from <a href="https://almanac.httparchive.org/en/2024/">HTTP Archive 2024 Web Almanac</a> CMS data:</p>
+
+  <div class="stats" style="justify-content: flex-start;">
+    <div class="stat">
+      <span class="stat-number">85%</span>
+      <span class="stat-label">less carbon than WordPress</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">86%</span>
+      <span class="stat-label">less carbon than Wix</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">90%</span>
+      <span class="stat-label">less carbon than Squarespace</span>
+    </div>
+  </div>
+
+  <h2>Why static sites are greener</h2>
+
+  <ul>
+    <li><strong>No application server.</strong> Traditional CMS platforms run PHP, Node.js, or Python processes continuously. Static sites are just files.</li>
+    <li><strong>No database.</strong> Every WordPress page hit queries MySQL. Static sites have zero database overhead.</li>
+    <li><strong>Edge delivery.</strong> Cloudflare Pages serves files from 300+ locations worldwide, minimizing network distance and energy per request.</li>
+    <li><strong>Smaller pages.</strong> Anglesite builds lean HTML with minimal JavaScript. The median CMS page is 3–5× heavier.</li>
+    <li><strong>Green hosting.</strong> Cloudflare is a <a href="https://www.thegreenwebfoundation.org/directory/">verified green host</a> per the Green Web Foundation.</li>
+  </ul>
+
+  <h2>Verification</h2>
+
+  <p>This site's green hosting status can be verified at the <a href="https://www.thegreenwebfoundation.org/green-web-check/?url=anglesite.dwk.io">Green Web Foundation checker</a>. Our <a href="/carbon.txt">carbon.txt</a> file follows the <a href="https://carbontxt.org/">carbon.txt specification</a>.</p>
+
+  <h2>Methodology</h2>
+
+  <p>The full white paper with methodology, data sources, and calculations is coming soon.</p>
+</BaseLayout>
