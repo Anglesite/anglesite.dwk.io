@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import TileCard from "../../components/TileCard.astro";
 import { websiteTypes } from "../../data/website-types";
 
 const jsonLd = {
@@ -22,12 +23,12 @@ const jsonLd = {
   </section>
 
   <section class="section">
-    <div class="type-grid">
+    <div class="feature-grid">
       {websiteTypes.map((type) => (
-        <a href={`/website-types/${type.slug}`} class="type-card">
-          <h2><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={type.icon} /> {type.name}</h2>
-          <p>{type.desc}</p>
-        </a>
+        <TileCard title={type.name} href={`/website-types/${type.slug}`}>
+          <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={type.icon} />
+          {type.desc}
+        </TileCard>
       ))}
     </div>
   </section>
@@ -38,39 +39,3 @@ const jsonLd = {
     <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
   </section>
 </BaseLayout>
-
-<style>
-  .type-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: var(--space-md);
-  }
-
-  .type-card {
-    display: block;
-    padding: var(--space-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .type-card:hover {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .type-card h2 {
-    font-size: var(--font-size-lg);
-    margin: 0 0 var(--space-xs);
-    color: var(--color-text);
-  }
-
-  .type-card p {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: var(--font-size-sm);
-  }
-</style>

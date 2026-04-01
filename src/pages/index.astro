@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TileCard from "../components/TileCard.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -52,78 +53,78 @@ const jsonLd = {
   <section class="section">
     <h2>What I can do</h2>
     <div class="feature-grid">
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> Build you a real website</h3>
-        <p>Static HTML, CSS, and JS. Fast, secure, accessible, and mobile-ready from day one. I use <a href="/astro">Astro</a> under the hood — no runtime, no database, no moving parts.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /><path d="M16 10h.01" /><path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg> Keep it free to run</h3>
-        <p>I host your site on <a href="/cloudflare">Cloudflare Pages</a> for free. The only cost is a domain name (~$10/year) — and even that's optional.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg> Help people find you</h3>
-        <p>I add <a href="/structured-data">structured data</a>, meta tags, and a sitemap tailored to your industry — so search engines know exactly what your site is about. No SEO plugins, no guesswork.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg> Never miss a lead</h3>
-        <p>I add a <a href="/contact-forms">contact form</a> that sends customer inquiries straight to your inbox — with spam protection built in. No signup, no monthly fee, no data stored.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Keep your site secure</h3>
-        <p>I scan every deploy for leaked data, exposed tokens, and unauthorized scripts — and block it if anything fails. Static hosting means no server to hack, HTTPS everywhere, and zero third-party code.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg> Forget about maintenance</h3>
-        <p>No plugins to update. No database to patch. No hosting bill that surprises you. When something does need attention, just say "check my site" or "update my site" and I'll handle it.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg> Ask me anything, anytime</h3>
-        <p>I'm your webmaster, not a ticket queue. Need a change, have a question, something looks wrong? Just tell me. I'm here every time you open the conversation.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> Make sure you own everything</h3>
-        <p>Your code, your domain, your content. You can export it, move it, or host it anywhere. I never lock you in. <a href="/export">Edit it yourself in VS Code</a>.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg> Know 56 types of sites</h3>
-        <p>I have industry-specific guidance for businesses, portfolios, nonprofits, and more. Hours, maps, booking links, DNS, email — I handle it. <a href="/website-types">See all 56</a>.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M2 15h10" /><path d="m9 18 3-3-3-3" /></svg> Import your old site</h3>
-        <p>Moving from WordPress, Squarespace, Wix, or one of 20+ other platforms? I'll migrate your posts, images, and redirects.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg> Tell you how your site is doing</h3>
-        <p>What pages are people reading? Where are they coming from? Which days are busiest? Just ask — I'll tell you in plain English, not a dashboard.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> Handle your domain</h3>
-        <p>I configure DNS records, email forwarding, Bluesky custom handles, and Google verification — the stuff that usually takes hours of Googling. Just tell me what you need.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg> Respect your visitors' privacy</h3>
-        <p>No cookies, no tracking scripts, no third-party JavaScript. The only analytics are Cloudflare's — cookieless, privacy-first, and GDPR-friendly by default.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg> Write and publish a blog</h3>
-        <p>I include a visual editor so you can write posts, add images, and publish — without touching code. Your blog gets RSS, a sitemap, and social sharing tags automatically. <a href="/blog-publishing">See how it works</a>.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg> Connect your favorite tools</h3>
-        <p>I integrate with Square, Google Business, Cal.com, Buttondown, and more — using styled links, not embedded scripts. Your site stays fast and private.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg> Set up newsletters</h3>
-        <p>I can connect Buttondown or Mailchimp so your blog posts go straight to subscribers by email. Write once, deliver everywhere.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg> Put you on the indie web</h3>
-        <p>I set up microformats, RSS, rel="me" links, and POSSE syndication. Publish on your site first, share to social media second. <a href="/indie-web">Learn why it matters</a>.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg> Stay open source</h3>
-        <p>My code is ISC licensed, content templates are CC BY 4.0. Read the code, fork it, contribute. I'm built in the open on <a href="https://github.com/Anglesite/anglesite">GitHub</a>.</p>
-      </div>
+      <TileCard title="Build you a real website">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+        Static HTML, CSS, and JS. Fast, secure, accessible, and mobile-ready from day one. I use <a href="/astro">Astro</a> under the hood — no runtime, no database, no moving parts.
+      </TileCard>
+      <TileCard title="Keep it free to run">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /><path d="M16 10h.01" /><path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg>
+        I host your site on <a href="/cloudflare">Cloudflare Pages</a> for free. The only cost is a domain name (~$10/year) — and even that's optional.
+      </TileCard>
+      <TileCard title="Help people find you">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+        I add <a href="/structured-data">structured data</a>, meta tags, and a sitemap tailored to your industry — so search engines know exactly what your site is about. No SEO plugins, no guesswork.
+      </TileCard>
+      <TileCard title="Never miss a lead">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg>
+        I add a <a href="/contact-forms">contact form</a> that sends customer inquiries straight to your inbox — with spam protection built in. No signup, no monthly fee, no data stored.
+      </TileCard>
+      <TileCard title="Keep your site secure">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+        I scan every deploy for leaked data, exposed tokens, and unauthorized scripts — and block it if anything fails. Static hosting means no server to hack, HTTPS everywhere, and zero third-party code.
+      </TileCard>
+      <TileCard title="Forget about maintenance">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg>
+        No plugins to update. No database to patch. No hosting bill that surprises you. When something does need attention, just say "check my site" or "update my site" and I'll handle it.
+      </TileCard>
+      <TileCard title="Ask me anything, anytime">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+        I'm your webmaster, not a ticket queue. Need a change, have a question, something looks wrong? Just tell me. I'm here every time you open the conversation.
+      </TileCard>
+      <TileCard title="Make sure you own everything">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg>
+        Your code, your domain, your content. You can export it, move it, or host it anywhere. I never lock you in. <a href="/export">Edit it yourself in VS Code</a>.
+      </TileCard>
+      <TileCard title="Know 56 types of sites">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>
+        I have industry-specific guidance for businesses, portfolios, nonprofits, and more. Hours, maps, booking links, DNS, email — I handle it. <a href="/website-types">See all 56</a>.
+      </TileCard>
+      <TileCard title="Import your old site">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M2 15h10" /><path d="m9 18 3-3-3-3" /></svg>
+        Moving from WordPress, Squarespace, Wix, or one of 20+ other platforms? I'll migrate your posts, images, and redirects.
+      </TileCard>
+      <TileCard title="Tell you how your site is doing">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>
+        What pages are people reading? Where are they coming from? Which days are busiest? Just ask — I'll tell you in plain English, not a dashboard.
+      </TileCard>
+      <TileCard title="Handle your domain">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+        I configure DNS records, email forwarding, Bluesky custom handles, and Google verification — the stuff that usually takes hours of Googling. Just tell me what you need.
+      </TileCard>
+      <TileCard title="Respect your visitors' privacy">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg>
+        No cookies, no tracking scripts, no third-party JavaScript. The only analytics are Cloudflare's — cookieless, privacy-first, and GDPR-friendly by default.
+      </TileCard>
+      <TileCard title="Write and publish a blog">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg>
+        I include a visual editor so you can write posts, add images, and publish — without touching code. Your blog gets RSS, a sitemap, and social sharing tags automatically. <a href="/blog-publishing">See how it works</a>.
+      </TileCard>
+      <TileCard title="Connect your favorite tools">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg>
+        I integrate with Square, Google Business, Cal.com, Buttondown, and more — using styled links, not embedded scripts. Your site stays fast and private.
+      </TileCard>
+      <TileCard title="Set up newsletters">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
+        I can connect Buttondown or Mailchimp so your blog posts go straight to subscribers by email. Write once, deliver everywhere.
+      </TileCard>
+      <TileCard title="Put you on the indie web">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg>
+        I set up microformats, RSS, rel="me" links, and POSSE syndication. Publish on your site first, share to social media second. <a href="/indie-web">Learn why it matters</a>.
+      </TileCard>
+      <TileCard title="Stay open source">
+        <svg slot="icon" class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+        My code is ISC licensed, content templates are CC BY 4.0. Read the code, fork it, contribute. I'm built in the open on <a href="https://github.com/Anglesite/anglesite">GitHub</a>.
+      </TileCard>
     </div>
   </section>
 
@@ -151,18 +152,15 @@ const jsonLd = {
     <h2>Who I'm for</h2>
     <p>Anyone who wants a website without the usual tradeoffs.</p>
     <div class="feature-grid">
-      <div class="card">
-        <h3>Website owners</h3>
-        <p>I'll get you a professional website without a web agency or coding skills. Your business, your art, your nonprofit — online in minutes.</p>
-      </div>
-      <div class="card">
-        <h3>Indie web builders</h3>
-        <p>I help you own your online presence. No algorithms, no platforms, no middlemen. Just you and your corner of the web.</p>
-      </div>
-      <div class="card">
-        <h3>Developers</h3>
-        <p>I give you an Astro project with sane defaults, good structure, and zero lock-in. Use it as a starter, extend it, fork it, make it yours.</p>
-      </div>
+      <TileCard title="Website owners">
+        I'll get you a professional website without a web agency or coding skills. Your business, your art, your nonprofit — online in minutes.
+      </TileCard>
+      <TileCard title="Indie web builders">
+        I help you own your online presence. No algorithms, no platforms, no middlemen. Just you and your corner of the web.
+      </TileCard>
+      <TileCard title="Developers">
+        I give you an Astro project with sane defaults, good structure, and zero lock-in. Use it as a starter, extend it, fork it, make it yours.
+      </TileCard>
     </div>
   </section>
 
