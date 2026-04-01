@@ -146,5 +146,13 @@ const faq = defineCollection({
   }),
 });
 
-/** All content collections exported for Astro's build pipeline. */
-export const collections = { posts, services, team, testimonials, gallery, events, faq };
+/**
+ * Active content collections exported for Astro's build pipeline.
+ *
+ * All collections (posts, services, team, testimonials, gallery, events, faq)
+ * are defined above but not exported until they have content — this avoids
+ * glob-loader warnings during build. Re-add them to this export when the
+ * Keystatic CMS creates the first entry in each collection. Also re-add the
+ * blog pages (src/pages/blog/) and RSS endpoint (src/pages/rss.xml.ts).
+ */
+export const collections = {};

@@ -27,6 +27,7 @@ System fonts only (no external font loading).
 - `/getting-started` — Installation, prerequisites
 - `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes generated from the CHANGELOG
+- `/website-types` — All 56 industry-specific site types with brief descriptions; each links to `/website-types/[slug]` subpages rendering the full SMB guide from `docs/smb/`
 - GitHub (external link) — Source code, issues, contributions
 
 Blog infrastructure (content collections, Keystatic CMS, RSS feed) is scaffolded but not active. Can be enabled later.
