@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Edit Your Site in VS Code — Anglesite"
+  description="Your Anglesite site is a standard Astro project. Open it in VS Code, edit any file, and take it wherever you want. No lock-in, no export needed."
+>
+  <h1>Edit your site in VS Code</h1>
+
+  <p>Your Anglesite site is a standard Astro project — HTML, CSS, TypeScript, and Markdoc content files sitting on your computer. There's nothing proprietary. No export step, no migration tool. It's already yours.</p>
+
+  <section class="section">
+    <h2>Your site is just files</h2>
+
+    <p>When Anglesite builds your site, it creates a normal <a href="https://astro.build">Astro</a> project with a standard directory structure. Every file is readable, editable, and portable. You can open it in any text editor — VS Code, Sublime Text, Vim, whatever you prefer.</p>
+
+    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: Project folder open in VS Code showing the standard Astro file structure">
+      <p>Screenshot: Project folder in VS Code</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Open your site in VS Code</h2>
+
+    <p>Navigate to your project directory in a terminal and run:</p>
+
+    <pre><code>code .</code></pre>
+
+    <p>Or open VS Code and use <strong>File &gt; Open Folder</strong>, then select your project directory.</p>
+
+    <div class="card">
+      <h3>Install the Astro extension</h3>
+      <p>For the best editing experience, install the <a href="https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode">Astro VS Code extension</a>. It gives you syntax highlighting, IntelliSense, and error checking for <code>.astro</code> files — the same benefits you get with HTML and TypeScript but tailored to Astro's component format.</p>
+    </div>
+
+    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: VS Code with the Astro extension installed, showing syntax highlighting in an .astro file">
+      <p>Screenshot: VS Code with Astro extension</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Key files and folders</h2>
+
+    <p>Here's what lives where in your project.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>src/pages/</code></td>
+          <td>Your pages — each <code>.astro</code> file becomes a URL on your site</td>
+        </tr>
+        <tr>
+          <td><code>src/layouts/</code></td>
+          <td>Page templates (header, footer, meta tags)</td>
+        </tr>
+        <tr>
+          <td><code>src/styles/global.css</code></td>
+          <td>Colors, fonts, spacing — the whole visual design</td>
+        </tr>
+        <tr>
+          <td><code>src/content/</code></td>
+          <td>Blog posts, services, team bios (Markdoc files)</td>
+        </tr>
+        <tr>
+          <td><code>public/</code></td>
+          <td>Images, favicon, and other static files</td>
+        </tr>
+        <tr>
+          <td><code>.site-config</code></td>
+          <td>Site settings — domain, name, business type</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: VS Code file explorer showing the project file tree with src, public, and config files">
+      <p>Screenshot: File tree in VS Code</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Make a change</h2>
+
+    <p>Edit any file and save. If the dev server is running, changes appear instantly in your browser.</p>
+
+    <p>Start the dev server with:</p>
+
+    <pre><code>npm run dev</code></pre>
+
+    <p>Then open the local URL it prints (usually <code>https://localhost:4321</code>). Every time you save a file, the browser refreshes automatically.</p>
+
+    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: Split view showing a code edit in VS Code on the left and the live preview in a browser on the right">
+      <p>Screenshot: Live preview of an edit</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Use Claude Code alongside VS Code</h2>
+
+    <p>Your site was built with <a href="https://claude.ai/code">Claude Code</a> — and you can keep using it for AI-assisted editing. Run Claude Code in your terminal while VS Code is open, and you get the best of both worlds: direct file editing when you want precision, and natural-language commands when you want speed.</p>
+
+    <p>Ask Claude Code to add a page, change colors, write a blog post, or fix a bug. It edits the same files VS Code has open, and changes show up in both places instantly.</p>
+  </section>
+
+  <section class="section">
+    <h2>Take it with you</h2>
+
+    <p>If you ever want to stop using Anglesite, there's nothing to export. Your site is already a standard project on your computer.</p>
+
+    <ul>
+      <li><strong>Your code is already on your computer.</strong> Every file, every image, every config. It's all in that project folder.</li>
+      <li><strong>Push to any Git host.</strong> GitHub, GitLab, Bitbucket — wherever you keep code.</li>
+      <li><strong>Deploy to any static host.</strong> Cloudflare Pages, Netlify, Vercel, or your own server. Astro builds to plain HTML.</li>
+      <li><strong>No export step, no migration tool.</strong> There's no proprietary format to convert from. It's already standard web technology.</li>
+    </ul>
+
+    <p>You own your site completely. Always have, always will.</p>
+  </section>
+
+  <style>
+    .screenshot-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 12rem;
+      margin: var(--space-lg) 0;
+      padding: var(--space-lg);
+      background: var(--color-surface);
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-muted);
+      font-style: italic;
+      text-align: center;
+    }
+  </style>
+</BaseLayout>
