@@ -29,25 +29,37 @@ function isRateLimited(ip) {
   return false;
 }
 
-function corsHeaders(origin) {
+function isAllowedOrigin(origin, siteDomain) {
+  if (!origin || !siteDomain) return false;
+  const allowed = `https://${siteDomain}`;
+  return origin === allowed || origin === `https://www.${siteDomain}`;
+}
+
+function corsHeaders(origin, siteDomain) {
+  if (!isAllowedOrigin(origin, siteDomain)) return {};
   return {
-    "Access-Control-Allow-Origin": origin || "*",
+    "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
 }
 
 async function verifyTurnstile(token, secret, ip) {
-  const response = await fetch(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
-    },
-  );
-  const result = await response.json();
-  return result.success === true;
+  try {
+    const response = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+      },
+    );
+    const result = await response.json();
+    return result.success === true;
+  } catch (err) {
+    console.error("Turnstile verification failed:", err);
+    return false;
+  }
 }
 
 function validateInput(name, email, message) {
@@ -62,7 +74,12 @@ function validateInput(name, email, message) {
   return errors;
 }
 
+function sanitizeName(name) {
+  return String(name).replace(/[\r\n\0]/g, "").trim();
+}
+
 async function sendEmail(env, name, email, message) {
+  const safeName = sanitizeName(name);
   const response = await fetch("https://api.mailchannels.net/tx/v1/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -72,10 +89,10 @@ async function sendEmail(env, name, email, message) {
       ],
       from: {
         email: `contact@${env.SITE_DOMAIN}`,
-        name: `${name} via contact form`,
+        name: `${safeName} via contact form`,
       },
-      reply_to: { email, name },
-      subject: `Contact form: ${name}`,
+      reply_to: { email, name: safeName },
+      subject: `Contact form: ${safeName}`,
       content: [
         {
           type: "text/plain",
@@ -92,13 +109,13 @@ export default {
     const origin = request.headers.get("Origin");
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+      return new Response(null, { status: 204, headers: corsHeaders(origin, env.SITE_DOMAIN) });
     }
 
     if (request.method !== "POST") {
       return new Response("Method not allowed", {
         status: 405,
-        headers: corsHeaders(origin),
+        headers: corsHeaders(origin, env.SITE_DOMAIN),
       });
     }
 
@@ -107,30 +124,40 @@ export default {
     if (isRateLimited(ip)) {
       return new Response("Too many requests. Please wait a minute.", {
         status: 429,
-        headers: corsHeaders(origin),
+        headers: corsHeaders(origin, env.SITE_DOMAIN),
       });
     }
 
     const contentType = request.headers.get("Content-Type") || "";
     let name, email, message, turnstileToken;
 
-    if (contentType.includes("application/x-www-form-urlencoded")) {
-      const formData = await request.formData();
-      name = formData.get("name");
-      email = formData.get("email");
-      message = formData.get("message");
-      turnstileToken = formData.get("cf-turnstile-response");
-    } else if (contentType.includes("application/json")) {
-      const body = await request.json();
-      name = body.name;
-      email = body.email;
-      message = body.message;
-      turnstileToken = body["cf-turnstile-response"];
-    } else {
-      return new Response("Unsupported content type", {
-        status: 415,
-        headers: corsHeaders(origin),
-      });
+    try {
+      if (contentType.includes("application/x-www-form-urlencoded")) {
+        const formData = await request.formData();
+        name = formData.get("name");
+        email = formData.get("email");
+        message = formData.get("message");
+        turnstileToken = formData.get("cf-turnstile-response");
+      } else if (contentType.includes("application/json")) {
+        const body = await request.json();
+        name = body.name;
+        email = body.email;
+        message = body.message;
+        turnstileToken = body["cf-turnstile-response"];
+      } else {
+        return new Response("Unsupported content type", {
+          status: 415,
+          headers: corsHeaders(origin, env.SITE_DOMAIN),
+        });
+      }
+    } catch {
+      return new Response(
+        JSON.stringify({ errors: ["Invalid request body."] }),
+        {
+          status: 400,
+          headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
+        },
+      );
     }
 
     // Validate input
@@ -138,7 +165,7 @@ export default {
     if (errors.length > 0) {
       return new Response(JSON.stringify({ errors }), {
         status: 400,
-        headers: { ...corsHeaders(origin), "Content-Type": "application/json" },
+        headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
       });
     }
 
@@ -149,7 +176,7 @@ export default {
         {
           status: 400,
           headers: {
-            ...corsHeaders(origin),
+            ...corsHeaders(origin, env.SITE_DOMAIN),
             "Content-Type": "application/json",
           },
         },
@@ -167,7 +194,7 @@ export default {
         {
           status: 403,
           headers: {
-            ...corsHeaders(origin),
+            ...corsHeaders(origin, env.SITE_DOMAIN),
             "Content-Type": "application/json",
           },
         },
@@ -185,7 +212,7 @@ export default {
         {
           status: 500,
           headers: {
-            ...corsHeaders(origin),
+            ...corsHeaders(origin, env.SITE_DOMAIN),
             "Content-Type": "application/json",
           },
         },
@@ -199,7 +226,7 @@ export default {
 
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
-      headers: { ...corsHeaders(origin), "Content-Type": "application/json" },
+      headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
     });
   },
 };

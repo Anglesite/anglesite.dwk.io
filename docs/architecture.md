@@ -4,11 +4,19 @@
 
 **Astro 5** — Static site generator. Fast builds, zero JS by default, great for content sites.
 
+**Keystatic CMS** — Browser-based editor at `/keystatic`. Writes `.mdoc` files directly. No database.
+
 **TypeScript strict** — Build-time errors instead of runtime failures. Better error messages from Claude Code.
 
 **Cloudflare Pages** — Free hosting with edge CDN. Direct deploy via Wrangler (no GitHub needed).
 
 **Cloudflare Web Analytics** — Free, privacy-first (no cookies). Auto-injected into Pages projects.
+
+## Content collections
+
+Blog posts in `src/content/posts/`. Schema defined in both `src/content.config.ts` (Astro) and `keystatic.config.ts` (editor). Keep them in sync.
+
+Menu data uses three linked collections: `menus` (e.g. Lunch, Dinner), `menuSections` (e.g. Appetizers, Entrees), and `menuItems` (individual dishes). Sections reference a menu, items reference a section. This supports multi-menu restaurants with independent item management. Content lives in `src/content/menus/`, `src/content/menuSections/`, and `src/content/menuItems/`.
 
 ## Styling
 
@@ -31,6 +39,12 @@ System fonts only (no external font loading).
 - GitHub (external link) — Source code, issues, contributions
 
 Blog infrastructure (content collections, Keystatic CMS, RSS feed) is scaffolded but not active. Can be enabled later.
+
+## Blog archive strategy
+
+The blog listing page (`/blog/`) shows posts from the last 30 days, newest first. Older posts live at `/blog/archive/`, also newest first. This keeps the main blog page fresh without deleting anything.
+
+Posts with `draft: true` are excluded from both pages in production builds.
 
 ## Output
 
