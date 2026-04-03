@@ -1,0 +1,256 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Hosted on Cloudflare — Anglesite",
+  description:
+    "Anglesite websites run on Cloudflare's global network for free — fast, secure, and reliable without any hosting bills.",
+  url: new URL("/cloudflare", Astro.site).toString(),
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout
+  title="Hosted on Cloudflare — Anglesite"
+  description="Anglesite websites run on Cloudflare's global network for free — fast, secure, and reliable without any hosting bills."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Hosted on Cloudflare.<br />Free forever.</h1>
+    <p>
+      Your site runs on one of the world's fastest networks — 300+ data centers,
+      automatic HTTPS, built-in security — and you never pay a hosting bill.
+    </p>
+  </section>
+
+  <!-- What you get -->
+  <section class="section">
+    <h2>What you get</h2>
+    <p>Every Anglesite website includes all of this, at no cost.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+          Cloudflare Pages
+        </h3>
+        <p>
+          Your site is hosted as a static site with automatic deploys. Push your
+          code, and your site updates within seconds. The free tier includes
+          unlimited sites, unlimited bandwidth, and 500 builds per month.
+        </p>
+        <p><a href="https://developers.cloudflare.com/pages/">Cloudflare Pages docs</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+          Global CDN
+        </h3>
+        <p>
+          Your site is cached on over 300 data centers worldwide. When someone
+          visits, they get served from the nearest location — so your site loads
+          fast whether they're in Tokyo, Toronto, or Tucson.
+        </p>
+        <p><a href="https://www.cloudflare.com/network/">Cloudflare network map</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          Free SSL / HTTPS
+        </h3>
+        <p>
+          Every page on your site is encrypted automatically. Cloudflare issues
+          and renews TLS certificates for you — no setup, no expiration
+          surprises. The padlock icon just works.
+        </p>
+        <p><a href="https://developers.cloudflare.com/ssl/">Cloudflare SSL docs</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+          DDoS protection
+        </h3>
+        <p>
+          Cloudflare automatically blocks malicious traffic before it reaches
+          your site. Distributed denial-of-service attacks — where someone
+          tries to overwhelm your site with fake visitors — are stopped at the
+          network edge. Always on, always free.
+        </p>
+        <p><a href="https://developers.cloudflare.com/ddos-protection/">DDoS protection docs</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>
+          Web Analytics
+        </h3>
+        <p>
+          See how many people visit your site, which pages they read, and where
+          they come from — without cookies, without collecting personal data,
+          and without slowing your site down. Automatically included and
+          GDPR-friendly.
+        </p>
+        <p><a href="https://developers.cloudflare.com/analytics/web-analytics/">Web Analytics docs</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="M9.1 12a2.1 2.1 0 0 1 0-4.2 2.1 2.1 0 0 1 0 4.2" /><path d="M14.9 12a2.1 2.1 0 0 1 0-4.2 2.1 2.1 0 0 1 0 4.2" /></svg>
+          Domain registration
+        </h3>
+        <p>
+          Buy your domain through Cloudflare and pay the wholesale price — no
+          markup, no renewal surprises. Or bring a domain you already own from
+          any registrar. Either way works.
+        </p>
+        <p><a href="https://developers.cloudflare.com/registrar/">Registrar docs</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H20a2 2 0 0 1 2 2v2" /><circle cx="18" cy="16" r="4" /><path d="m19.5 14.5-3 3" /><path d="m16.5 14.5 3 3" /></svg>
+          Workers
+        </h3>
+        <p>
+          Contact forms, newsletter signups, and review collection all run on
+          Cloudflare Workers — tiny serverless functions that execute at the
+          edge, close to your visitors. No backend server to manage. Free tier
+          included.
+        </p>
+        <p><a href="https://developers.cloudflare.com/workers/">Workers docs</a></p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+          Email routing
+        </h3>
+        <p>
+          Get a professional email address at your domain (like hello@yourbusiness.com)
+          that forwards to your personal inbox. No extra email service needed.
+          Free and easy to set up.
+        </p>
+        <p><a href="https://developers.cloudflare.com/email-routing/">Email routing docs</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Default security configuration -->
+  <section class="section">
+    <h2>Secure by default</h2>
+    <p>Anglesite configures these protections automatically on every site. You don't need to touch any of it.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+          Content Security Policy
+        </h3>
+        <p>
+          Only scripts from your own site and Cloudflare's analytics beacon are
+          allowed to run. Everything else is blocked. This means no one can
+          inject malicious code — not through ads, not through browser
+          extensions, not through compromised third parties.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
+          Iframe protection
+        </h3>
+        <p>
+          Your site can't be embedded inside another website (X-Frame-Options:
+          DENY). This prevents clickjacking — a trick where attackers overlay
+          your site with invisible buttons to steal clicks.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg>
+          Strict referrer policy
+        </h3>
+        <p>
+          When visitors click a link on your site, the destination only sees
+          your domain name — not the full page URL. This keeps your visitors'
+          browsing paths private.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /><path d="m15.194 13.707 3.814 1.86-1.86 3.814" /><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /></svg>
+          Permissions Policy
+        </h3>
+        <p>
+          Your site explicitly blocks access to your visitors' camera,
+          microphone, and location. No script — first-party or otherwise — can
+          request these permissions. Visitors browse with confidence.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg>
+          AI crawler blocking
+        </h3>
+        <p>
+          AI bots that scrape websites for training data are blocked at the CDN
+          level by default. Your content stays yours. You can allow specific
+          crawlers later if you want — but the default is to block them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How deploys work -->
+  <section class="section">
+    <h2>How deploys work</h2>
+    <p>Publishing your site is automatic. Here's what happens behind the scenes.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Push to main</h3>
+        <p>
+          When Anglesite deploys your site, it pushes to the <code>main</code> branch.
+          Cloudflare detects the change and builds your site automatically.
+          Within about a minute, the new version is live on your domain.
+        </p>
+      </div>
+      <div class="step">
+        <h3>Preview any branch</h3>
+        <p>
+          Push to any other branch and Cloudflare creates a preview at a unique
+          URL. You can share it, test it, and check it on your phone — all
+          before going live.
+        </p>
+      </div>
+      <div class="step">
+        <h3>Roll back instantly</h3>
+        <p>
+          Something wrong? Every previous deploy is saved. Roll back to any
+          earlier version from the Cloudflare dashboard with one click. Your
+          site is restored in seconds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align: center;">
+    <h2>Ready to get started?</h2>
+    <p>
+      Set up your first Anglesite website in minutes. Free hosting, free SSL,
+      free analytics — all on Cloudflare's network.
+    </p>
+    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+  </section>
+</BaseLayout>
