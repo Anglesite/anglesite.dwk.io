@@ -7,18 +7,19 @@
   --color-surface: #ffffff;
   --color-border: #dcdad4;
 
-  /* Fonts — system-ui headings, humanist body */
-  --font-heading: system-ui, -apple-system, sans-serif;
-  --font-body: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Fonts — Plus Jakarta Sans for everything, JetBrains Mono for metadata */
+  --font-heading: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Type scale — 1.25 ratio (major third). See docs/design-system.md */
-  --font-size-sm: 0.8rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.563rem;
-  --font-size-2xl: 1.953rem;
-  --font-size-3xl: 2.441rem;
-  --font-size-4xl: 3.052rem;
+  /* Type scale — Bento Quiet. Body 0.9375rem, hero clamps. */
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-4xl: 2.875rem;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -62,15 +63,42 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   margin-top: var(--space-lg);
   margin-bottom: var(--space-sm);
 }
 
-h1 { font-size: var(--font-size-4xl); line-height: 1.1; }
-h2 { font-size: var(--font-size-3xl); }
-h3 { font-size: var(--font-size-2xl); }
-h4 { font-size: var(--font-size-xl); }
+h1 {
+  font-size: clamp(2rem, 3.5vw, var(--font-size-4xl));
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+h2 { font-size: var(--font-size-3xl); line-height: 1.15; }
+h3 { font-size: var(--font-size-xl); line-height: 1.25; }
+h4 { font-size: var(--font-size-lg); }
+
+/* Eyebrow — small uppercase mono label that precedes a section heading */
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.eyebrow-link {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.eyebrow-link:hover {
+  color: var(--color-text);
+}
 
 a {
   color: var(--color-primary);
