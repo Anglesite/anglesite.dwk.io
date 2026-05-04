@@ -325,11 +325,11 @@ header nav a.nav-eyebrow {
 }
 
 .card-icon {
-  width: 1em;
-  height: 1em;
-  color: var(--color-primary);
-  vertical-align: -0.125em;
-  margin-right: var(--space-xs);
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
 }
 
 /* Stats */
