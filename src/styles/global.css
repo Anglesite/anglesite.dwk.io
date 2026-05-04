@@ -27,6 +27,7 @@
   --space-md: 1rem;
   --space-lg: 1.5rem;
   --space-xl: 2.5rem;
+  --space-section-md: 3.5rem; /* tablet section padding */
   --space-2xl: 5rem; /* section padding */
 
   /* Bento layout */
@@ -35,6 +36,8 @@
 
   /* Layout */
   --max-width: 80rem; /* 1280px */
+  --page-padding: 80px;
+  --page-padding-mobile: 24px;
 
   /* Radius */
   --radius-sm: 8px;
@@ -64,12 +67,12 @@ html {
 body {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 80px;
+  padding: 0 var(--page-padding);
 }
 
 @media (max-width: 768px) {
   body {
-    padding: 0 24px;
+    padding: 0 var(--page-padding-mobile);
   }
 }
 
@@ -191,7 +194,7 @@ tr:last-child td {
   top: -40px;
   left: 0;
   background: var(--color-primary);
-  color: white;
+  color: #fff;
   padding: var(--space-xs) var(--space-sm);
   z-index: 100;
 }
@@ -216,7 +219,7 @@ header .site-name {
   gap: var(--space-sm);
   text-decoration: none;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
   color: var(--color-text);
 }
@@ -288,15 +291,15 @@ header nav a.nav-eyebrow {
   padding: var(--space-2xl) 0;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .section {
-    padding: 3.5rem 0;
+    padding: var(--space-section-md) 0;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .section {
-    padding: 2.5rem 0;
+    padding: var(--space-xl) 0;
   }
 }
 
@@ -383,7 +386,7 @@ header nav a.nav-eyebrow {
   height: 2.5rem;
   border-radius: 50%;
   background: var(--color-primary);
-  color: white;
+  color: #fff;
   font-weight: 700;
   font-size: var(--font-size-lg);
   margin-bottom: var(--space-sm);
