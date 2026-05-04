@@ -300,15 +300,18 @@ header nav a.nav-eyebrow {
 }
 
 .section h2 {
-  text-align: center;
   margin-top: 0;
 }
 
 .section > p {
-  text-align: center;
   color: var(--color-muted);
   max-width: 36rem;
-  margin: var(--space-sm) auto var(--space-lg);
+  margin: var(--space-sm) 0 var(--space-lg);
+}
+
+/* Bento sections: left-aligned eyebrow + heading */
+.bento-section .eyebrow {
+  margin-bottom: var(--space-sm);
 }
 
 /* Feature grid */
@@ -360,36 +363,20 @@ header nav a.nav-eyebrow {
   margin-top: var(--space-xs);
 }
 
-/* Steps */
+/* Steps — three bento modules with mono numbers */
 .steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: var(--space-lg);
-  counter-reset: step;
+  /* steps now use .bento-grid wrapper; .step is the module itself */
 }
 
 .steps .step {
-  counter-increment: step;
-  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--bento-pad);
 }
 
-.steps .step::before {
-  content: counter(step);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--space-sm);
-}
-
-.steps h3 {
-  margin-top: var(--space-sm);
+.steps .step h3 {
+  margin-top: 0;
   font-size: var(--font-size-xl);
 }
 
