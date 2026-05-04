@@ -310,7 +310,8 @@ header nav a.nav-eyebrow {
 }
 
 /* Bento sections: left-aligned eyebrow + heading */
-.bento-section .eyebrow {
+.bento-section .eyebrow,
+.sub-bento .eyebrow {
   margin-bottom: var(--space-sm);
 }
 
@@ -322,6 +323,12 @@ header nav a.nav-eyebrow {
 }
 
 .feature-grid .card h3 {
+  margin-top: 0;
+  font-size: var(--font-size-xl);
+}
+
+/* Bento grid cards: collapse the gap between card-icon and heading */
+.bento-grid .card h3 {
   margin-top: 0;
   font-size: var(--font-size-xl);
 }
@@ -363,22 +370,8 @@ header nav a.nav-eyebrow {
   margin-top: var(--space-xs);
 }
 
-/* Steps — three bento modules with mono numbers */
-.steps {
-  /* steps now use .bento-grid wrapper; .step is the module itself */
-}
-
-.steps .step {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--bento-pad);
-}
-
-.steps .step h3 {
-  margin-top: 0;
-  font-size: var(--font-size-xl);
-}
+/* Step modules — bento-grid wrapper provides the layout, .step.card provides card chrome */
+/* .bento-grid .card h3 handles the heading override */
 
 /* Footer */
 footer {
@@ -685,7 +678,7 @@ footer a:hover {
 }
 
 /* Bento section utilities */
-.bento-section + .bento-section {
+.sub-bento + .sub-bento {
   margin-top: var(--space-xl);
 }
 
@@ -712,7 +705,18 @@ footer a:hover {
   border-radius: var(--radius-md);
 }
 
+.stat-band .stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 100%;
+  gap: var(--space-lg);
+  margin: 0;
+}
+
 .stat-band .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   flex: 1 1 auto;
   min-width: 12rem;
 }
@@ -725,12 +729,13 @@ footer a:hover {
   letter-spacing: -0.02em;
   line-height: 1;
   display: block;
+  margin: 0;
 }
 
 .stat-band .stat-label {
   font-size: var(--font-size-sm);
   color: var(--color-muted);
-  margin-top: var(--space-xs);
+  margin: var(--space-xs) 0 0 0;
 }
 
 .stat-band-link {
