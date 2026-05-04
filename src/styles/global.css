@@ -177,12 +177,12 @@ tr:last-child td {
 .btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
 .btn-inverted { background: #fff; color: var(--color-text); } /* used in dark CTA section */
 
-/* Cards */
+/* Cards — white modules, hairline border, no shadow */
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-md);
+  padding: var(--bento-pad);
 }
 
 /* Skip link */
