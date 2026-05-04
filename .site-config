@@ -6,4 +6,4 @@ DEV_HOSTNAME=anglesite.dwk.io.local
 AI_MODEL=Claude Opus 4.6
 CF_PROJECT_NAME=anglesite-dwk-io
 SITE_DOMAIN=anglesite.dwk.io
-ANGLESITE_VERSION=1.0.0-beta.3
+ANGLESITE_VERSION=1.0.0-beta.5

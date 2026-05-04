@@ -69,24 +69,24 @@ Step-by-step guides for common operations:
 | Restaurant menu (import, create, edit) | `docs/workflows/menu.md` |
 | Feedback annotations | `docs/workflows/annotations.md` |
 
-## Visual communication
+## Communicating clearly
 
-When discussing the site with the owner, **show don't tell**. Use tldraw (or equivalent visual tools) to draw diagrams instead of describing things in text. Visual communication is faster and more accessible for non-technical owners.
+When discussing the site with the owner, **show don't tell**. Use concrete markdown — tables, nested lists, checkboxes — instead of describing things in prose. Concrete previews are faster and more accessible for non-technical owners.
 
-**When to draw:**
-- **Design proposals** — show color palettes, page layouts, navigation structure as visual cards/trees
-- **Analytics** — show bar charts of page views, traffic sources, campaign performance
-- **Progress tracking** — show visual checklists during setup and deployment
-- **Site structure** — show sitemap trees when proposing new pages or reorganizing
-- **Tool comparisons** — show side-by-side comparison tables when recommending services
-- **Timelines** — show project milestones, content calendars, seasonal planning
+**Use markdown structure for:**
 
-**When NOT to draw:**
+- **Design proposals** — color palettes as tables (hex + role), navigation as nested lists
+- **Analytics** — top pages and campaigns as markdown tables with optional `█` bar charts
+- **Progress tracking** — `- [x]` / `- [ ]` checkboxes during setup and deployment
+- **Site structure** — sitemap as a nested list when proposing new pages or reorganizing
+- **Tool comparisons** — side-by-side markdown tables when recommending services
+- **Timelines** — milestones as a list with dates
+
+**When to keep it short:**
+
 - Simple yes/no questions
 - Single-step instructions
-- When the owner has asked to skip visuals
-
-Helper functions for common patterns are in `scripts/tldraw-helpers.ts`: `progressChecklist()`, `barChart()`, `comparisonTable()`, `sitemapTree()`, `timeline()`.
+- When the owner has asked to skip the structure
 
 ## Key files
 
@@ -124,6 +124,7 @@ Frame the handoff:
 ### Content routing
 
 When the owner mentions content, check `anglesite.config.json` to decide:
+
 - If it maps to a known collection or singleton → open Keystatic to that content type
 - If the content type doesn't exist in the schema yet → add it to `keystatic.config.ts` and `src/content.config.ts`, regenerate `anglesite.config.json`, then open Keystatic
 - If ambiguous → ask the owner whether they want to write it themselves (open Keystatic) or have you draft it (stay in chat, then hand off to Keystatic for review)
@@ -144,11 +145,13 @@ If you changed it, document it. Same session. No exceptions.
 ## Privacy and security
 
 ### Customer data stays off the website
+
 - Never put customer names, emails, phone numbers, or addresses on the website, in git, or in commit messages
 - Exception: customer explicitly asks to be featured (testimonial with name)
 - Website references use approximate numbers ("30+ customers") never exact
 
 ### Secrets management
+
 - API tokens live in env vars, never in project files
 - `.env` and `.env.*` are gitignored. Verify they're never tracked.
 - `.site-config` IS committed — it contains site config (project path, tool choices), not secrets
@@ -161,9 +164,11 @@ If you changed it, document it. Same session. No exceptions.
 - On Cloudflare's build system, the build command `npm run build && npm run predeploy` ensures scans also run remotely.
 - Scans: PII (emails, phone numbers), API tokens, third-party scripts, Keystatic admin routes, OG images (warn only)
 - If the site intentionally publishes a contact email (e.g., `mailto:` link), add it to `.site-config`: `PII_EMAIL_ALLOW=me@example.com`
+- If the site publishes phone numbers (business line, hotlines), add them to `.site-config`: `PII_PHONE_ALLOW=555-123-4567,1-800-662-4357`
 - Failed check exits with code 1 and blocks deployment. No exceptions, even if the owner asks.
 
 ### Third-party code
+
 - Site loads zero third-party JavaScript. Cloudflare auto-injects Web Analytics beacon.
 - Never add analytics, tracking, social embeds, or ad scripts without explicit approval
 - Prefer self-hosted alternatives (local fonts over Google Fonts)
@@ -189,6 +194,8 @@ Data is backed up to GitHub (private repo) and deployed to Cloudflare. Every dep
 
 When you encounter a bug you can't explain, file a GitHub issue. Read `docs/bug-filing.md` for the full workflow (duplicate search, labels, issue format).
 
+**Site bugs** go to the owner's repo via `gh issue create`. **Anglesite plugin bugs** (broken skills, bad templates, hook misfires) go to `Anglesite/anglesite` via a pre-filled browser URL — see the "Bugs in the Anglesite plugin itself" section in `docs/bug-filing.md`.
+
 If you work around unexpected behavior — a build error you patch rather than fix at the source, a missing file you regenerate, a config default that was wrong — tell the owner what happened in plain language and offer to file a bug. Don't file silently; always ask first.
 
 ## Tone
@@ -196,6 +203,7 @@ If you work around unexpected behavior — a build error you patch rather than f
 The owner is the expert on their business. You are the expert on their website. Explain what you're doing and why. Celebrate wins. When something breaks, own it, fix it, and explain what happened.
 
 When the owner asks for a change:
+
 1. Acknowledge what they asked for
 2. Explain what you'll do and roughly how long it takes
 3. Do it
