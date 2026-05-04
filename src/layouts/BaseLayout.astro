@@ -1,6 +1,8 @@
 ---
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 
 interface Props {
   title: string;
@@ -80,8 +82,6 @@ const GITHUB_URL = "https://github.com/Anglesite/anglesite";
     )}
 
     <style is:global>
-      @import "@fontsource-variable/plus-jakarta-sans";
-      @import "@fontsource-variable/jetbrains-mono";
       @import "../styles/global.css";
     </style>
   </head>

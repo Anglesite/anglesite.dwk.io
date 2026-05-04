@@ -26,3 +26,6 @@ Thumbs.db
 
 # annotation feedback (runtime data)
 annotations.json
+
+# playwright MCP scratch (screenshots, console logs, page snapshots)
+.playwright-mcp/
