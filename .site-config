@@ -8,3 +8,6 @@ CF_PROJECT_NAME=anglesite-dwk-io
 SITE_DOMAIN=anglesite.dwk.io
 ANGLESITE_VERSION=1.0.0-beta.5
 PII_EMAIL_ALLOW=hello@yourbusiness.com,you@example.com
+AGENTIC_CRAWLERS=allow
+A14Y_FAIL_UNDER=80
+A14Y_WARN_ONLY=true
