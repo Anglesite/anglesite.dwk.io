@@ -752,6 +752,10 @@ footer a:hover {
   font-size: var(--font-size-sm);
 }
 
+.cta-inverted .btn-inverted:focus-visible {
+  outline-color: var(--color-bg);
+}
+
 /* Reduced motion — respect user preference */
 @media (prefers-reduced-motion: reduce) {
   *,
