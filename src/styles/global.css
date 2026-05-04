@@ -341,35 +341,6 @@ header nav a.nav-eyebrow {
   margin-bottom: var(--space-md);
 }
 
-/* Stats */
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-xl);
-  flex-wrap: wrap;
-  margin-top: var(--space-lg);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.stat-number {
-  font-family: var(--font-heading);
-  font-size: var(--font-size-4xl);
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: var(--font-size-sm);
-  color: var(--color-muted);
-  margin-top: var(--space-xs);
-}
-
 /* Step modules — bento-grid wrapper provides the layout, .step.card provides card chrome */
 /* .bento-grid .card h3 handles the heading override */
 
