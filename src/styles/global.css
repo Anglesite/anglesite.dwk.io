@@ -667,6 +667,129 @@ footer a:hover {
   outline-offset: 2px;
 }
 
+/* Bento grid — 12 columns, modules span 4/6/8/12 only */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--bento-gap);
+}
+
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 1023px) {
+  .bento-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .col-4 { grid-column: span 4; }
+  .col-6 { grid-column: span 8; }
+  .col-8 { grid-column: span 8; }
+  .col-12 { grid-column: span 8; }
+}
+
+@media (max-width: 767px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .col-4, .col-6, .col-8, .col-12 {
+    grid-column: span 1;
+  }
+}
+
+/* Bento section utilities */
+.bento-section + .bento-section {
+  margin-top: var(--space-xl);
+}
+
+/* Numbered modules (used in How I work) */
+.module-number {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* Stat band — used inside Trust sub-bento */
+.stat-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--bento-pad);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stat-band .stat {
+  flex: 1 1 auto;
+  min-width: 12rem;
+}
+
+.stat-band .stat-number {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: block;
+}
+
+.stat-band .stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-xs);
+}
+
+.stat-band-link {
+  flex: 0 0 100%;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.stat-band-link:hover {
+  color: var(--color-text);
+}
+
+/* Inverted CTA module — single dark moment per page */
+.cta-inverted {
+  background: var(--color-text);
+  color: var(--color-bg);
+  text-align: center;
+  padding: var(--space-2xl) var(--bento-pad);
+  border-radius: var(--radius-md);
+}
+
+.cta-inverted h2 {
+  color: inherit;
+  margin-top: 0;
+}
+
+.cta-inverted p {
+  color: rgba(244, 243, 239, 0.8); /* color-bg at 80% */
+  max-width: 36rem;
+  margin: var(--space-md) auto;
+}
+
+.cta-inverted .credit {
+  color: rgba(244, 243, 239, 0.6);
+  font-size: var(--font-size-sm);
+}
+
 /* Reduced motion — respect user preference */
 @media (prefers-reduced-motion: reduce) {
   *,
