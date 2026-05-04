@@ -240,9 +240,22 @@ header nav a {
   transition: color 0.15s;
 }
 
-header nav a:hover,
+header nav a:hover {
+  color: var(--color-text);
+}
+
 header nav a[aria-current="page"] {
-  color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+header nav a.nav-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 /* Hero */
