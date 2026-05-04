@@ -20,17 +20,24 @@ Menu data uses three linked collections: `menus` (e.g. Lunch, Dinner), `menuSect
 
 ## Styling
 
-CSS custom properties in `src/styles/global.css`. Design foundations in `docs/design-system.md` (color, typography, spacing, layout patterns). Owner-specific choices documented in `docs/brand.md`:
-- `--color-primary` (teal), `--color-accent` (amber), `--color-bg` (warm off-white), `--color-text` (warm near-black)
-- `--font-heading` (system-ui), `--font-body` (humanist sans-serif)
-- `--space-*` for consistent spacing
-- `--max-width: 56rem`
+CSS custom properties in `src/styles/global.css`. Design foundations in `docs/design-system.md` (color, typography, spacing, bento grid). Brand decisions documented in `docs/brand.md`.
 
-System fonts only (no external font loading).
+Active design system: **Bento Quiet** (applied in the `homepage-revamp` branch, merged 2026-05-04).
+
+Key tokens:
+
+- `--color-primary` `#3552d4` (indigo) — sole accent color, no secondary accent
+- `--color-bg` `#f4f3ef` (warm off-white), `--color-surface` `#ffffff` (card white)
+- `--font-heading` / `--font-body`: `"Plus Jakarta Sans Variable"` (self-hosted via `@fontsource-variable`)
+- `--font-mono`: `"JetBrains Mono Variable"` (self-hosted via `@fontsource-variable`)
+- `--max-width: 80rem` (1280px) — wider than previous `56rem` to support 12-col bento
+- Bento layout layer: `.bento-grid` (12-col) with `.col-4`, `.col-6`, `.col-8`, `.col-12` modules
+
+See `docs/design-system.md` for the full type/spacing/radius/bento grid reference.
 
 ## Pages
 
-- `/` — Marketing home page: hero, how-it-works steps, feature grid, audience cards, CTA
+- `/` — Marketing home page: hero opener / How I work (3-col bento steps) / What I can do (Build, Grow, Trust sub-bentos) / Who I'm for (audience) / inverted CTA
 - `/about` — Product philosophy, what makes it different, open source, who built it
 - `/getting-started` — Installation, prerequisites
 - `/documentation` — Reference docs for all 10 slash commands

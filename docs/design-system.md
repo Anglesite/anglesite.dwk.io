@@ -108,58 +108,80 @@ Always verify contrast with a calculator. 4.5:1 minimum for body text, 3:1 for l
 - Sans heading + sans body = modern and clean (use heavier heading weight to differentiate)
 - Avoid: two serifs, two very similar sans-serifs, or decorative stacks
 
-### Type scale (1.25 ratio — "major third")
+### Type scale — Bento Quiet (not a ratio scale)
+
+The Bento Quiet scale is a hand-curated set of steps, not a mathematical ratio. Body is intentionally smaller than 1rem to create visible density contrast with headings.
 
 ```text
---font-size-sm:  0.8rem    /* Small text, captions, metadata */
---font-size-base: 1rem     /* Body text (16px) */
---font-size-lg:  1.25rem   /* Lead paragraphs, large body */
---font-size-xl:  1.563rem  /* h4 */
---font-size-2xl: 1.953rem  /* h3 */
---font-size-3xl: 2.441rem  /* h2 */
---font-size-4xl: 3.052rem  /* h1 */
+--font-size-sm:   0.8125rem  /* 13px — captions, metadata, eyebrow labels */
+--font-size-base: 0.9375rem  /* 15px — body text */
+--font-size-lg:   1.125rem   /* 18px — lead paragraphs, h4 */
+--font-size-xl:   1.25rem    /* 20px — h3 */
+--font-size-2xl:  1.5rem     /* 24px — h2 subheadings */
+--font-size-3xl:  1.75rem    /* 28px — h2 major headings */
+--font-size-4xl:  2.875rem   /* 46px — h1 (also applies via clamp below) */
 ```
 
-Line heights:
+`h1` uses a clamp for fluid sizing: `clamp(2rem, 3.5vw, var(--font-size-4xl))`.
 
-- Body (`1rem`): `line-height: 1.6`
-- Subheadings (`1.25–1.953rem`): `line-height: 1.3`
-- Headings (`2.441–3.052rem`): `line-height: 1.1`
+Line heights (from `global.css`):
+
+- Body: `line-height: 1.6`
+- `h1`: `line-height: 1.08`, `letter-spacing: -0.025em`
+- `h2–h4`: `line-height: 1.2`, `letter-spacing: -0.02em`
 
 ### Self-hosted fonts
 
-If the owner wants a specific font that isn't in the system stack, download the WOFF2 files and place them in `public/fonts/`. Add `@font-face` declarations at the top of `global.css`. Never link to Google Fonts or other CDNs.
+Anglesite uses two self-hosted variable fonts imported via `@fontsource-variable` in `BaseLayout.astro`:
+
+- `@fontsource-variable/plus-jakarta-sans` → `"Plus Jakarta Sans Variable"` (headings + body)
+- `@fontsource-variable/jetbrains-mono` → `"JetBrains Mono Variable"` (mono/eyebrow)
+
+Both are listed under `devDependencies` in `package.json`. Never link to Google Fonts or other CDNs. If a new site needs different fonts, add them via `@fontsource` or `@fontsource-variable` packages and place WOFF2 files in `public/fonts/` only as a fallback.
 
 ## Spacing
 
-### Existing scale
+### Bento Quiet scale (4px base)
 
 | Token | Value | Use for |
 |---|---|---|
 | `--space-xs` | 0.25rem (4px) | Tag padding, icon gaps, tight inline spacing |
-| `--space-sm` | 0.5rem (8px) | Button padding, list gaps, label-to-input spacing |
-| `--space-md` | 1rem (16px) | Paragraph spacing, card padding, form field gaps |
-| `--space-lg` | 2rem (32px) | Section spacing within a page, card grid gaps |
-| `--space-xl` | 4rem (64px) | Page section breaks, hero padding, major separations |
+| `--space-sm` | 0.5rem (8px) | Button padding, list gaps, label-to-input |
+| `--space-md` | 1rem (16px) | Paragraph spacing, form field gaps |
+| `--space-lg` | 1.5rem (24px) | Section spacing within a page, card grid gaps |
+| `--space-xl` | 2.5rem (40px) | Page section breaks, major separations |
+| `--space-section-md` | 3.5rem (56px) | Tablet-sized section padding |
+| `--space-2xl` | 5rem (80px) | Full desktop section padding |
+
+### Bento layout tokens
+
+| Token | Value | Use for |
+|---|---|---|
+| `--bento-gap` | 1rem (16px) | Gap between bento grid modules |
+| `--bento-pad` | 1.75rem (28px) | Internal padding of each bento module |
+| `--page-padding` | 80px | Left/right body padding on desktop |
+| `--page-padding-mobile` | 24px | Left/right body padding on mobile (≤768px) |
 
 ### Vertical rhythm
 
 Sections within a page should use consistent spacing. Pattern:
 
-- Between page sections: `--space-xl` (major break)
-- Between elements within a section: `--space-lg` (clear separation)
+- Between major page sections: `--space-2xl` (desktop), `--space-section-md` (tablet)
+- Between elements within a section: `--space-lg`
 - Between related elements (heading + paragraph): `--space-sm` to `--space-md`
 
 ## Layout patterns
 
 ### Max-width by site type
 
+The Anglesite marketing site uses `80rem` (1280px) to accommodate the 12-column bento grid. For other site types:
+
 | Site type | Max-width | Why |
 |---|---|---|
 | Blog, legal, text-heavy | `48rem` (768px) | Optimal line length for reading (65–75 characters) |
 | Service, restaurant, general | `56rem` (896px) | Balanced — room for cards and images alongside text |
 | Portfolio, gallery, e-commerce | `64rem` (1024px) | Images and grids need horizontal space |
-| Dense content, multi-column | `72rem` (1152px) | Only when the design requires three+ columns |
+| Dense content, bento grid | `80rem` (1280px) | 12-column bento requires full width |
 
 ### Pattern 1: Single column centered (default)
 
@@ -211,33 +233,78 @@ Best for: home pages with multiple selling points. Alternating image-left/text-r
 
 ### Buttons
 
+Bento Quiet buttons are pills (`border-radius: var(--radius-pill)`) with fixed 11px/22px padding. No `.btn-ghost` or `.btn-accent` — single-accent rule means only primary and secondary variants.
+
 ```css
 .btn {
   display: inline-block;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
+  font-size: var(--font-size-base);
   text-decoration: none;
   cursor: pointer;
   transition: opacity 0.15s;
+  border: 1px solid transparent;
 }
-.btn:hover { opacity: 0.85; }
+.btn:hover { opacity: 0.9; }
 .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.btn-primary { background: var(--color-primary); color: white; }
-.btn-secondary { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
-.btn-ghost { background: transparent; color: var(--color-primary); }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-inverted { background: #fff; color: var(--color-text); } /* for use inside .cta-inverted dark sections */
 ```
 
 ### Cards
 
+Bento Quiet modules (cards) use white surface on the warm off-white page background — no shadows, hairline border only. Padding uses `--bento-pad` rather than `--space-md`.
+
 ```css
 .card {
-  background: var(--color-surface);
+  background: var(--color-surface); /* #ffffff */
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
+  border-radius: var(--radius-md);  /* 16px */
+  padding: var(--bento-pad);        /* 1.75rem = 28px */
 }
-.card img { border-radius: var(--radius-sm) var(--radius-sm) 0 0; margin: calc(-1 * var(--space-md)); margin-bottom: var(--space-md); width: calc(100% + 2 * var(--space-md)); }
+```
+
+### Radius scale — Bento Quiet
+
+| Token | Value | Use |
+|---|---|---|
+| `--radius-sm` | 8px | Inputs, tags, inner elements |
+| `--radius-md` | 16px | Cards, bento modules, secondary buttons |
+| `--radius-lg` | 24px | Large containers, modals |
+| `--radius-pill` | 9999px | Buttons (primary CTA), badges |
+
+### Bento grid
+
+The homepage uses a 12-column CSS grid. Use `.bento-grid` as the parent and `.col-N` on each child module.
+
+**Column classes:**
+
+| Class | Columns on ≥1024px | On 769–1023px | On ≤767px |
+|---|---|---|---|
+| `.col-4` | spans 4 / 12 | spans 4 / 8 | full width |
+| `.col-6` | spans 6 / 12 | spans 8 / 8 | full width |
+| `.col-8` | spans 8 / 12 | spans 8 / 8 | full width |
+| `.col-12` | spans 12 / 12 | spans 8 / 8 | full width |
+
+**Rules:**
+
+- Modules span **4, 6, 8, or 12 columns only** — never odd widths like 3 or 5.
+- Every module shares the same card treatment (white, hairline border, `--radius-md`). Variation comes only from column width and content.
+- Gap between modules: `--bento-gap` (1rem / 16px).
+- Internal module padding: `--bento-pad` (1.75rem / 28px).
+- At ≤767px, all modules collapse to single-column regardless of class.
+
+**Example:**
+
+```html
+<div class="bento-grid">
+  <div class="card col-8">Wide module</div>
+  <div class="card col-4">Narrow module</div>
+  <div class="card col-12">Full-width module</div>
+</div>
 ```
 
 ### Navigation
