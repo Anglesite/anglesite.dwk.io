@@ -4,32 +4,54 @@
 
 **Astro 5** — Static site generator. Fast builds, zero JS by default, great for content sites.
 
+**Keystatic CMS** — Browser-based editor at `/keystatic`. Writes `.mdoc` files directly. No database.
+
 **TypeScript strict** — Build-time errors instead of runtime failures. Better error messages from Claude Code.
 
 **Cloudflare Pages** — Free hosting with edge CDN. Direct deploy via Wrangler (no GitHub needed).
 
 **Cloudflare Web Analytics** — Free, privacy-first (no cookies). Auto-injected into Pages projects.
 
+## Content collections
+
+Blog posts in `src/content/posts/`. Schema defined in both `src/content.config.ts` (Astro) and `keystatic.config.ts` (editor). Keep them in sync.
+
+Menu data uses three linked collections: `menus` (e.g. Lunch, Dinner), `menuSections` (e.g. Appetizers, Entrees), and `menuItems` (individual dishes). Sections reference a menu, items reference a section. This supports multi-menu restaurants with independent item management. Content lives in `src/content/menus/`, `src/content/menuSections/`, and `src/content/menuItems/`.
+
 ## Styling
 
-CSS custom properties in `src/styles/global.css`. Design foundations in `docs/design-system.md` (color, typography, spacing, layout patterns). Owner-specific choices documented in `docs/brand.md`:
-- `--color-primary` (teal), `--color-accent` (amber), `--color-bg` (warm off-white), `--color-text` (warm near-black)
-- `--font-heading` (system-ui), `--font-body` (humanist sans-serif)
-- `--space-*` for consistent spacing
-- `--max-width: 56rem`
+CSS custom properties in `src/styles/global.css`. Design foundations in `docs/design-system.md` (color, typography, spacing, bento grid). Brand decisions documented in `docs/brand.md`.
 
-System fonts only (no external font loading).
+Active design system: **Bento Quiet** (applied in the `homepage-revamp` branch, merged 2026-05-04).
+
+Key tokens:
+
+- `--color-primary` `#3552d4` (indigo) — sole accent color, no secondary accent
+- `--color-bg` `#f4f3ef` (warm off-white), `--color-surface` `#ffffff` (card white)
+- `--font-heading` / `--font-body`: `"Plus Jakarta Sans Variable"` (self-hosted via `@fontsource-variable`)
+- `--font-mono`: `"JetBrains Mono Variable"` (self-hosted via `@fontsource-variable`)
+- `--max-width: 80rem` (1280px) — wider than previous `56rem` to support 12-col bento
+- Bento layout layer: `.bento-grid` (12-col) with `.col-4`, `.col-6`, `.col-8`, `.col-12` modules
+
+See `docs/design-system.md` for the full type/spacing/radius/bento grid reference.
 
 ## Pages
 
-- `/` — Marketing home page: hero, how-it-works steps, feature grid, audience cards, CTA
+- `/` — Marketing home page: hero opener / How I work (3-col bento steps) / What I can do (Build, Grow, Trust sub-bentos) / Who I'm for (audience) / inverted CTA
 - `/about` — Product philosophy, what makes it different, open source, who built it
 - `/getting-started` — Installation, prerequisites
 - `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes generated from the CHANGELOG
+- `/website-types` — All 56 industry-specific site types with brief descriptions; each links to `/website-types/[slug]` subpages rendering the full SMB guide from `docs/smb/`
 - GitHub (external link) — Source code, issues, contributions
 
 Blog infrastructure (content collections, Keystatic CMS, RSS feed) is scaffolded but not active. Can be enabled later.
+
+## Blog archive strategy
+
+The blog listing page (`/blog/`) shows posts from the last 30 days, newest first. Older posts live at `/blog/archive/`, also newest first. This keeps the main blog page fresh without deleting anything.
+
+Posts with `draft: true` are excluded from both pages in production builds.
 
 ## Output
 

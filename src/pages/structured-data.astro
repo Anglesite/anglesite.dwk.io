@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Structured Data — Anglesite",
+  description:
+    "Learn about all the structured data Anglesite adds to your website automatically — Schema.org JSON-LD, Open Graph, Twitter Cards, microformats, RSS, sitemaps, and more.",
+  url: "https://anglesite.dwk.io/structured-data",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: "https://anglesite.dwk.io",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Anglesite",
+    url: "https://anglesite.dwk.io",
+  },
+  datePublished: "2026-04-01",
+};
+---
+
+<BaseLayout
+  title="Structured Data — Anglesite"
+  description="Learn about all the structured data Anglesite adds to your website automatically — Schema.org JSON-LD, Open Graph, Twitter Cards, microformats, RSS, sitemaps, and more."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <h1>Structured data, handled.</h1>
+    <p>Search engines see your site the way you intend. I add the right metadata automatically — so Google, social platforms, and AI assistants understand every page without you lifting a finger.</p>
+  </section>
+
+  <section class="section">
+    <h2>What is structured data?</h2>
+    <p>Extra information embedded in your pages that helps machines understand your content.</p>
+    <div style="max-width: 36rem; margin: 0 auto;">
+      <p>When someone visits your website, they can read the text, look at the images, and figure out what you do. But search engines, social media platforms, and AI assistants don't browse like people. They need explicit labels to understand what's on each page.</p>
+      <p style="margin-top: var(--space-md);">Structured data is those labels. It tells Google "this is a bakery at 123 Main St that opens at 7am," tells Facebook "show this image and title when someone shares this link," and tells feed readers "here are the latest blog posts."</p>
+      <p style="margin-top: var(--space-md);">Without structured data, machines guess. With it, they know.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What I add</h2>
+    <p>Every site I build gets these automatically. No configuration required.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> Schema.org JSON-LD</h3>
+        <p>Machine-readable descriptions of your business, blog posts, events, products, FAQs, and more — embedded as invisible code in every page. Google reads this to create rich search results: star ratings, business hours, FAQ dropdowns, event dates, and recipe cards.</p>
+        <p>This is the single most impactful thing you can do for search visibility, and I generate it automatically based on your site type and content.</p>
+        <p><a href="https://schema.org/">Schema.org specification</a> · <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Google's structured data guide</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg> Open Graph tags</h3>
+        <p>When someone shares your link on Facebook, LinkedIn, Discord, Slack, or iMessage, these tags control what appears: the title, description, and preview image. Without them, platforms pick whatever they find — often the wrong thing.</p>
+        <p>I set Open Graph tags on every page, with per-page images when available and sensible fallbacks when not.</p>
+        <p><a href="https://ogp.me/">Open Graph protocol</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" /></svg> Twitter/X Cards</h3>
+        <p>Same concept as Open Graph, but specifically for Twitter/X. When someone tweets your link, a rich card appears with your title, description, and a large preview image instead of a bare URL.</p>
+        <p>Anglesite adds the <code>twitter:card</code>, <code>twitter:title</code>, <code>twitter:description</code>, and <code>twitter:image</code> meta tags to every page.</p>
+        <p><a href="https://developer.x.com/en/docs/x-for-websites/cards/overview/abouts-cards">Twitter Cards documentation</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg> Microformats</h3>
+        <p>IndieWeb-standard markup that identifies who you are (<code>h-card</code>) and what you publish (<code>h-entry</code>). Feed readers, IndieWeb tools, and some search engines use microformats to understand your content without needing an API.</p>
+        <p>I add microformats to your site header, blog posts, and author information automatically. Your site speaks the IndieWeb's language from day one.</p>
+        <p><a href="https://microformats.org/">Microformats specification</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4a16 16 0 0 1 16 16" /><path d="M4 11a9 9 0 0 1 9 9" /><circle cx="5" cy="19" r="1" /></svg> RSS feed</h3>
+        <p>A standard feed format so anyone can subscribe to your blog in their favorite feed reader — Feedly, NetNewsWire, Inoreader, or any of hundreds of others. No account needed, no algorithm deciding what they see.</p>
+        <p>I generate an RSS feed from your blog posts automatically and links to it in every page's <code>&lt;head&gt;</code> so feed readers can discover it.</p>
+        <p><a href="https://www.rssboard.org/rss-specification">RSS specification</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><rect width="7" height="5" x="7" y="7" rx="1" /><rect width="7" height="5" x="10" y="12" rx="1" /></svg> XML Sitemap</h3>
+        <p>A map of every page on your site, submitted to search engines. It tells Google, Bing, and others what pages exist, when they were last updated, and how important they are relative to each other.</p>
+        <p>I generate a sitemap automatically whenever your site builds and references it in your <code>robots.txt</code> so crawlers find it immediately.</p>
+        <p><a href="https://www.sitemaps.org/">Sitemaps protocol</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg> Canonical URLs</h3>
+        <p>A <code>&lt;link rel="canonical"&gt;</code> tag on every page that tells search engines the "official" URL. This prevents duplicate content issues — if your page is accessible at multiple URLs (with or without trailing slashes, www vs. non-www), search engines know which one to index.</p>
+        <p>I set canonical URLs automatically based on your site's configured domain.</p>
+        <p><a href="https://developers.google.com/search/docs/crawling-indexing/canonicalization">Google's canonicalization guide</a></p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></svg> robots.txt</h3>
+        <p>A simple text file at the root of your site that tells search engine crawlers which pages to index and which to skip. It also points crawlers to your sitemap so they can discover all your content efficiently.</p>
+        <p>I generate a sensible <code>robots.txt</code> that allows indexing of your public pages while keeping admin and draft content private.</p>
+        <p><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">Google's robots.txt guide</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Business-specific structured data</h2>
+    <p>Depending on your site type, I add specialized schemas that unlock richer search results.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>LocalBusiness</h3>
+        <p>Your address, phone number, business hours, and service area — structured so Google can show them directly in search results and Maps. Customers find you without clicking through.</p>
+      </div>
+      <div class="card">
+        <h3>Product</h3>
+        <p>Price, availability, brand, and condition for things you sell. Google can show this in Shopping results and product carousels, driving purchase-ready visitors to your site.</p>
+      </div>
+      <div class="card">
+        <h3>Event</h3>
+        <p>Date, time, location, and ticket information for your events. Google shows these in a dedicated events panel, and users can add them to their calendar directly from search.</p>
+      </div>
+      <div class="card">
+        <h3>FAQ</h3>
+        <p>Question-and-answer pairs that can appear as expandable dropdowns directly in Google search results. More screen real estate, more clicks, and answers before people even visit your page.</p>
+      </div>
+      <div class="card">
+        <h3>Review &amp; Rating</h3>
+        <p>Star ratings and review counts that show up next to your listing in search results. Social proof at a glance — the difference between someone clicking your result or scrolling past it.</p>
+      </div>
+      <div class="card">
+        <h3>BreadcrumbList</h3>
+        <p>The navigation path (Home > Products > Widget) that appears in search results instead of a raw URL. Helps users understand where a page lives on your site before they click.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>You don't have to configure any of this.</h2>
+    <p>I handle all of this when you set up your site. Tell me your business type, your name, and your address — and the right schemas, tags, and feeds appear on every page. If your needs change, I update them.</p>
+    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+    <p style="margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--font-size-sm);">Want to verify what's on your site? Use <a href="https://search.google.com/test/rich-results">Google's Rich Results Test</a> or <a href="https://validator.schema.org/">Schema.org's validator</a>.</p>
+  </section>
+</BaseLayout>

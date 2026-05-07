@@ -1,0 +1,193 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Publish Your First Blog Post — Anglesite"
+  description="A step-by-step walkthrough for publishing your first blog post with Anglesite. From opening the editor to going live."
+>
+  <section class="hero">
+    <h1>Publish your first blog post</h1>
+    <p>From opening the editor to going live in six steps. No terminal commands required — I handle the technical parts.</p>
+  </section>
+
+  <section class="walkthrough">
+    <ol class="walkthrough-steps">
+      <li class="walkthrough-step">
+        <div class="step-content">
+          <h2>Open the blog editor</h2>
+          <p>Navigate to <code>/keystatic</code> in your browser while the dev server is running. Keystatic is a visual CMS that runs locally on your computer — your content never touches a third-party server.</p>
+          <p>If the dev server isn't running, just tell me "start the dev server" and I'll launch it for you.</p>
+        </div>
+        <div class="screenshot-placeholder" role="img" aria-label="Placeholder for Keystatic dashboard screenshot">
+          <span>Screenshot: Keystatic dashboard</span>
+        </div>
+      </li>
+
+      <li class="walkthrough-step">
+        <div class="step-content">
+          <h2>Create a new post</h2>
+          <p>Click <strong>Blog Posts</strong> in the sidebar, then <strong>Create new</strong>. Fill in the details:</p>
+          <ul>
+            <li><strong>Title</strong> — becomes the URL slug (e.g. "My First Post" becomes <code>/blog/my-first-post/</code>)</li>
+            <li><strong>Description</strong> — shows up in search engines and social sharing previews</li>
+            <li><strong>Publish date</strong> — controls when the post appears in your feed</li>
+            <li><strong>Tags</strong> — optional, helps visitors browse by topic</li>
+          </ul>
+        </div>
+        <div class="screenshot-placeholder" role="img" aria-label="Placeholder for new post form screenshot">
+          <span>Screenshot: New post form</span>
+        </div>
+      </li>
+
+      <li class="walkthrough-step">
+        <div class="step-content">
+          <h2>Write your content</h2>
+          <p>Use the rich text editor to compose your post. You can add headings, <strong>bold</strong>, <em>italic</em>, links, images, and code blocks.</p>
+          <p>Under the hood, Keystatic writes in <strong>Markdoc</strong> — it's like Markdown but with more features. You don't need to learn the syntax; the visual editor handles it for you.</p>
+        </div>
+        <div class="screenshot-placeholder" role="img" aria-label="Placeholder for writing a post in the editor screenshot">
+          <span>Screenshot: Writing a post in the editor</span>
+        </div>
+      </li>
+
+      <li class="walkthrough-step">
+        <div class="step-content">
+          <h2>Add images</h2>
+          <p>Drop images into <code>/public/images/blog/</code> and reference them in the editor. For best results:</p>
+          <ul>
+            <li>Use <strong>WebP format</strong> for smaller file sizes and faster loading</li>
+            <li>Keep images <strong>under 200KB</strong> each</li>
+            <li>Add descriptive <strong>alt text</strong> so screen readers can describe the image</li>
+          </ul>
+        </div>
+        <div class="screenshot-placeholder" role="img" aria-label="Placeholder for adding an image screenshot">
+          <span>Screenshot: Adding an image</span>
+        </div>
+      </li>
+
+      <li class="walkthrough-step">
+        <div class="step-content">
+          <h2>Preview your post</h2>
+          <p>Save in Keystatic, then check your dev server. The post appears at <code>/blog/your-post-slug/</code>. Review it in the browser to make sure everything looks right — formatting, images, links.</p>
+          <p>The dev server reloads automatically when you save, so you'll see changes in real time.</p>
+        </div>
+        <div class="screenshot-placeholder" role="img" aria-label="Placeholder for post preview screenshot">
+          <span>Screenshot: Post preview</span>
+        </div>
+      </li>
+
+      <li class="walkthrough-step">
+        <div class="step-content">
+          <h2>Publish to the web</h2>
+          <p>When you're happy with the post, just tell me <strong>"deploy my site"</strong>. Your post goes live with everything included automatically:</p>
+          <ul>
+            <li><strong>RSS feed</strong> — subscribers get notified</li>
+            <li><strong>Sitemap</strong> — search engines find your post</li>
+            <li><strong>Open Graph tags</strong> — rich previews when shared on social media</li>
+          </ul>
+        </div>
+        <div class="screenshot-placeholder" role="img" aria-label="Placeholder for deploy confirmation screenshot">
+          <span>Screenshot: Deploy confirmation</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section cta-section">
+    <h2>New to Anglesite?</h2>
+    <p>Set up your site first, then come back here to publish your first post.</p>
+    <a href="/getting-started" class="btn btn-primary">Get started</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .walkthrough {
+    padding: var(--space-lg) 0;
+  }
+
+  .walkthrough-steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: walkthrough;
+  }
+
+  .walkthrough-step {
+    counter-increment: walkthrough;
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .walkthrough-step:last-child {
+    border-bottom: none;
+  }
+
+  .step-content h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .step-content h2::before {
+    content: counter(walkthrough);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+  }
+
+  .step-content p {
+    margin-top: var(--space-sm);
+    line-height: 1.6;
+  }
+
+  .step-content ul {
+    margin-top: var(--space-sm);
+    padding-left: var(--space-lg);
+  }
+
+  .step-content li {
+    margin-bottom: var(--space-xs);
+    line-height: 1.6;
+  }
+
+  .step-content code {
+    background: var(--color-surface);
+    padding: 0.1em 0.4em;
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+  }
+
+  .screenshot-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 12rem;
+    margin-top: var(--space-md);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: var(--font-size-lg);
+    font-style: italic;
+  }
+
+  .cta-section {
+    text-align: center;
+  }
+
+  .cta-section .btn {
+    margin-top: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--font-size-lg);
+  }
+</style>

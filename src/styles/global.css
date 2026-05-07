@@ -1,44 +1,53 @@
 :root {
-  /* Colors — Anglesite brand: warm, friendly, approachable */
-  --color-primary: #0d9488;
-  --color-accent: #d97706;
-  --color-bg: #faf8f5;
-  --color-text: #1c1917;
-  --color-muted: #78716c;
-  --color-surface: #f5f0eb;
-  --color-border: #e7e5e4;
+  /* Colors — Bento Quiet: ink + indigo on warm-off-white, single accent */
+  --color-primary: #3552d4;
+  --color-bg: #f4f3ef;
+  --color-text: #1a1d24;
+  --color-muted: #6b6f78;
+  --color-surface: #ffffff;
+  --color-border: #dcdad4;
 
-  /* Fonts — system-ui headings, humanist body */
-  --font-heading: system-ui, -apple-system, sans-serif;
-  --font-body: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Fonts — Plus Jakarta Sans for everything, JetBrains Mono for metadata */
+  --font-heading: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Type scale — 1.25 ratio (major third). See docs/design-system.md */
-  --font-size-sm: 0.8rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.563rem;
-  --font-size-2xl: 1.953rem;
-  --font-size-3xl: 2.441rem;
-  --font-size-4xl: 3.052rem;
+  /* Type scale — Bento Quiet. Body 0.9375rem, hero clamps. */
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-4xl: 2.875rem;
 
-  /* Spacing */
+  /* Spacing — Bento Quiet 4px base */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
-  --space-lg: 2rem;
-  --space-xl: 4rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-section-md: 3.5rem; /* tablet section padding */
+  --space-2xl: 5rem; /* section padding */
+
+  /* Bento layout */
+  --bento-gap: 1rem;       /* 16px */
+  --bento-pad: 1.75rem;    /* 28px module internal padding */
 
   /* Layout */
-  --max-width: 56rem;
+  --max-width: 80rem; /* 1280px */
+  --page-padding: 80px;
+  --page-padding-mobile: 24px;
 
   /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  /* Shadows — Bento Quiet uses hairlines, not elevation */
+  --shadow-sm: none;
+  --shadow-md: none;
 }
 
 *,
@@ -58,20 +67,53 @@ html {
 body {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--space-md);
+  padding: 0 var(--page-padding);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0 var(--page-padding-mobile);
+  }
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   margin-top: var(--space-lg);
   margin-bottom: var(--space-sm);
 }
 
-h1 { font-size: var(--font-size-4xl); line-height: 1.1; }
-h2 { font-size: var(--font-size-3xl); }
-h3 { font-size: var(--font-size-2xl); }
-h4 { font-size: var(--font-size-xl); }
+h1 {
+  font-size: clamp(2rem, 3.5vw, var(--font-size-4xl));
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+h2 { font-size: var(--font-size-3xl); line-height: 1.15; }
+h3 { font-size: var(--font-size-xl); line-height: 1.25; }
+h4 { font-size: var(--font-size-lg); }
+
+/* Eyebrow — small uppercase mono label that precedes a section heading */
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.eyebrow-link {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.eyebrow-link:hover {
+  color: var(--color-text);
+}
 
 a {
   color: var(--color-primary);
@@ -88,29 +130,62 @@ img {
   display: block;
 }
 
-/* Buttons */
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-md) 0;
+  font-size: var(--font-size-sm);
+  overflow-x: auto;
+  display: block;
+}
+
+thead {
+  border-bottom: 2px solid var(--color-border);
+}
+
+th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-align: left;
+  padding: var(--space-sm);
+  white-space: nowrap;
+}
+
+td {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Buttons — pill, padding 11/22, weight 600 */
 .btn {
   display: inline-block;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md);
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
+  font-size: var(--font-size-base);
   text-decoration: none;
   cursor: pointer;
   transition: opacity 0.15s;
+  border: 1px solid transparent;
 }
 
-.btn:hover { opacity: 0.85; }
+.btn:hover { opacity: 0.9; }
 .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.btn-primary { background: var(--color-primary); color: white; }
-.btn-accent { background: var(--color-accent); color: white; }
-.btn-secondary { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-inverted { background: #fff; color: var(--color-text); } /* used in dark CTA section */
 
-/* Cards */
+/* Cards — white modules, hairline border, no shadow */
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-md);
+  padding: var(--bento-pad);
 }
 
 /* Skip link */
@@ -119,7 +194,7 @@ img {
   top: -40px;
   left: 0;
   background: var(--color-primary);
-  color: white;
+  color: #fff;
   padding: var(--space-xs) var(--space-sm);
   z-index: 100;
 }
@@ -144,7 +219,7 @@ header .site-name {
   gap: var(--space-sm);
   text-decoration: none;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
   color: var(--color-text);
 }
@@ -168,51 +243,76 @@ header nav a {
   transition: color 0.15s;
 }
 
-header nav a:hover,
-header nav a[aria-current="page"] {
-  color: var(--color-primary);
+header nav a:hover {
+  color: var(--color-text);
 }
 
-/* Hero */
+header nav a[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+header nav a.nav-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Hero — left-aligned, no card chrome */
 .hero {
-  text-align: center;
-  padding: var(--space-xl) 0;
+  padding: var(--space-2xl) 0 var(--space-xl);
 }
 
 .hero h1 {
   margin-top: 0;
-  font-size: var(--font-size-4xl);
-  letter-spacing: -0.02em;
+  max-width: 36rem;
 }
 
 .hero p {
   font-size: var(--font-size-lg);
   color: var(--color-muted);
   max-width: 36rem;
-  margin: var(--space-md) auto;
+  margin: var(--space-md) 0;
 }
 
 .hero .btn {
   margin-top: var(--space-md);
-  padding: var(--space-sm) var(--space-lg);
-  font-size: var(--font-size-lg);
 }
 
 /* Sections */
 .section {
-  padding: var(--space-xl) 0;
+  padding: var(--space-2xl) 0;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding: var(--space-section-md) 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--space-xl) 0;
+  }
 }
 
 .section h2 {
-  text-align: center;
   margin-top: 0;
 }
 
 .section > p {
-  text-align: center;
   color: var(--color-muted);
   max-width: 36rem;
-  margin: var(--space-sm) auto var(--space-lg);
+  margin: var(--space-sm) 0 var(--space-lg);
+}
+
+/* Bento sections: left-aligned eyebrow + heading */
+.bento-section .eyebrow,
+.sub-bento .eyebrow {
+  margin-bottom: var(--space-sm);
 }
 
 /* Feature grid */
@@ -227,38 +327,22 @@ header nav a[aria-current="page"] {
   font-size: var(--font-size-xl);
 }
 
-/* Steps */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: var(--space-lg);
-  counter-reset: step;
-}
-
-.steps .step {
-  counter-increment: step;
-  padding: var(--space-md);
-}
-
-.steps .step::before {
-  content: counter(step);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: white;
-  font-weight: 700;
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--space-sm);
-}
-
-.steps h3 {
-  margin-top: var(--space-sm);
+/* Bento grid cards: collapse the gap between card-icon and heading */
+.bento-grid .card h3 {
+  margin-top: 0;
   font-size: var(--font-size-xl);
 }
+
+.card-icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+/* Step modules — bento-grid wrapper provides the layout, .step.card provides card chrome */
+/* .bento-grid .card h3 handles the heading override */
 
 /* Footer */
 footer {
@@ -417,6 +501,271 @@ footer a:hover {
 .contact-form button[type="submit"]:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* Testimonials */
+.testimonials-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.testimonial-card {
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.testimonial-card blockquote {
+  margin: var(--space-sm) 0;
+  font-style: italic;
+}
+
+.testimonial-card footer {
+  border-top: none;
+  margin-top: var(--space-sm);
+  padding: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.testimonial-card .attribution {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.star-rating {
+  font-size: var(--font-size-lg);
+  letter-spacing: 2px;
+}
+
+.star-rating .star {
+  color: var(--color-border);
+}
+
+.star-rating .star.filled {
+  color: var(--color-primary);
+}
+
+/* Review form */
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 32rem;
+}
+
+.review-form select {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.review-form select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+.review-form button[type="submit"] {
+  align-self: flex-start;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-form button[type="submit"]:hover {
+  opacity: 0.9;
+}
+
+.review-form button[type="submit"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Buy button */
+.buy-button {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buy-button:hover {
+  opacity: 0.9;
+  color: #fff;
+}
+
+.buy-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Bento grid — 12 columns, modules span 4/6/8/12 only */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--bento-gap);
+}
+
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 1023px) {
+  .bento-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .col-4 { grid-column: span 4; }
+  .col-6 { grid-column: span 8; }
+  .col-8 { grid-column: span 8; }
+  .col-12 { grid-column: span 8; }
+}
+
+@media (max-width: 767px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .col-4, .col-6, .col-8, .col-12 {
+    grid-column: span 1;
+  }
+}
+
+/* Bento section utilities */
+.sub-bento + .sub-bento {
+  margin-top: var(--space-xl);
+}
+
+/* Numbered modules (used in How I work) */
+.module-number {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* Stat band — used inside Trust sub-bento */
+.stat-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--bento-pad);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stat-band .stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 100%;
+  gap: var(--space-lg);
+  margin: 0;
+}
+
+.stat-band .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  min-width: 12rem;
+}
+
+.stat-band .stat-number {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: block;
+  margin: 0;
+}
+
+.stat-band .stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  margin: var(--space-xs) 0 0 0;
+}
+
+.stat-band-link {
+  flex: 0 0 100%;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.stat-band-link:hover {
+  color: var(--color-text);
+}
+
+/* Inverted CTA module — single dark moment per page */
+.cta-inverted {
+  background: var(--color-text);
+  color: var(--color-bg);
+  text-align: center;
+  padding: var(--space-2xl) var(--bento-pad);
+  border-radius: var(--radius-md);
+}
+
+.cta-inverted h2 {
+  color: inherit;
+  margin-top: 0;
+}
+
+.cta-inverted p {
+  color: rgba(244, 243, 239, 0.8); /* color-bg at 80% */
+  max-width: 36rem;
+  margin: var(--space-md) auto;
+}
+
+.cta-inverted .credit {
+  color: rgba(244, 243, 239, 0.6);
+  font-size: var(--font-size-sm);
+}
+
+.cta-inverted .btn-inverted:focus-visible {
+  outline-color: var(--color-bg);
+}
+
+/* Reduced motion — respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Print */

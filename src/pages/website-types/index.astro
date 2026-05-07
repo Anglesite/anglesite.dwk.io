@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { websiteTypes } from "../../data/website-types";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "56 Website Types — Anglesite",
+  description: "Anglesite has industry-specific guidance for 56 types of websites. Find yours and get a site built for your niche.",
+  url: "https://anglesite.dwk.io/website-types",
+};
+---
+
+<BaseLayout
+  title="56 Website Types — Anglesite"
+  description="Anglesite has industry-specific guidance for 56 types of websites. Find yours and get a site built for your niche."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <h1>I know your kind of site.</h1>
+    <p>I have industry-specific guidance for 56 types of websites — the right pages, the right structured data, the right tools. Find yours below.</p>
+  </section>
+
+  <section class="section">
+    <div class="type-grid">
+      {websiteTypes.map((type) => (
+        <a href={`/website-types/${type.slug}`} class="type-card">
+          <h2><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={type.icon} /> {type.name}</h2>
+          <p>{type.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>Don't see your type?</h2>
+    <p>I can combine multiple types for businesses that span categories — or start from scratch for something entirely new. Just tell me what you do.</p>
+    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-md);
+  }
+
+  .type-card {
+    display: block;
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .type-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .type-card h2 {
+    font-size: var(--font-size-lg);
+    margin: 0 0 var(--space-xs);
+    color: var(--color-text);
+  }
+
+  .type-card p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

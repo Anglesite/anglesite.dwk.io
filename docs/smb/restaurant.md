@@ -4,7 +4,7 @@ Covers: restaurants, cafés, coffee shops, bakeries, catering, delis, ice cream 
 
 ## Pages
 
-- **Menu** — The #1 reason people visit a restaurant website. PDF menus are bad for SEO and mobile — use HTML. Update it when the menu changes.
+- **Menu** — The #1 reason people visit a restaurant website. PDF menus are bad for SEO and mobile — I convert them to HTML. Update it when the menu changes.
 - **Hours / location** — Include parking, transit, and "we're the one next to the blue awning" wayfinding. Display prominently — don't bury it.
 - **About** — The story behind the food. Family history, chef background, sourcing philosophy. This is what differentiates from chains.
 - **Catering / private events** — If offered. Separate page with menus, pricing guidance, and a contact form.

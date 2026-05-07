@@ -6,18 +6,22 @@
  * The schema here must stay in sync with the Zod schema in
  * `src/content.config.ts`; both validate the same frontmatter fields.
  *
- * Collections enabled during `/anglesite:start` depend on the business
- * type. Collections with no content don't generate pages.
+ * Only collections whose `src/content/<name>/` directory exists are
+ * included. This keeps the CMS clean for the site type — a portfolio
+ * site won't see menu or product collections. Directories for needed
+ * collections are created (and unneeded ones removed) by
+ * `scripts/prune-collections.mjs` during setup — the template does not
+ * ship pre-created content directories.
  *
  * @see https://keystatic.com/docs/configuration
  * @module
  */
 
+import { existsSync } from "node:fs";
 import { config, fields, collection } from "@keystatic/core";
 
-export default config({
-  storage: { kind: "local" },
-  collections: {
+/** All possible CMS collections — filtered to only those with content dirs. */
+const allCollections: Record<string, ReturnType<typeof collection>> = {
     posts: collection({
       label: "Blog Posts",
       slugField: "title",
@@ -54,6 +58,32 @@ export default config({
           label: "Draft",
           description: "Drafts are not published to the live site",
           defaultValue: false,
+        }),
+        sendNewsletter: fields.checkbox({
+          label: "Send to Newsletter",
+          description: "When checked, sends this post to newsletter subscribers on deploy",
+          defaultValue: false,
+        }),
+        comments: fields.checkbox({
+          label: "Allow Comments",
+          description: "When unchecked, hides the comments widget on this post (only applies if comments are configured site-wide)",
+          defaultValue: true,
+        }),
+        tier: fields.select({
+          label: "Membership tier",
+          description:
+            "Public posts are visible to everyone. Premium posts are gated via /anglesite:membership.",
+          options: [
+            { label: "Public", value: "public" },
+            { label: "Premium (members only)", value: "premium" },
+          ],
+          defaultValue: "public",
+        }),
+        publicPreview: fields.integer({
+          label: "Public preview paragraphs",
+          description:
+            "When premium, the first N paragraphs are visible to non-members.",
+          defaultValue: 2,
         }),
         syndication: fields.array(fields.url({ label: "URL" }), {
           label: "Syndication Links",
@@ -230,5 +260,226 @@ export default config({
         content: fields.markdoc({ label: "Full Answer" }),
       },
     }),
-  },
+    products: collection({
+      label: "Products",
+      slugField: "name",
+      path: "src/content/products/*",
+      format: { contentField: "content" },
+      schema: {
+        name: fields.slug({ name: { label: "Product Name" } }),
+        description: fields.text({
+          label: "Description",
+          description: "Short description for product listings",
+        }),
+        price: fields.integer({
+          label: "Price (cents)",
+          description: "Price in cents (e.g., 4500 = $45.00)",
+          validation: { isRequired: true, min: 0 },
+        }),
+        image: fields.text({
+          label: "Image",
+          description: "Path relative to public/ (e.g., /images/products/photo.webp)",
+        }),
+        imageAlt: fields.text({ label: "Image Alt Text" }),
+        weight: fields.integer({
+          label: "Weight (grams)",
+          description: "Product weight for shipping calculation",
+        }),
+        order: fields.integer({
+          label: "Display Order",
+          description: "Lower numbers appear first",
+          defaultValue: 0,
+        }),
+        content: fields.markdoc({ label: "Full Description" }),
+      },
+    }),
+    menus: collection({
+      label: "Menus",
+      slugField: "name",
+      path: "src/content/menus/*",
+      format: { contentField: "content" },
+      schema: {
+        name: fields.slug({ name: { label: "Menu Name" } }),
+        description: fields.text({
+          label: "Description",
+          description: "When this menu is available (e.g., Available weekdays 11am–3pm)",
+        }),
+        order: fields.integer({
+          label: "Display Order",
+          description: "Lower numbers appear first",
+          defaultValue: 0,
+        }),
+        layout: fields.select({
+          label: "Layout",
+          description:
+            "How menus are displayed: scroll (one long page), tabs (tabbed navigation), or pages (separate page per menu). Leave empty to auto-detect.",
+          options: [
+            { label: "Auto (recommended)", value: "" },
+            { label: "Single scrolling page", value: "scroll" },
+            { label: "Tabbed navigation", value: "tabs" },
+            { label: "Separate pages", value: "pages" },
+          ],
+          defaultValue: "",
+        }),
+        menuType: fields.select({
+          label: "Menu Type",
+          description: "Affects styling and layout hints",
+          options: [
+            { label: "Standard", value: "standard" },
+            { label: "Daily Specials", value: "daily-specials" },
+            { label: "Seasonal", value: "seasonal" },
+            { label: "Kids", value: "kids" },
+            { label: "Catering", value: "catering" },
+            { label: "Wine & Cocktails", value: "wine-cocktails" },
+          ],
+          defaultValue: "standard",
+        }),
+        content: fields.markdoc({ label: "Introduction" }),
+      },
+    }),
+    menuSections: collection({
+      label: "Menu Sections",
+      slugField: "name",
+      path: "src/content/menuSections/*",
+      format: { contentField: "content" },
+      schema: {
+        name: fields.slug({ name: { label: "Section Name" } }),
+        menu: fields.relationship({
+          label: "Menu",
+          description: "Which menu this section belongs to",
+          collection: "menus",
+        }),
+        description: fields.text({
+          label: "Description",
+          description: "Optional section description",
+        }),
+        order: fields.integer({
+          label: "Display Order",
+          description: "Lower numbers appear first",
+          defaultValue: 0,
+        }),
+        content: fields.markdoc({ label: "Section Notes" }),
+      },
+    }),
+    menuItems: collection({
+      label: "Menu Items",
+      slugField: "name",
+      path: "src/content/menuItems/*",
+      format: { contentField: "content" },
+      schema: {
+        name: fields.slug({ name: { label: "Item Name" } }),
+        section: fields.relationship({
+          label: "Section",
+          description: "Which menu section this item belongs to",
+          collection: "menuSections",
+        }),
+        description: fields.text({
+          label: "Description",
+          description: "Dish description",
+        }),
+        price: fields.text({
+          label: "Price",
+          description: "Price or range (e.g., $12, $12–$16, Market Price)",
+        }),
+        image: fields.text({
+          label: "Image",
+          description: "Path relative to public/ (e.g., /images/menu/photo.webp)",
+        }),
+        imageAlt: fields.text({
+          label: "Image Alt Text",
+          description: "Required if image is set",
+        }),
+        dietary: fields.multiselect({
+          label: "Dietary Tags",
+          options: [
+            { label: "Vegetarian", value: "vegetarian" },
+            { label: "Vegan", value: "vegan" },
+            { label: "Gluten-Free", value: "gluten-free" },
+            { label: "Dairy-Free", value: "dairy-free" },
+            { label: "Nut-Free", value: "nut-free" },
+            { label: "Halal", value: "halal" },
+            { label: "Kosher", value: "kosher" },
+            { label: "Spicy", value: "spicy" },
+            { label: "Raw", value: "raw" },
+            { label: "Contains Alcohol", value: "contains-alcohol" },
+          ],
+        }),
+        customTags: fields.array(
+          fields.object({
+            label: fields.text({ label: "Label" }),
+            icon: fields.text({
+              label: "Icon",
+              description: "Emoji or symbol (optional)",
+            }),
+            color: fields.text({
+              label: "Color",
+              description: "CSS color value (optional)",
+            }),
+          }),
+          {
+            label: "Custom Tags",
+            description: "Restaurant-specific tags (e.g., spice levels, house specialties)",
+            itemLabel: (props) => props.fields.label.value || "New tag",
+          },
+        ),
+        available: fields.checkbox({
+          label: "Available",
+          description: "Uncheck to hide seasonal or sold-out items without deleting",
+          defaultValue: true,
+        }),
+        order: fields.integer({
+          label: "Display Order",
+          description: "Lower numbers appear first",
+          defaultValue: 0,
+        }),
+        content: fields.markdoc({ label: "Details" }),
+      },
+    }),
+    experiments: collection({
+      label: "Experiments",
+      slugField: "title",
+      path: "src/content/experiments/*",
+      format: { contentField: "content" },
+      schema: {
+        title: fields.slug({ name: { label: "Title" } }),
+        description: fields.text({
+          label: "Description",
+          description: "Short description for the gallery",
+        }),
+        date: fields.date({
+          label: "Date",
+          validation: { isRequired: true },
+        }),
+        tags: fields.multiselect({
+          label: "Tags",
+          options: [
+            { label: "p5.js", value: "p5" },
+            { label: "Three.js", value: "three" },
+            { label: "GSAP", value: "gsap" },
+            { label: "Audio", value: "audio" },
+            { label: "D3", value: "d3" },
+          ],
+        }),
+        library: fields.text({ label: "Library" }),
+        thumbnail: fields.text({
+          label: "Thumbnail",
+          description: "Path relative to public/ (e.g., /images/experiments/thumb.webp)",
+        }),
+        draft: fields.checkbox({
+          label: "Draft",
+          description: "Hide from the gallery",
+          defaultValue: false,
+        }),
+        content: fields.markdoc({ label: "Content" }),
+      },
+    }),
+};
+
+export default config({
+  storage: { kind: "local" },
+  collections: Object.fromEntries(
+    Object.entries(allCollections).filter(([name]) =>
+      existsSync(`src/content/${name}`),
+    ),
+  ) as typeof allCollections,
 });

@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Contact Forms — Anglesite",
+  description:
+    "Anglesite includes a contact form that works out of the box — no signups, no monthly fees, no data stored on third-party servers.",
+  url: "https://anglesite.dwk.io/contact-forms",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: "https://anglesite.dwk.io",
+  },
+};
+---
+
+<BaseLayout
+  title="Contact Forms — Anglesite"
+  description="Anglesite includes a contact form that works out of the box. No signups, no monthly fees, no data stored on third-party servers."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <h1>Contact forms that just work.</h1>
+    <p>Get customer inquiries in your inbox without paying for a form service. I include a contact form with every site — set up, spam-protected, and ready to go.</p>
+  </section>
+
+  <section class="section">
+    <h2>How the default form works</h2>
+    <p>Four steps from visitor to your inbox. No accounts to create, no services to configure.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Visitor fills out the form</h3>
+        <p>Name, email, and message. Clean, accessible, mobile-friendly. Proper labels, focus states, and keyboard navigation built in.</p>
+      </div>
+      <div class="step">
+        <h3>Spam protection</h3>
+        <p><a href="https://developers.cloudflare.com/turnstile/">Cloudflare Turnstile</a> verifies the visitor is human. No CAPTCHAs to solve — it works invisibly in the background.</p>
+      </div>
+      <div class="step">
+        <h3>Delivery</h3>
+        <p>A Cloudflare Worker sends the message to your email via Cloudflare's email routing. No third-party service involved — your data never leaves Cloudflare's network.</p>
+      </div>
+      <div class="step">
+        <h3>You reply</h3>
+        <p>The visitor's email is in the "from" field, so you just hit Reply. The conversation continues in your regular email — no dashboard, no login, no app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What's included</h2>
+    <p>Everything you need for a professional contact form, nothing you don't.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+          No monthly fees
+        </h3>
+        <p>The form runs on Cloudflare Workers' free tier. Zero cost to operate, no matter how many submissions you receive.</p>
+      </div>
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>
+          No data stored
+        </h3>
+        <p>Messages go straight to your inbox. Nothing is saved on a server or database. When the email is delivered, the Worker is done.</p>
+      </div>
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" /></svg>
+          Spam protection
+        </h3>
+        <p><a href="https://developers.cloudflare.com/turnstile/">Cloudflare Turnstile</a> blocks bots without annoying your visitors. No squinting at crosswalks or typing distorted text.</p>
+      </div>
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg>
+          Privacy-first
+        </h3>
+        <p>No tracking, no cookies, no third-party JavaScript — except the Turnstile challenge script, which is privacy-respecting by design.</p>
+      </div>
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+          Accessible
+        </h3>
+        <p>Proper labels, focus states, keyboard navigation, and screen reader support. WCAG AA compliant so every visitor can reach you.</p>
+      </div>
+      <div class="card">
+        <h3>
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>
+          Mobile-friendly
+        </h3>
+        <p>Responsive design that works on any device. The form adapts to screen size with comfortable tap targets and readable text.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>When you need more</h2>
+    <p>The default form handles most use cases. But if you outgrow it, here are your options.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>Multiple forms</h3>
+        <p>Need separate forms for different purposes — support, sales, careers? I can set up multiple forms with different email destinations on the same site.</p>
+      </div>
+      <div class="card">
+        <h3>Form builder services</h3>
+        <p>If you need conditional logic, file uploads, or payment collection, a dedicated form builder is the way to go:</p>
+        <ul>
+          <li><strong><a href="https://tally.so/">Tally</a></strong> — Free, privacy-focused, generous free tier. Good for surveys and complex forms.</li>
+          <li><strong><a href="https://formspree.io/">Formspree</a></strong> — Simple form backend. Free tier for personal use.</li>
+          <li><strong><a href="https://www.typeform.com/">Typeform</a></strong> — Beautiful interactive forms. Paid, but great UX for complex intake forms.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>CRM integration</h3>
+        <p>If you need form submissions to go into a CRM like HubSpot or Salesforce, a form builder service with integration support is the way to go. Tally and Formspree both connect to popular CRMs.</p>
+      </div>
+      <div class="card">
+        <h3>Booking and scheduling</h3>
+        <p>If you need appointment booking rather than a message form, a scheduling tool is a better fit. <a href="https://cal.com/">Cal.com</a> (open source) and <a href="https://calendly.com/">Calendly</a> both integrate cleanly — just ask me to set one up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>Already set up and ready to go</h2>
+    <p>The default contact form is included when I create your site. Just tell me your email address and I'll handle the rest.</p>
+    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .card ul {
+    margin-top: var(--space-sm);
+    padding-left: var(--space-md);
+  }
+
+  .card li {
+    margin-bottom: var(--space-xs);
+    line-height: 1.6;
+  }
+</style>

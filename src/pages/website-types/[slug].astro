@@ -1,0 +1,294 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { websiteTypes } from "../../data/website-types";
+import {
+  md,
+  parseGuide,
+  parseBullets,
+  getDesign,
+  getFirstParagraph,
+  type ParsedGuide,
+} from "../../data/parse-guide";
+
+export const prerender = true;
+
+export const getStaticPaths = (() => {
+  const guides = import.meta.glob<string>("../../../docs/smb/*.md", {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  });
+
+  return websiteTypes.map((type) => {
+    const key = Object.keys(guides).find((p) => p.endsWith(`/${type.slug}.md`));
+    const raw = key ? (guides[key] as string) : "";
+    return {
+      params: { slug: type.slug },
+      props: { type, guide: parseGuide(raw) },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+type Props = {
+  type: (typeof websiteTypes)[number];
+  guide: ParsedGuide;
+};
+
+const { type, guide } = Astro.props;
+
+const pages = parseBullets(
+  guide.sections["Pages"] ??
+    guide.sections["Shared nonprofit traits"] ??
+    "",
+);
+const design = getDesign(guide.sections["Design"] ?? "");
+const tools = parseBullets(
+  guide.sections["Tools"] ?? guide.sections["Shared tools"] ?? "",
+);
+const compliance = parseBullets(
+  guide.sections["Compliance"] ?? guide.sections["Shared compliance"] ?? "",
+);
+const contentIdeas = getFirstParagraph(guide.sections["Content ideas"] ?? "");
+const keyDates = parseBullets(guide.sections["Key dates"] ?? "");
+const hasDesign = design.mood || design.colors || design.typography;
+---
+
+<BaseLayout
+  title={`${type.name} Websites — Anglesite`}
+  description={`Anglesite builds ${type.name.toLowerCase()} websites with industry-specific pages, design, tools, and compliance — tailored from day one.`}
+>
+  <p class="breadcrumb"><a href="/website-types">&larr; All 56 website types</a></p>
+
+  <h1>{guide.title || type.name}</h1>
+  {guide.intro && <p class="intro" set:html={md(guide.intro)} />}
+
+  {
+    pages.length > 0 && (
+      <section class="benefit-section">
+        <h2>What your visitors will find</h2>
+        <p class="section-lead">
+          I build the pages your customers actually look for — not a generic
+          template.
+        </p>
+        <div class="benefit-grid">
+          {pages.map((page) => (
+            <div class="benefit-card">
+              <h3>{page.name}</h3>
+              <p set:html={md(page.detail)} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    hasDesign && (
+      <section class="benefit-section">
+        <h2>A design that fits your brand</h2>
+        <div class="design-details">
+          {design.mood && <p set:html={md(design.mood)} />}
+          {design.colors && <p set:html={md(design.colors)} />}
+          {design.typography && <p set:html={md(design.typography)} />}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    tools.length > 0 && (
+      <section class="benefit-section">
+        <h2>Your business tools, connected</h2>
+        <p class="section-lead">
+          I integrate with the platforms you already use — styled links, not
+          embedded scripts. Your site stays fast and private.
+        </p>
+        <div class="benefit-grid">
+          {tools.map((tool) => (
+            <div class="benefit-card">
+              <h3>{tool.name}</h3>
+              <p set:html={md(tool.detail)} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    compliance.length > 0 && (
+      <section class="benefit-section">
+        <h2>Compliance handled</h2>
+        <p class="section-lead">
+          I know the regulations for your industry so you don't have to research
+          them.
+        </p>
+        <ul class="check-list">
+          {compliance.map((item) => (
+            <li set:html={md(`<strong>${item.name}.</strong> ${item.detail}`)} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    contentIdeas && (
+      <section class="benefit-section">
+        <h2>Content that keeps visitors coming back</h2>
+        <p set:html={md(contentIdeas)} />
+      </section>
+    )
+  }
+
+  {
+    keyDates.length > 0 && (
+      <section class="benefit-section">
+        <h2>Your industry calendar</h2>
+        <p class="section-lead">
+          I'll surface seasonal content ideas so your site stays timely and
+          relevant.
+        </p>
+        <ul class="dates-list">
+          {keyDates.map((date) => (
+            <li set:html={md(`<strong>${date.name}</strong> — ${date.detail}`)} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <hr />
+
+  <section class="cta-section">
+    <h2>Ready to build your {type.name.toLowerCase()} website?</h2>
+    <p>
+      I'll use everything above to build you a site tailored to your industry —
+      the right pages, design, tools, and compliance from day one.
+    </p>
+    <a
+      href="/getting-started"
+      class="btn btn-primary"
+      style="margin-top: var(--space-md);">Get started</a
+    >
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-sm);
+  }
+
+  .breadcrumb a {
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .intro {
+    font-size: var(--font-size-lg);
+    color: var(--color-muted);
+    max-width: 48rem;
+    line-height: 1.6;
+  }
+
+  .benefit-section {
+    margin-top: var(--space-xl);
+  }
+
+  .section-lead {
+    color: var(--color-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-md);
+  }
+
+  .benefit-card {
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .benefit-card h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--font-size-lg);
+  }
+
+  .benefit-card p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .design-details {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+  }
+
+  .design-details p {
+    margin: 0 0 var(--space-sm);
+    line-height: 1.6;
+  }
+
+  .design-details p:last-child {
+    margin-bottom: 0;
+  }
+
+  .check-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .check-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: var(--space-sm);
+    line-height: 1.6;
+  }
+
+  .check-list li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .dates-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .dates-list li {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+    line-height: 1.6;
+  }
+
+  .dates-list li:last-child {
+    border-bottom: none;
+  }
+
+  .cta-section {
+    text-align: center;
+    margin-top: var(--space-xl);
+  }
+
+  hr {
+    margin-top: var(--space-xl);
+    border: none;
+    border-top: 1px solid var(--color-border);
+  }
+</style>

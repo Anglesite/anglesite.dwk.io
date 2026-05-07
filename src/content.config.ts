@@ -29,8 +29,16 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     /** When true, the post is excluded from the production build and RSS feed. */
     draft: z.boolean().default(false),
+    /** When true, send this post to newsletter subscribers on deploy. */
+    sendNewsletter: z.boolean().default(false),
+    /** Set to false to hide the comments widget on this post (no-op if comments aren't configured). */
+    comments: z.boolean().default(true),
     /** URLs where this post was cross-posted (rendered as `u-syndication` links). */
     syndication: z.array(z.string().url()).default([]),
+    /** Membership tier required to read this post. `premium` triggers edge gating via /anglesite:membership. */
+    tier: z.enum(["public", "premium"]).default("public"),
+    /** When `tier` is `premium`, number of leading paragraphs to render publicly as a teaser. */
+    publicPreview: z.number().int().min(0).default(2),
   }),
 });
 
@@ -146,5 +154,125 @@ const faq = defineCollection({
   }),
 });
 
+/** Menus stored in `src/content/menus/` (e.g. "Lunch", "Dinner", "Drinks"). */
+const menus = defineCollection({
+  type: "content",
+  schema: z.object({
+    /** Menu name (e.g. "Lunch", "Dinner", "Drinks"). */
+    name: z.string(),
+    /** When this menu is available (e.g. "Available weekdays 11am–3pm"). */
+    description: z.string().optional(),
+    /** Display order (lower numbers appear first). */
+    order: z.number().default(0),
+    /** How multiple menus are displayed: scroll (one page), tabs, or separate pages. */
+    layout: z
+      .enum(["scroll", "tabs", "pages"])
+      .optional(),
+    /** Menu type — affects styling and semantic hints. */
+    menuType: z
+      .enum([
+        "standard",
+        "daily-specials",
+        "seasonal",
+        "kids",
+        "catering",
+        "wine-cocktails",
+      ])
+      .default("standard"),
+  }),
+});
+
+/** Menu sections stored in `src/content/menuSections/` (e.g. "Appetizers", "Entrees"). */
+const menuSections = defineCollection({
+  type: "content",
+  schema: z.object({
+    /** Section name (e.g. "Appetizers", "Entrees", "Desserts"). */
+    name: z.string(),
+    /** Slug of the parent menu this section belongs to. */
+    menu: z.string().optional(),
+    /** Optional section description. */
+    description: z.string().optional(),
+    /** Display order (lower numbers appear first). */
+    order: z.number().default(0),
+  }),
+});
+
+/** Menu items stored in `src/content/menuItems/`. */
+const menuItems = defineCollection({
+  type: "content",
+  schema: z.object({
+    /** Item name. */
+    name: z.string(),
+    /** Slug of the parent section this item belongs to. */
+    section: z.string().optional(),
+    /** Dish description. */
+    description: z.string().optional(),
+    /** Price or range (free-text, e.g. "$12", "$12–$16", "Market Price"). */
+    price: z.string().optional(),
+    /** Path relative to `public/` (e.g. `/images/menu/photo.webp`). */
+    image: z.string().optional(),
+    /** Alt text for the item image — required if `image` is set. */
+    imageAlt: z.string().optional(),
+    /** Standardized dietary tags. */
+    dietary: z.array(z.string()).default([]),
+    /** Restaurant-specific tags (spice levels, house specialties, etc.). */
+    customTags: z
+      .array(
+        z.object({
+          label: z.string(),
+          icon: z.string().optional(),
+          color: z.string().optional(),
+        }),
+      )
+      .default([]),
+    /** Whether this item is currently available (false hides seasonal/sold-out items). */
+    available: z.boolean().default(true),
+    /** Display order (lower numbers appear first). */
+    order: z.number().default(0),
+  }),
+});
+
+/** Products for Snipcart ecommerce stored in `src/content/products/`. */
+const products = defineCollection({
+  type: "content",
+  schema: z.object({
+    /** Product name (also used as the URL slug source in Keystatic). */
+    name: z.string(),
+    /** Short description for listings and search engines. */
+    description: z.string(),
+    /** Price in cents (e.g., 4500 = $45.00). */
+    price: z.number(),
+    /** Path relative to `public/` (e.g. `/images/products/photo.webp`). */
+    image: z.string().optional(),
+    /** Alt text for the product image. */
+    imageAlt: z.string().optional(),
+    /** Weight in grams (for shipping calculation). */
+    weight: z.number().optional(),
+    /** Display order (lower numbers appear first). */
+    order: z.number().default(0),
+  }),
+});
+
+/** Creative experiments stored in `src/content/experiments/`. */
+const experiments = defineCollection({
+  type: "content",
+  schema: z.object({
+    /** Experiment title. */
+    title: z.string(),
+    /** Short description for the gallery listing. */
+    description: z.string(),
+    /** Date the experiment was created. */
+    date: z.string().transform((str) => new Date(str)),
+    /** Tags for categorization (e.g., "p5.js", "Three.js", "audio"). */
+    tags: z.array(z.string()).default([]),
+    /** Library or framework used. */
+    library: z.string().optional(),
+    /** Thumbnail image path relative to `public/`. */
+    thumbnail: z.string().optional(),
+    /** When true, excluded from the gallery. */
+    draft: z.boolean().default(false),
+  }),
+});
+
 /** All content collections exported for Astro's build pipeline. */
-export const collections = { posts, services, team, testimonials, gallery, events, faq };
+export const collections = { posts, services, team, testimonials, gallery, events, menus, menuSections, menuItems, faq, products, experiments };

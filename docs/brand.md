@@ -6,56 +6,66 @@
 - **Tagline:** Your AI webmaster
 - **Description:** An AI-powered webmaster that helps anyone build their indie web or small business website.
 - **Site type:** Software product / open-source tool
-- **Tone:** Friendly, approachable, competent. Like a helpful neighbor who's great at web stuff.
+- **Tone:** Calm, focused, and competent. Minimal decoration — the work speaks for itself. First-person, direct, no marketing fluff.
 
 ## Visual identity
+
+Design system: **Bento Quiet** — ink on warm off-white, single indigo accent, no shadows, hairline borders.
+Reference spec: `docs/superpowers/specs/2026-05-04-bento-quiet-redesign-design.md`
 
 ### Colors
 
 | Token | Value | Use |
 |---|---|---|
-| `--color-primary` | `#0d9488` (teal) | Links, buttons, interactive elements |
-| `--color-accent` | `#d97706` (amber) | Highlights, secondary CTAs, warmth |
-| `--color-bg` | `#faf8f5` (warm off-white) | Page background |
-| `--color-text` | `#1c1917` (warm near-black) | Body text |
-| `--color-muted` | `#78716c` (stone gray) | Secondary text, metadata |
-| `--color-surface` | `#f5f0eb` (warm light) | Cards, code blocks, raised surfaces |
-| `--color-border` | `#e7e5e4` (warm border) | Dividers, card borders |
+| `--color-primary` | `#3552d4` (indigo) | Links, buttons, interactive elements — the sole accent color |
+| `--color-bg` | `#f4f3ef` (warm off-white) | Page background |
+| `--color-text` | `#1a1d24` (ink near-black) | Body text and headings |
+| `--color-muted` | `#6b6f78` (cool stone) | Secondary text, metadata, eyebrow labels |
+| `--color-surface` | `#ffffff` (white) | Cards, bento modules |
+| `--color-border` | `#dcdad4` (warm border) | Hairline card and divider borders |
 
-**Rationale:** Teal is web-native and friendly without being cold corporate blue. Amber adds warmth and optimism. Warm neutrals prevent the sterile feeling of pure white/gray.
+**Rationale:** Single-accent. Indigo reads as both technical and calm — confident without being aggressive. Warm off-white background prevents sterility. No amber, no teal — those were the previous palette and have been removed. The system uses zero shadows; depth comes from the white card surface lifting off the `#f4f3ef` page background.
 
 ### Typography
 
-- **Headings:** `system-ui, -apple-system, sans-serif` — clean, modern, confident
-- **Body:** `"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` — humanist, warm, readable
-- **Scale:** 1.25 ratio (major third)
+Self-hosted via `@fontsource-variable/*` (imported in `BaseLayout.astro`):
+
+- **Primary:** `"Plus Jakarta Sans Variable"` — used for headings and body text. Geometric humanist, variable weight axis (200–800).
+- **Mono:** `"JetBrains Mono Variable"` — used for eyebrow labels, stat numbers, step numbers, and code. Variable weight axis (100–800).
+- **System fallbacks:** `system-ui, -apple-system, sans-serif` for text; `ui-monospace, "SF Mono", Menlo, monospace` for mono.
+
+The single-typeface approach (Plus Jakarta Sans for everything non-mono) enforces calm: variation comes from weight and size, not font switching.
 
 ### Layout
 
-- **Max-width:** 56rem (896px)
-- **Home page:** Hero + steps + feature grid + audience cards + CTA
-- **Content pages:** Single column centered
+- **Max-width:** `80rem` (1280px) — wide enough for the 12-column bento grid
+- **Page padding:** `80px` left/right on desktop; `24px` on mobile (≤768px)
+- **Home page:** Hero opener / How I work (3-col bento steps) / Build sub-bento / Grow sub-bento / Trust sub-bento / Who I'm for (audience) / inverted CTA
+- **Content pages:** Single column centered, inheriting the same tokens
 
 ### Photography
 
-No stock photos. Design relies on strong typography, warm colors, and whitespace. Product screenshots may be added later.
+No stock photos. Design relies on strong typography, warm neutrals, and whitespace. Product screenshots may be added later.
 
 ### Favicon
 
-Geometric triangle (angle/crystal shape) with teal-to-amber gradient stroke and teal center dot. References the mineral "anglesite" and geometric angles.
+Geometric bracket + bar mark (`</ >` ligature) in indigo `#3552d4`. References the Anglesite brand mark used across the site.
 
 ## Pages
 
-- **Home** (`/`) — value prop, how it works, features, audience, CTA
+- **Home** (`/`) — value prop, bento grid (Build / Grow / Trust), audience, CTA
 - **About** (`/about`) — why it exists, what makes it different, open source, who built it
-- **Setup** (`/setup`) — installation, usage, available commands, support link
+- **Getting Started** (`/getting-started`) — installation, prerequisites
+- **Documentation** (`/documentation`) — reference docs for all slash commands
+- **Releases** (`/releases`) — user-friendly release notes from the CHANGELOG
+- **Website types** (`/website-types`) — 56 industry-specific site types
 - **GitHub** (external) — source code, issues, contributions
 
 ## Links
 
-- **GitHub:** https://github.com/Anglesite/anglesite
-- **Support:** https://github.com/Anglesite/anglesite/issues
-- **Builder:** https://dwk.io
+- **GitHub:** <https://github.com/Anglesite/anglesite>
+- **Support:** <https://github.com/Anglesite/anglesite/issues>
+- **Builder:** <https://dwk.io>
 
 ## Structured data
 
