@@ -33,3 +33,6 @@ annotations.json
 
 # Anglesite skill audit trails (local-only)
 .anglesite/
+
+.dev.vars*
+!.dev.vars.example
