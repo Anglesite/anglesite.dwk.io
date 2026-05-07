@@ -19,6 +19,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><a href="#start"><code>/anglesite:start</code></a> — I create a new website from scratch</li>
       <li><a href="#import"><code>/anglesite:import</code></a> — I migrate from a website URL</li>
       <li><a href="#convert"><code>/anglesite:convert</code></a> — I convert a local SSG project</li>
+      <li><a href="#design-import"><code>/anglesite:design-import</code></a> — I import a design from Canva or freedesignmd</li>
     </ul>
 
     <h3>Publish and maintain</h3>
@@ -26,16 +27,38 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><a href="#deploy"><code>/anglesite:deploy</code></a> — I publish to the web</li>
       <li><a href="#check"><code>/anglesite:check</code></a> — I audit and fix problems</li>
       <li><a href="#update"><code>/anglesite:update</code></a> — I update template and dependencies</li>
-      <li><a href="#backup"><code>/anglesite:backup</code></a> — I save work to GitHub</li>
+      <li><a href="#backup"><code>/anglesite:backup</code></a> — I save and restore work via GitHub</li>
+      <li><a href="#export"><code>/anglesite:export</code></a> — I bundle the site for self-host or migration</li>
+      <li><a href="#redirects"><code>/anglesite:redirects</code></a> — I manage URL redirects</li>
     </ul>
 
-    <h3>Configure</h3>
+    <h3>Configure your site</h3>
     <ul>
       <li><a href="#domain"><code>/anglesite:domain</code></a> — I manage DNS records</li>
       <li><a href="#contact"><code>/anglesite:contact</code></a> — I set up a contact form</li>
+      <li><a href="#forms"><code>/anglesite:forms</code></a> — I build custom forms (RSVP, lead, survey, callback)</li>
+      <li><a href="#inbox"><code>/anglesite:inbox</code></a> — I open a Keystatic inbox for form submissions</li>
       <li><a href="#stats"><code>/anglesite:stats</code></a> — I show site analytics</li>
+      <li><a href="#seo"><code>/anglesite:seo</code></a> — I audit SEO and structured data</li>
+      <li><a href="#search"><code>/anglesite:search</code></a> — I add on-site search</li>
+      <li><a href="#newsletter"><code>/anglesite:newsletter</code></a> — I set up an email newsletter</li>
+      <li><a href="#consent"><code>/anglesite:consent</code></a> — I add a cookie / privacy consent banner</li>
+      <li><a href="#photography"><code>/anglesite:photography</code></a> — I generate a photography shot list</li>
+    </ul>
+
+    <h3>Sell, host, and grow</h3>
+    <ul>
+      <li><a href="#booking"><code>/anglesite:booking</code></a> — I embed appointment booking</li>
+      <li><a href="#add-store"><code>/anglesite:add-store</code></a> — I add a full ecommerce store</li>
+      <li><a href="#donations"><code>/anglesite:donations</code></a> — I accept donations</li>
+      <li><a href="#membership"><code>/anglesite:membership</code></a> — I add a paywall or membership tier</li>
+      <li><a href="#menu"><code>/anglesite:menu</code></a> — I create or import a restaurant menu</li>
+      <li><a href="#podcast"><code>/anglesite:podcast</code></a> — I set up a podcast and RSS feed</li>
+      <li><a href="#giscus"><code>/anglesite:giscus</code></a> — I add blog comments via GitHub Discussions</li>
     </ul>
   </nav>
+
+  <p>Some commands you might expect to see — adding a page, changing the design, setting up animations, optimizing images, generating QR codes, copy editing, A/B testing, multi-language, social media — aren't listed because <strong>I invoke them for you when you ask in plain English</strong>. Just describe what you want.</p>
 
   <h2>Get started</h2>
 
@@ -86,6 +109,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </ul>
     <h4>Prerequisites</h4>
     <p>An existing SSG project in the current directory. For hosted websites (WordPress, Squarespace, etc.), use <code>/anglesite:import</code> instead.</p>
+  </section>
+
+  <section id="design-import">
+    <h3><code>/anglesite:design-import</code></h3>
+    <p><strong>I import a design from a Canva site or a freedesignmd system.</strong></p>
+    <p>Already have a brand somewhere else? Hand me a published Canva site URL or a <a href="https://freedesignmd.com">freedesignmd.com</a> system URL and I'll extract the design tokens — colors, typography, spacing — and apply them to your project. Figma is on the roadmap.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I detect the source platform from the URL</li>
+      <li>Colors are extracted and classified by role (primary, accent, background, text, muted)</li>
+      <li>Fonts are mapped to performant system stacks</li>
+      <li>Layouts are inferred and applied to your existing pages — I never overwrite your content</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>A Canva site that's been published, or a freedesignmd system URL. Works on a fresh project or an existing one.</p>
   </section>
 
   <h2>Publish and maintain</h2>
@@ -148,16 +186,45 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <section id="backup">
     <h3><code>/anglesite:backup</code></h3>
-    <p><strong>I save your work to GitHub.</strong></p>
-    <p>I commit all changes with a descriptive message and push to your GitHub repository. I categorize your changes (new blog posts, style updates, config changes) and write a clear commit summary.</p>
+    <p><strong>I save your work to GitHub — and restore from it.</strong></p>
+    <p>I commit all changes with a descriptive message and push to your GitHub repository. I categorize your changes (new blog posts, style updates, config changes) and write a clear commit summary. If something gets lost or accidentally overwritten, I can also restore your site from any GitHub snapshot.</p>
     <h4>What to expect</h4>
     <ul>
       <li>If no changes: I tell you everything is already backed up</li>
       <li>If changes exist: a categorized summary and a push to GitHub</li>
       <li>Backup history on request</li>
+      <li>Restore: I can roll the local project back to a previous backup if you ask</li>
     </ul>
     <h4>Prerequisites</h4>
     <p>A GitHub repository connected to your project. I always push to the <code>draft</code> branch — I never push to <code>main</code> (that's what <code>/anglesite:deploy</code> is for).</p>
+  </section>
+
+  <section id="export">
+    <h3><code>/anglesite:export</code></h3>
+    <p><strong>I bundle your site into a portable archive.</strong></p>
+    <p>For when you want to self-host, hand the site to a developer, or move providers without me. I produce a zip with the project source, content, images, build output, and a README explaining the structure.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>A clean export with no Anglesite-specific dependencies that block portability</li>
+      <li>A README in the archive root that explains how to build, deploy, and re-edit the site without me</li>
+      <li>Your <code>.site-config</code> stripped of any tokens or secrets before export</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>A site that builds. Run <code>/anglesite:check</code> first if you're unsure.</p>
+  </section>
+
+  <section id="redirects">
+    <h3><code>/anglesite:redirects</code></h3>
+    <p><strong>I manage URL redirects.</strong></p>
+    <p>Renamed a page? Migrated from another platform with different slugs? Imported a CSV from your old host? I keep an authoritative redirect map and generate the Cloudflare Pages <code>_redirects</code> file at deploy time so old links keep working.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>One-off rename: I add a redirect when you rename a page</li>
+      <li>Bulk import: paste or point me at a CSV and I'll add them all</li>
+      <li>Conflict detection: I flag redirects that would clash with real pages</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>None. Works on any Anglesite site.</p>
   </section>
 
   <h2>Configure</h2>
@@ -192,20 +259,179 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p>Your site must be deployed at least once (<code>/anglesite:deploy</code>) with a custom domain configured.</p>
   </section>
 
+  <section id="forms">
+    <h3><code>/anglesite:forms</code></h3>
+    <p><strong>I build a custom form — RSVP, lead capture, survey, callback request, anything.</strong></p>
+    <p>If <code>/anglesite:contact</code> is too generic, this is the next step up. Tell me the fields you need and I'll generate the form, the Cloudflare Worker that handles submissions, and the success page. Submissions land in your Keystatic inbox.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I ask what kind of form and what fields it needs</li>
+      <li>I scaffold the form, server route, and confirmation page</li>
+      <li>Spam protection via Cloudflare Turnstile</li>
+      <li>Submissions stored in your project as <code>.mdoc</code> files for review in Keystatic</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>A deployed site (forms run through a Cloudflare Worker, like <code>/anglesite:contact</code>).</p>
+  </section>
+
+  <section id="inbox">
+    <h3><code>/anglesite:inbox</code></h3>
+    <p><strong>I open your form submissions inbox in Keystatic.</strong></p>
+    <p>Every submission from <code>/anglesite:contact</code> or <code>/anglesite:forms</code> is stored as a content entry in your project. The inbox is just a Keystatic collection — you read, reply, mark resolved, or archive submissions in the same editor you use for blog posts.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I open the editor focused on the submissions collection</li>
+      <li>Filter by form type, status, or date</li>
+      <li>Mark messages as read, replied, or archived</li>
+      <li>Triage history is in git, like the rest of your content</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>At least one form set up via <code>/anglesite:contact</code> or <code>/anglesite:forms</code>.</p>
+  </section>
+
   <section id="stats">
     <h3><code>/anglesite:stats</code></h3>
     <p><strong>I show your site analytics in plain English.</strong></p>
-    <p>I fetch traffic data from Cloudflare Web Analytics and present it as a readable summary — no dashboard to navigate.</p>
+    <p>I fetch traffic data from Cloudflare Web Analytics and zone HTTP logs, and present it as a readable summary — no dashboard to navigate. I distinguish unique visitors, page views, and total requests, and flag bot-inflated numbers so you don't misread the trend.</p>
     <h4>What you'll see</h4>
     <ul>
       <li>Total visits for the past 7 days vs. the previous week</li>
-      <li>Top pages, traffic sources, and device breakdown</li>
+      <li>Top pages, traffic sources, country breakdown, and device split</li>
       <li>Busiest day and time patterns</li>
       <li>Actionable suggestions — stale popular pages, content timing, SEO opportunities</li>
     </ul>
     <h4>Prerequisites</h4>
-    <p>A deployed site with Cloudflare Web Analytics (enabled automatically). First time: a one-time setup to create a scoped API token for analytics access (~1 minute).</p>
+    <p>A deployed site with Cloudflare Web Analytics (enabled automatically). Works on the free Cloudflare plan. First time: a one-time setup to create a scoped API token for analytics access (~1 minute).</p>
     <h4>Privacy</h4>
     <p>Cloudflare Web Analytics is cookieless and privacy-respecting. No personal data is collected. It's the only analytics tool I use.</p>
+  </section>
+
+  <section id="seo">
+    <h3><code>/anglesite:seo</code></h3>
+    <p><strong>I audit and fix SEO basics.</strong></p>
+    <p>Meta descriptions, Open Graph tags, canonical URLs, structured data, sitemap, <code>robots.txt</code>, and (when agents are welcome) <code>llms.txt</code>. I report what's missing and offer to fix it.</p>
+    <h4>What I check</h4>
+    <ul>
+      <li>Per-page title and meta description quality</li>
+      <li>Schema.org structured data appropriate to your site type</li>
+      <li>Open Graph and social card images</li>
+      <li><code>sitemap.xml</code>, <code>robots.txt</code>, and <code>llms.txt</code> generation, gated by <code>AGENTIC_CRAWLERS</code> in <code>.site-config</code></li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>None. Works on any Anglesite site.</p>
+  </section>
+
+  <section id="search">
+    <h3><code>/anglesite:search</code></h3>
+    <p><strong>I add an on-site search box.</strong></p>
+    <p>Powered by <a href="https://pagefind.app">Pagefind</a> — a static, client-side search index built at deploy time. No external service, no API key, no data leaves your visitor's browser.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>A search box in your header (or wherever you want it)</li>
+      <li>A <code>/search</code> page with a full search UI</li>
+      <li>Search index built as part of the normal build</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>None. Works on any Anglesite site.</p>
+  </section>
+
+  <section id="newsletter">
+    <h3><code>/anglesite:newsletter</code></h3>
+    <p><strong>I set up an email newsletter.</strong></p>
+    <p>I integrate Buttondown, Mailchimp, or Ghost so blog posts can be sent to subscribers by email. Signup form on your site, no third-party JavaScript, signups flow to your provider via plain HTTPS.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I help you pick a provider based on cost, scale, and values</li>
+      <li>I add a signup form to your site</li>
+      <li>I set up the integration so future blog posts can be syndicated to email</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>An account with a newsletter provider (or willingness to create one).</p>
+  </section>
+
+  <section id="consent">
+    <h3><code>/anglesite:consent</code></h3>
+    <p><strong>I add a cookie / privacy consent banner.</strong></p>
+    <p>Category-based GDPR/CCPA banner with granular per-category opt-in. Only added when your site actually has third-party scripts that need consent — Anglesite's default zero-third-party-JS posture means most sites don't need one at all.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I check whether you have any scripts that legally require consent</li>
+      <li>If yes: I add the banner with categories (essential, analytics, marketing, etc.)</li>
+      <li>If no: I tell you a banner isn't required and skip the work</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>None.</p>
+  </section>
+
+  <section id="photography">
+    <h3><code>/anglesite:photography</code></h3>
+    <p><strong>I generate a photography shot list tailored to your business.</strong></p>
+    <p>Every site needs photos. I produce a structured shot list — what to capture, why each shot matters, where it'll go on the site — so you (or a hired photographer) can plan a session efficiently.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>A categorized shot list (hero, services, team, location, atmosphere)</li>
+      <li>Composition and lighting hints for each shot</li>
+      <li>Suggested shot count and a rough schedule</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>A site with at least the basics filled in (business type, services, location).</p>
+  </section>
+
+  <h2>Sell, host, and grow</h2>
+
+  <section id="booking">
+    <h3><code>/anglesite:booking</code></h3>
+    <p><strong>I embed appointment booking.</strong></p>
+    <p>Cal.com, Calendly, Square Appointments, or another provider — I add a booking widget that matches your site's style. No third-party scripts when possible (styled link to the provider's hosted page); minimal embed otherwise.</p>
+    <h4>Prerequisites</h4>
+    <p>An account with a booking provider.</p>
+  </section>
+
+  <section id="add-store">
+    <h3><code>/anglesite:add-store</code></h3>
+    <p><strong>I add a full ecommerce store.</strong></p>
+    <p>For multi-product catalogs that need a cart, inventory, and checkout flow. I help you choose between Snipcart, Shopify Buy Button, Lemon Squeezy, Paddle, and Polar based on what you sell, where your customers are, and your tax-handling preference. For a single product, use the Stripe/Polar buy button instead — I'll suggest it.</p>
+    <h4>Prerequisites</h4>
+    <p>An account with the store provider you pick (or willingness to create one).</p>
+  </section>
+
+  <section id="donations">
+    <h3><code>/anglesite:donations</code></h3>
+    <p><strong>I accept donations.</strong></p>
+    <p>One-time, recurring, or fundraising-goal donations via Stripe, Liberapay, or GitHub Sponsors. Includes optional 501(c)(3) tax-receipt template for nonprofits and a fundraising goal widget if you're working toward a specific number.</p>
+    <h4>Prerequisites</h4>
+    <p>An account with at least one donation provider.</p>
+  </section>
+
+  <section id="membership">
+    <h3><code>/anglesite:membership</code></h3>
+    <p><strong>I add a paywall or membership tier.</strong></p>
+    <p>Gate posts, pages, or whole sections behind a Polar or Memberful subscription. Free-tier members, paid tiers, and pay-what-you-want all work. Gated content is generated at build time — no client-side guessing about who's logged in.</p>
+    <h4>Prerequisites</h4>
+    <p>An account with a membership provider (Polar or Memberful).</p>
+  </section>
+
+  <section id="menu">
+    <h3><code>/anglesite:menu</code></h3>
+    <p><strong>I create or import a restaurant menu.</strong></p>
+    <p>Keystatic collections for menu sections, items, and modifiers, plus structured data (Schema.org <code>Menu</code>) so search engines and Maps surface dishes correctly. I can also import a menu from a PDF or photo.</p>
+    <h4>Prerequisites</h4>
+    <p>None. Works on any restaurant or food site.</p>
+  </section>
+
+  <section id="podcast">
+    <h3><code>/anglesite:podcast</code></h3>
+    <p><strong>I set up a podcast — episodes, RSS, and a player.</strong></p>
+    <p>Apple Podcasts and Spotify-ready RSS feed, an episode collection in Keystatic, an embeddable player on each episode page, and optional per-episode YouTube video embed for podcasts that publish to YouTube too.</p>
+    <h4>Prerequisites</h4>
+    <p>Audio files for at least one episode (uploaded to your project or to a host like Cloudflare R2).</p>
+  </section>
+
+  <section id="giscus">
+    <h3><code>/anglesite:giscus</code></h3>
+    <p><strong>I add blog comments via GitHub Discussions.</strong></p>
+    <p>Comments are stored as GitHub Discussions on a repository you control. No tracker, no ads, no separate moderation dashboard — moderate from GitHub. The Giscus loader is added to the CSP allowlist (it's a sanctioned exception to the no-third-party-JS rule) and only loaded on blog post pages.</p>
+    <h4>Prerequisites</h4>
+    <p>A GitHub repository with Discussions enabled. Visitors need a GitHub account to comment.</p>
   </section>
 </BaseLayout>
