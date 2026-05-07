@@ -18,6 +18,8 @@ import anglesiteToolbar from "./src/integrations/anglesite-toolbar";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
+import cloudflare from "@astrojs/cloudflare";
+
 /** True when running `astro dev`, false during `astro build`. */
 const isDev =
   process.argv[1]?.includes("astro") && process.argv.includes("dev");
@@ -67,12 +69,14 @@ export default defineConfig({
   site: siteUrl,
   devToolbar: { enabled: isDev },
   output: isDev ? "server" : "static",
+
   integrations: [
     react(),
     markdoc(),
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
     sitemap(),
   ],
+
   vite: isDev
     ? {
         server: {
@@ -80,4 +84,6 @@ export default defineConfig({
         },
       }
     : {},
+
+  adapter: cloudflare()
 });
