@@ -1,5 +1,26 @@
 ---
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Read the current Anglesite version from .site-config so the topmost
+// release entry auto-flips between "Coming soon · in beta as X" and the
+// hardcoded ship date once 1.0.0 stable lands. Matches the inline-read
+// convention used in BaseLayout.astro.
+const configPath = resolve(process.cwd(), ".site-config");
+const configContent = existsSync(configPath)
+  ? readFileSync(configPath, "utf-8")
+  : "";
+const currentVersion =
+  configContent.match(/^ANGLESITE_VERSION=(.+)$/m)?.[1]?.trim() ?? "1.0.0";
+const isPrerelease = currentVersion.includes("-");
+const upcomingVersion = currentVersion.split("-")[0]; // e.g. "1.0.0"
+
+// Update this when 1.0.0 ships and ANGLESITE_VERSION drops the -beta tag.
+const SHIPPED_DATE_1_0_0 = "TBD";
+const upcomingBadge = isPrerelease
+  ? `Coming soon · in beta as ${currentVersion}`
+  : SHIPPED_DATE_1_0_0;
 ---
 
 <BaseLayout
@@ -9,6 +30,45 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <h1>Release notes</h1>
 
   <p>Here's what I've learned, what's changed, and what's gone — in plain English.</p>
+
+  <section class="release">
+    <h2>Version {upcomingVersion} <span class="release-date">{upcomingBadge}</span></h2>
+    <p>First stable release. Print materials, buy buttons, design imports from Canva and Figma, a curated design library, and a tighter focus on Claude Code and Claude Cowork.{isPrerelease ? " In active beta — features below are the planned 1.0.0 scope." : ""}</p>
+
+    <h3>✨ New</h3>
+    <ul>
+      <li><strong>Curated design library</strong> — When we design your site together, I pull a starting point from <a href="https://freedesignmd.com">freedesignmd.com</a>'s curated library of <code>design.md</code> files and tailor it to your business. The result: an intentional, coherent design from the first preview, rather than generic AI-generated styling.</li>
+      <li><strong>WCAG 2.1 AA accessibility audit</strong> — <code>/anglesite:check</code> runs a unified accessibility audit across every page in your build. Heuristic checks (heading hierarchy, link text, alt text quality) always run; install <code>pa11y</code> or <code>@axe-core/playwright</code> for full WCAG 2.1 AA coverage. Severity-aware exit codes mean you can wire it into deploys via <code>A11Y_GATE=true</code> in <code>.site-config</code>.</li>
+      <li><strong>Automated link checker</strong> — A new check finds broken internal links and orphaned pages. Add <code>--external</code> to also verify off-site URLs.</li>
+      <li><strong>WordPress import</strong> — <code>/anglesite:import</code> accepts WordPress WXR exports. Posts, pages, images, and metadata come over with shortcodes and Gutenberg blocks cleaned up.</li>
+      <li><strong>Email setup helper</strong> — A new model-only email skill handles DNS for email forwarding and inboxes, with an Apple-first flow (iCloud Mail+, Hide My Email) and reference setup for Fastmail, ProtonMail, Google Workspace, and Microsoft 365.</li>
+      <li><strong>Print-ready materials</strong> — <code>/anglesite:print</code> generates business cards, flyers, door hangers, and social cards from your site branding. Designed PDFs ready to take to a print shop.</li>
+      <li><strong>Sell things from your site</strong> — A new <code>BuyButton</code> component sells digital goods, services, or memberships using a Stripe Payment Link. No cart, no checkout flow — just one button.</li>
+      <li><strong>Design import from Canva and Figma</strong> — Already have a brand in Canva or Figma? <code>/anglesite:design-import</code> extracts your tokens — colors, typography, spacing — and applies them to your site.</li>
+      <li><strong>Creative canvas mode</strong> — For portfolios and art sites: an immersive layout with optional interactive visual effects, plus a web-artist mode for experimental design.</li>
+      <li><strong>Copy quality coaching</strong> — Ask me to review your site copy and I'll suggest edits for clarity, tone, and brand voice.</li>
+      <li><strong>Reputation coaching</strong> — Multi-platform review response suggestions tuned to your business type.</li>
+      <li><strong>Legal policy templates</strong> — Free privacy policy, terms of service, and accessibility statement templates you can drop into your site.</li>
+      <li><strong>Restaurant menus</strong> — Keystatic collections for menu items, sections, and modifiers — with structured data search engines understand.</li>
+      <li><strong>Site search</strong> — Pagefind recommended for sites that need a search box.</li>
+      <li><strong>Annotation workflow</strong> — Leave inline feedback notes on pages and I'll address them on the next pass.</li>
+      <li><strong>Browser-based bug filing</strong> — Report Anglesite plugin issues straight from your browser, with the right labels pre-filled.</li>
+    </ul>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>Concrete markdown over diagrams</strong> — Visual proposals (color palettes, sitemaps, analytics, timelines) render as markdown tables, nested lists, and checkboxes instead of canvas drawings. Faster to read, easier to skim, and they work everywhere.</li>
+      <li><strong>Smarter imports and conversions</strong> — Source-site branding is extracted during convert. Pagination-based pages are discovered automatically. Existing pages are protected from being overwritten when re-importing. Content collections are only scaffolded when needed for the site type.</li>
+      <li><strong>Phone number allowlist</strong> — Add <code>PII_PHONE_ALLOW</code> to <code>.site-config</code> for sites that intentionally publish a contact number.</li>
+    </ul>
+
+    <h3>🗑️ Removed</h3>
+    <ul>
+      <li><strong>npm distribution</strong> — Anglesite is now Claude Code or Claude Cowork only. The plugin model is the supported install path.</li>
+      <li><strong>Gemini CLI support</strong> — Removed to focus on Claude.</li>
+      <li><strong>tldraw integration</strong> — A brief experiment in early 1.0.0 betas, retired before stable in favor of the curated design library and concrete markdown communication.</li>
+    </ul>
+  </section>
 
   <section class="release">
     <h2>Version 0.16.0 <span class="release-date">March 25, 2026</span></h2>
@@ -21,7 +81,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><strong>GitHub backup</strong> — <code>/anglesite:backup</code> commits your changes with a descriptive message and pushes to GitHub automatically. Shows backup history so you can see what changed and when.</li>
       <li><strong>Social media syndication</strong> — After publishing a blog post, the AI generates platform-specific posts for Instagram, Facebook, Bluesky, X, Google Business Profile, and Nextdoor. Syndication URLs are saved in your post frontmatter for IndieWeb verification.</li>
       <li><strong>Seasonal content ideas</strong> — The AI surfaces 3–5 timely blog post suggestions based on your business type and the current date. Tax prep reminders in February, holiday content in November, industry awareness days year-round.</li>
-      <li><strong>CSS animations</strong> — Ask the AI to add hover effects, scroll reveals, or page transitions. Uses modern CSS features like scroll-driven animations and view transitions, with automatic reduced-motion support.</li>
       <li><strong>Update command</strong> — <code>/anglesite:update</code> compares your site against the latest template, applies safe updates, and explains what changed. Version-stamped so future updates know where you left off.</li>
     </ul>
   </section>

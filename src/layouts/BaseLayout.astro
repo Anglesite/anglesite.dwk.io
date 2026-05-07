@@ -26,14 +26,16 @@ function resolveOgImage(pathname: string, customImage?: string): string {
 const ogImagePath = resolveOgImage(Astro.url.pathname, image);
 const ogImage = new URL(ogImagePath, Astro.site).toString();
 
-// Build generator string: Anglesite 1.0.0-beta.3 (Claude Opus 4.6, Astro v5.18.1)
-const { version } = JSON.parse(
-  readFileSync(resolve(process.cwd(), "package.json"), "utf-8"),
-);
+// Build generator string: Anglesite 1.0.0-beta.5 (Claude Opus 4.6, Astro v5.18.1)
+// Version comes from .site-config (ANGLESITE_VERSION), not package.json — the
+// site-config value is the operator-facing version of record and may legitimately
+// trail or lead package.json (e.g. while a beta is on its way to stable).
 const configPath = resolve(process.cwd(), ".site-config");
 const configContent = existsSync(configPath)
   ? readFileSync(configPath, "utf-8")
   : "";
+const version =
+  configContent.match(/^ANGLESITE_VERSION=(.+)$/m)?.[1]?.trim() ?? "0.0.0";
 const aiModel =
   configContent.match(/^AI_MODEL=(.+)$/m)?.[1]?.trim() ?? "Claude";
 const siteName =
