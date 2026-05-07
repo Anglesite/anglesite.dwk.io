@@ -23,7 +23,11 @@ import { readConfigFromString } from "./config.js";
 export interface SiteProviders {
   ecommerce?: "stripe" | "polar" | "snipcart" | "shopify" | "paddle" | "lemonsqueezy";
   booking?: BookingProvider;
+  comments?: "giscus";
   turnstile: boolean;
+  /** When set, the podcast skill embeds a privacy-respecting YouTube iframe
+   *  on episode pages. `.site-config` key: `PODCAST_VIDEO=youtube`. */
+  podcastVideo?: "youtube";
 }
 
 /** CSP directives as arrays of domains per directive */
@@ -56,6 +60,21 @@ export function buildTurnstileCSP(): CSPDirectives {
   };
 }
 
+/** CSP directives for Giscus comments (loader script + iframe) */
+export function buildGiscusCSP(): CSPDirectives {
+  return {
+    "script-src": ["giscus.app"],
+    "frame-src": ["giscus.app"],
+  };
+}
+
+/** CSP directives for the podcast YouTube embed (privacy-respecting nocookie). */
+export function buildPodcastYouTubeCSP(): CSPDirectives {
+  return {
+    "frame-src": ["www.youtube-nocookie.com"],
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Config parser
 // ---------------------------------------------------------------------------
@@ -68,12 +87,20 @@ export function parseProviders(configContent: string): SiteProviders {
   const booking = readConfigFromString(configContent, "BOOKING_PROVIDER") as
     | BookingProvider
     | undefined;
+  const comments = readConfigFromString(configContent, "COMMENTS_PROVIDER") as
+    | SiteProviders["comments"]
+    | undefined;
   const turnstileKey = readConfigFromString(configContent, "TURNSTILE_SITE_KEY");
+  const podcastVideo = readConfigFromString(configContent, "PODCAST_VIDEO") as
+    | SiteProviders["podcastVideo"]
+    | undefined;
 
   return {
     ecommerce,
     booking,
+    comments,
     turnstile: !!turnstileKey,
+    podcastVideo,
   };
 }
 
@@ -125,6 +152,16 @@ export function buildCSP(providers: SiteProviders): string {
   // Turnstile
   if (providers.turnstile) {
     providerCSPs.push(buildTurnstileCSP());
+  }
+
+  // Comments provider
+  if (providers.comments === "giscus") {
+    providerCSPs.push(buildGiscusCSP());
+  }
+
+  // Podcast video embed
+  if (providers.podcastVideo === "youtube") {
+    providerCSPs.push(buildPodcastYouTubeCSP());
   }
 
   const extra = mergeDirectives(...providerCSPs);
@@ -184,6 +221,10 @@ export function buildAllowedScripts(providers: SiteProviders): string[] {
     scripts.push("app.cal.com");
   } else if (providers.booking === "calendly") {
     scripts.push("assets.calendly.com");
+  }
+
+  if (providers.comments === "giscus") {
+    scripts.push("giscus.app");
   }
 
   return scripts;

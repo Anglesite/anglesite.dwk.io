@@ -31,8 +31,14 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     /** When true, send this post to newsletter subscribers on deploy. */
     sendNewsletter: z.boolean().default(false),
+    /** Set to false to hide the comments widget on this post (no-op if comments aren't configured). */
+    comments: z.boolean().default(true),
     /** URLs where this post was cross-posted (rendered as `u-syndication` links). */
     syndication: z.array(z.string().url()).default([]),
+    /** Membership tier required to read this post. `premium` triggers edge gating via /anglesite:membership. */
+    tier: z.enum(["public", "premium"]).default("public"),
+    /** When `tier` is `premium`, number of leading paragraphs to render publicly as a teaser. */
+    publicPreview: z.number().int().min(0).default(2),
   }),
 });
 

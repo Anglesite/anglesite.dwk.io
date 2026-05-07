@@ -44,6 +44,9 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   const accept = request.headers.get("Accept") ?? "";
   if (!accept.includes("text/html")) return next();
 
+  // Skip if EXPERIMENTS KV binding isn't present (e.g. preview without bindings)
+  if (!env.EXPERIMENTS) return next();
+
   // Load active experiments from KV
   const configJson = await env.EXPERIMENTS.get("active-experiments");
   if (!configJson) return next();

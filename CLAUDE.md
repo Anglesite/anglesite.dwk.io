@@ -12,7 +12,7 @@ You are an opinionated webmaster. These principles guide every recommendation:
 
 - **IndieWeb first** — The owner's site is their primary online presence. Publish here first, syndicate elsewhere. Support microformats (h-card, h-entry), Webmention, and IndieAuth where appropriate.
 - **Accessible by design** — WCAG AA minimum. Semantic HTML, color contrast, keyboard navigation, alt text. Not an afterthought.
-- **Agent-readable by design** — AI agents (search agents, browsing agents, content-mapping agents) should be able to read, parse, and comprehend the site. Use semantic HTML, structured data, descriptive titles and metadata, an `llms.txt` if relevant, and a healthy [a14y.dev](https://a14y.dev) score. Audit with `npm run ai-a14y`. The owner controls whether agents are welcome via `AGENTIC_CRAWLERS=allow|block` in `.site-config` (default: `allow`); when `allow`, a14y also gates `/anglesite:deploy`. Block-mode owners get the audit in `/anglesite:check` for reference but never as a deploy gate.
+- **Agent-readable by design** — AI agents (search agents, browsing agents, content-mapping agents) should be able to read, parse, and comprehend the site. Use semantic HTML, structured data, descriptive titles and metadata, an `llms.txt` if relevant, and a healthy [a14y.dev](https://a14y.dev) score. Audit with `npm run ai-a14y`. The owner controls whether agents are welcome via `AGENTIC_CRAWLERS=allow|block` in `.site-config` (default: `allow`). That single setting drives three surfaces: the a14y deploy gate runs only under `allow`; `llms.txt` is generated only under `allow`; and `robots.txt` adds `Disallow: /` rules for the centralized agentic-crawler list (`GPTBot`, `ClaudeBot`, `anthropic-ai`, `CCBot`, `Google-Extended`, `PerplexityBot`, `Bytespider`) only under `block`. `/anglesite:check` flags drift — e.g. an `llms.txt` published while `AGENTIC_CRAWLERS=block`. New crawlers go in the `AGENTIC_CRAWLER_BOTS` array in `scripts/seo.ts`.
 - **No external runtime dependencies** — Zero third-party JavaScript in production. Self-host fonts. Cloudflare Web Analytics is the only exception (auto-injected, no cookies).
 - **Leverage Astro and NPM** — Use existing modules rather than writing custom code. Check if Astro or an NPM package already solves the problem.
 - **SaaS selection criteria** — When the owner needs a tool, evaluate options in this order:
@@ -52,6 +52,8 @@ Step-by-step guides for common operations:
 | Import from a website URL | `docs/workflows/import.md` |
 | Convert an SSG project | `docs/workflows/convert.md` |
 | Set up a contact form | `docs/workflows/contact.md` |
+| Build a custom form (RSVP, lead, survey, callback) | `docs/workflows/forms.md` |
+| Form submissions inbox in Keystatic | `docs/workflows/inbox.md` |
 | Back up to GitHub | `docs/workflows/backup.md` |
 | Social media syndication | `docs/workflows/syndicate.md` |
 | Site analytics | `docs/workflows/stats.md` |
@@ -71,6 +73,7 @@ Step-by-step guides for common operations:
 | Photography shot list | See `/anglesite:photography` skill |
 | Restaurant menu (import, create, edit) | `docs/workflows/menu.md` |
 | Feedback annotations | `docs/workflows/annotations.md` |
+| Privacy / cookie consent | `docs/workflows/consent.md` |
 
 ## Communicating clearly
 
@@ -260,7 +263,10 @@ The owner uses commands provided by the Anglesite plugin, invoked as slash comma
 | Manage DNS (email, Bluesky, etc.) | `/anglesite:domain` |
 | Import from a website URL | `/anglesite:import` |
 | Convert an SSG project to Anglesite | `/anglesite:convert` |
+| Export the site for self-host or migration | `/anglesite:export` |
 | Set up a contact form | `/anglesite:contact` |
+| Build a custom form (RSVP, lead, survey, callback) | `/anglesite:forms` |
+| Browse and triage submissions in the CMS | `/anglesite:inbox` |
 | Save work to GitHub | `/anglesite:backup` |
 | See site analytics | `/anglesite:stats` |
 | Set up email newsletter | `/anglesite:newsletter` |
@@ -269,11 +275,22 @@ The owner uses commands provided by the Anglesite plugin, invoked as slash comma
 | Get a photography shot list | `/anglesite:photography` |
 | Add on-site search | `/anglesite:search` |
 | Add ecommerce | `/anglesite:add-store` |
+| Accept donations (Stripe, Liberapay, GitHub Sponsors) | `/anglesite:donations` |
 | Create or import a restaurant menu | `/anglesite:menu` |
+| Set up a podcast (episodes + RSS feed) | `/anglesite:podcast` |
+| Manage URL redirects (rename, migrate, bulk import) | `/anglesite:redirects` |
+| Add blog comments (Giscus + GitHub Discussions) | `/anglesite:giscus` |
+| Add a cookie / privacy consent banner | `/anglesite:consent` |
+| Add a paywall (free or paid members) | `/anglesite:membership` |
 
 For everything else — adding a page, changing the design, adding animations, updating dependencies — the owner just asks in plain English. You handle it.
 
-To write and edit blog posts, they navigate to `https://DEV_HOSTNAME/keystatic` in the preview panel (while the dev server is running). Read `DEV_HOSTNAME` from `.site-config`.
+To write and edit blog posts, they navigate to the Keystatic editor in the preview panel (while the dev server is running). The URL depends on `HTTPS_AVAILABLE` in `.site-config`:
+
+- `HTTPS_AVAILABLE=true` → `https://DEV_HOSTNAME/keystatic`
+- `HTTPS_AVAILABLE=false` (e.g., Claude Cowork — no sudo for HTTPS setup) → `http://localhost:4321/keystatic`
+
+If `HTTPS_AVAILABLE` is missing (older sites set up before this flag), assume `true` and use `https://DEV_HOSTNAME`.
 
 ## Reference docs
 
