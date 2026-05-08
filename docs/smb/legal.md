@@ -2,6 +2,8 @@
 
 Covers: law firms, solo attorneys, immigration consultants, notaries, mediators. See also [accounting.md](accounting.md), [insurance.md](insurance.md), [real-estate.md](real-estate.md) for specific professional subtypes.
 
+If the practice doesn't match a specific sub-type, Anglesite can help the website owner figure out what's best for their firm — start from this file and tailor as you go.
+
 ## Pages
 
 - **Practice areas / services** — Individual pages per practice area. "Family law" and "estate planning" are different searches with different audiences. Don't combine them.

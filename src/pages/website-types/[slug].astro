@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { websiteTypes } from "../../data/website-types";
 import {
   md,
+  mdBlocks,
   parseGuide,
   parseBullets,
   getDesign,
@@ -61,7 +62,7 @@ const hasDesign = design.mood || design.colors || design.typography;
   <p class="breadcrumb"><a href="/website-types">&larr; All 56 website types</a></p>
 
   <h1>{guide.title || type.name}</h1>
-  {guide.intro && <p class="intro" set:html={md(guide.intro)} />}
+  {guide.intro && <div class="intro" set:html={mdBlocks(guide.intro)} />}
 
   {
     pages.length > 0 && (
@@ -195,6 +196,31 @@ const hasDesign = design.mood || design.colors || design.typography;
     color: var(--color-muted);
     max-width: 48rem;
     line-height: 1.6;
+  }
+
+  .intro :global(p) {
+    margin: 0 0 var(--space-md);
+  }
+
+  .intro :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-md) 0;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+  }
+
+  .intro :global(th),
+  .intro :global(td) {
+    text-align: left;
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .intro :global(th) {
+    font-weight: 600;
+    color: var(--color-text);
   }
 
   .benefit-section {

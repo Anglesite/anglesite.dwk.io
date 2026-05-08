@@ -2,6 +2,8 @@
 
 Covers: bloggers, social media influencers, newsletter writers, online educators, multi-platform content creators. For specialized creator types, see also [musician.md](musician.md), [podcaster.md](podcaster.md), and [video-creator.md](video-creator.md). See the "Podcast and video as marketing" section in [content-guide.md](../content-guide.md) for businesses using audio/video as a marketing channel (not as their primary product).
 
+If the creator doesn't match a specialized sub-type, Anglesite can help the website owner figure out what's best for their content business — start from this file and tailor as you go.
+
 ## Pages
 
 - **About / bio** — Who they are, what they create, who it's for. This is the "media kit lite" — brands check this page first.

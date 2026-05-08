@@ -2,6 +2,8 @@
 
 Covers: gift shops, boutiques, clothing stores, toy stores, antique shops, thrift stores, specialty retail, general merchandise. See also [bookshop.md](bookshop.md), [grocery.md](grocery.md), [hardware.md](hardware.md), [florist.md](florist.md) for specific retail subtypes.
 
+If the shop doesn't match a specific sub-type, Anglesite can help the website owner figure out what's best for their retail business — start from this file and tailor as you go.
+
 ## Pages
 
 - **Shop / products** — Even if they don't sell online, showcasing products brings people to the store. Categories with photos and price ranges. If they sell online, link to their e-commerce platform.

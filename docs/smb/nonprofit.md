@@ -2,7 +2,7 @@
 
 Nonprofits vary enormously. A museum, a food bank, and a church have almost nothing in common website-wise. Use the sub-type files for specific guidance:
 
-| File | Type |
+| Skill | Non-profit Example |
 |---|---|
 | [house-of-worship.md](house-of-worship.md) | Churches, synagogues, mosques, temples |
 | [food-bank.md](food-bank.md) | Food banks, pantries, meal programs |
@@ -12,7 +12,7 @@ Nonprofits vary enormously. A museum, a food bank, and a church have almost noth
 | [community-theater.md](community-theater.md) | Theater companies, orchestras, dance, arts councils |
 | [social-services.md](social-services.md) | Shelters, crisis centers, housing, job training |
 
-If the nonprofit doesn't match any sub-type, use this file as a starting point.
+If the nonprofit doesn't match any sub-type, Anglesite can help the website owner figure out what's best for their non-profit — start from this file and tailor as you go.
 
 ## Shared nonprofit traits
 

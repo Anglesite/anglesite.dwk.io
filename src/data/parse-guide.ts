@@ -27,6 +27,62 @@ export function md(text: string): string {
     });
 }
 
+const splitRow = (row: string): string[] =>
+  row
+    .replace(/^\s*\|/, "")
+    .replace(/\|\s*$/, "")
+    .split("|")
+    .map((c) => c.trim());
+
+const isTableSeparator = (line: string): boolean =>
+  /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+
+/** Render a block of markdown (paragraphs and GFM pipe tables) to HTML. */
+export function mdBlocks(text: string): string {
+  const lines = text.split("\n");
+  const out: string[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    if (!lines[i].trim()) {
+      i++;
+      continue;
+    }
+
+    if (
+      lines[i].trim().startsWith("|") &&
+      i + 1 < lines.length &&
+      isTableSeparator(lines[i + 1])
+    ) {
+      const headers = splitRow(lines[i]);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(splitRow(lines[i]));
+        i++;
+      }
+      const thead = headers.map((h) => `<th>${md(h)}</th>`).join("");
+      const tbody = rows
+        .map(
+          (r) =>
+            `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`,
+        )
+        .join("");
+      out.push(`<table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>`);
+      continue;
+    }
+
+    const para: string[] = [];
+    while (i < lines.length && lines[i].trim() && !lines[i].trim().startsWith("|")) {
+      para.push(lines[i].trim());
+      i++;
+    }
+    if (para.length) out.push(`<p>${md(para.join(" "))}</p>`);
+  }
+
+  return out.join("\n");
+}
+
 /** Parse raw markdown into title, intro paragraph, and named sections. */
 export function parseGuide(raw: string): ParsedGuide {
   const lines = raw.split("\n");

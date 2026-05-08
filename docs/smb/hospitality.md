@@ -2,6 +2,8 @@
 
 Covers: bed & breakfasts, boutique hotels, small independent hotels, vacation rentals, travel guides. See also [campground.md](campground.md) for RV parks and campgrounds, [event-venue.md](event-venue.md) for barn venues, estate venues, and dedicated event spaces, [tour-guide.md](tour-guide.md) for fishing guides, adventure tours, and activity-based tour operators, and [marina.md](marina.md) for marinas and waterfront businesses.
 
+If the property doesn't match a specific sub-type, Anglesite can help the website owner figure out what's best for their hospitality business — start from this file and tailor as you go.
+
 ## Pages
 
 - **Rooms / rentals** — Individual pages per room or property with photos, amenities, pricing, and availability link

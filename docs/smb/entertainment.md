@@ -2,6 +2,8 @@
 
 Covers: bowling alleys, escape rooms, mini golf, arcades, go-kart tracks, trampoline parks, laser tag, skating rinks (ice and roller), batting cages, axe throwing, family entertainment centers, pool halls, drive-in theaters, haunted attractions (seasonal). See also [community-theater.md](community-theater.md) for performing arts, [fitness.md](fitness.md) for gyms and sports training, and [event-venue.md](event-venue.md) for facilities that primarily host private events.
 
+If the venue doesn't match a specific sub-type, Anglesite can help the website owner figure out what's best for their entertainment business — start from this file and tailor as you go.
+
 ## Pages
 
 - **Activities / attractions** — Everything you offer, with photos, brief descriptions, age/height requirements, and pricing. Group by activity if you have multiple (bowling, arcade, laser tag). Each major activity should have enough detail that a visitor can decide "yes, we're going."
