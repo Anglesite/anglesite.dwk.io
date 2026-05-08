@@ -15,48 +15,80 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p>First stable release. Print materials, buy buttons, design imports from Canva and Figma, a curated design library, a Cloudflare Workers Static Assets scaffold, and a tighter focus on Claude Code and Claude Cowork.</p>
 
     <h3>✨ New</h3>
+
+    <h4>Hosting and runtime</h4>
     <ul>
       <li><strong>Cloudflare Workers Static Assets</strong> — New sites scaffold onto Workers Static Assets instead of Cloudflare Pages. Helper Workers (contact, forms, inbox, membership, podcast) deploy alongside the site under a single account, with Workers Logs and Analytics Engine wired in for observability and conversion stats.</li>
       <li><strong>Tracking pixels via Partytown</strong> — <code>/anglesite:tracking</code> sets up Google Analytics, Meta Pixel, or other ad/analytics scripts isolated in a Web Worker via Partytown, so third-party trackers can't tank Core Web Vitals. Off by default; opt-in only.</li>
+    </ul>
+
+    <h4>Design and brand</h4>
+    <ul>
       <li><strong>Curated design library</strong> — When we design your site together, I pull a starting point from <a href="https://freedesignmd.com">freedesignmd.com</a>'s curated library of <code>design.md</code> files and tailor it to your business. The result: an intentional, coherent design from the first preview, rather than generic AI-generated styling.</li>
+      <li><strong>Design import from Canva</strong> — Already have a brand in Canva? <code>/anglesite:design-import</code> extracts your tokens — colors, typography, spacing — from a published Canva site and applies them to your project. Figma support is on the roadmap.</li>
+      <li><strong>Creative canvas mode</strong> — For portfolios and art sites: an immersive layout with optional interactive visual effects, plus a web-artist mode for experimental design.</li>
+      <li><strong>Print-ready materials</strong> — <code>/anglesite:print</code> generates business cards, flyers, door hangers, and social cards from your site branding. Designed PDFs ready to take to a print shop.</li>
+    </ul>
+
+    <h4>Quality and accessibility</h4>
+    <ul>
       <li><strong>WCAG 2.1 AA accessibility audit</strong> — <code>/anglesite:check</code> runs a unified accessibility audit across every page in your build. Heuristic checks (heading hierarchy, link text, alt text quality) always run; install <code>pa11y</code> or <code>@axe-core/playwright</code> for full WCAG 2.1 AA coverage. Severity-aware exit codes mean you can wire it into deploys via <code>A11Y_GATE=true</code> in <code>.site-config</code>.</li>
       <li><strong>Automated link checker</strong> — A new check finds broken internal links and orphaned pages. Add <code>--external</code> to also verify off-site URLs.</li>
+      <li><strong>Annotation workflow</strong> — Leave inline feedback notes on pages and I'll address them on the next pass.</li>
+      <li><strong>Browser-based bug filing</strong> — Report Anglesite plugin issues straight from your browser, with the right labels pre-filled.</li>
+    </ul>
+
+    <h4>Imports and migration</h4>
+    <ul>
       <li><strong>WordPress import</strong> — <code>/anglesite:import</code> accepts WordPress WXR exports. Posts, pages, images, and metadata come over with shortcodes and Gutenberg blocks cleaned up.</li>
       <li><strong>Email setup helper</strong> — A new model-only email skill handles DNS for email forwarding and inboxes, with an Apple-first flow (iCloud Mail+, Hide My Email) and reference setup for Fastmail, ProtonMail, Google Workspace, and Microsoft 365.</li>
-      <li><strong>Print-ready materials</strong> — <code>/anglesite:print</code> generates business cards, flyers, door hangers, and social cards from your site branding. Designed PDFs ready to take to a print shop.</li>
+      <li><strong>Portable export</strong> — <code>/anglesite:export</code> bundles your site into a portable archive — content, images, build output, and a README — so you can self-host, hand it to a developer, or move providers without me.</li>
+    </ul>
+
+    <h4>Sell and grow</h4>
+    <ul>
       <li><strong>Sell things from your site</strong> — A new <code>BuyButton</code> component sells products, services, or digital goods. Physical goods, services, and donations route to a Stripe Payment Link (plain external redirect). Digital goods route to a Polar checkout overlay (Merchant of Record — handles global VAT and sales tax). Want a full catalog instead? Pair it with <code>/anglesite:add-store</code> for Snipcart, Shopify, Lemon Squeezy, or Paddle.</li>
       <li><strong>Sell access — paywalls and memberships</strong> — <code>/anglesite:membership</code> gates posts, pages, or whole sections behind a Polar or Memberful subscription. Free-tier members, paid tiers, or pay-what-you-want all supported.</li>
       <li><strong>Accept donations</strong> — <code>/anglesite:donations</code> adds a tip jar, recurring support, or 501(c)(3)-aware donation flow using Stripe, Liberapay, or GitHub Sponsors. Includes an optional fundraising goal widget and a tax-receipt template for nonprofits.</li>
+      <li><strong>Reputation coaching</strong> — Multi-platform review response suggestions tuned to your business type.</li>
+    </ul>
+
+    <h4>Forms, comments, and content</h4>
+    <ul>
       <li><strong>Custom forms beyond contact</strong> — <code>/anglesite:forms</code> builds RSVP, lead, survey, callback, or any other form you describe. Submissions flow through a Cloudflare Worker into <code>/anglesite:inbox</code> — a Keystatic-based inbox where you triage messages without leaving the editor.</li>
       <li><strong>Blog comments</strong> — <code>/anglesite:giscus</code> wires comments to GitHub Discussions on a repo you own. No tracker, no ads, no separate moderation dashboard — moderate from GitHub.</li>
       <li><strong>Podcasts with RSS</strong> — <code>/anglesite:podcast</code> sets up an episode collection, an Apple/Spotify-ready RSS feed, and a media player. Optional per-episode YouTube video embed for podcasts that also publish to YouTube.</li>
       <li><strong>Cookie consent banner</strong> — <code>/anglesite:consent</code> adds a category-based GDPR/CCPA consent banner with granular per-category opt-in. Only loads when you've actually added third-party scripts that need it.</li>
       <li><strong>Redirect manager</strong> — <code>/anglesite:redirects</code> renames URLs, bulk-imports redirect maps from CSV, and migrates link structure without losing search traffic. Generates Cloudflare Pages <code>_redirects</code> automatically.</li>
-      <li><strong>Portable export</strong> — <code>/anglesite:export</code> bundles your site into a portable archive — content, images, build output, and a README — so you can self-host, hand it to a developer, or move providers without me.</li>
-      <li><strong>Design import from Canva</strong> — Already have a brand in Canva? <code>/anglesite:design-import</code> extracts your tokens — colors, typography, spacing — from a published Canva site and applies them to your project. Figma support is on the roadmap.</li>
-      <li><strong>Creative canvas mode</strong> — For portfolios and art sites: an immersive layout with optional interactive visual effects, plus a web-artist mode for experimental design.</li>
-      <li><strong>Copy quality coaching</strong> — Ask me to review your site copy and I'll suggest edits for clarity, tone, and brand voice.</li>
-      <li><strong>Reputation coaching</strong> — Multi-platform review response suggestions tuned to your business type.</li>
-      <li><strong>Legal policy templates</strong> — Free privacy policy, terms of service, and accessibility statement templates you can drop into your site.</li>
       <li><strong>Restaurant menus</strong> — Keystatic collections for menu items, sections, and modifiers — with structured data search engines understand.</li>
       <li><strong>Site search</strong> — Pagefind recommended for sites that need a search box.</li>
-      <li><strong>Annotation workflow</strong> — Leave inline feedback notes on pages and I'll address them on the next pass.</li>
-      <li><strong>Browser-based bug filing</strong> — Report Anglesite plugin issues straight from your browser, with the right labels pre-filled.</li>
+      <li><strong>Copy quality coaching</strong> — Ask me to review your site copy and I'll suggest edits for clarity, tone, and brand voice.</li>
+      <li><strong>Legal policy templates</strong> — Free privacy policy, terms of service, and accessibility statement templates you can drop into your site.</li>
     </ul>
 
     <h3>🔧 Improved</h3>
+
+    <h4>Deploy and hosting</h4>
     <ul>
       <li><strong>Inbox storage on D1</strong> — Form submissions land in a Cloudflare D1 database instead of Workers KV. Queryable, joinable, and easier to back up — you read them through <code>/anglesite:inbox</code> in Keystatic.</li>
-      <li><strong>Astro 5 Content Layer migration</strong> — Content collections now use Astro 5's Content Layer API, with glob-loader warnings suppressed for empty collections so first-run sites don't show false errors.</li>
       <li><strong>Cloudflare account locking</strong> — Each site is pinned to a specific Cloudflare account during deploy, so multi-account setups can't accidentally publish to the wrong tenant. <code>/anglesite:check</code> also detects deployed Worker drift against your local config.</li>
       <li><strong>Pre-deploy freshness warning</strong> — A maintenance log tracks dependency and template updates; <code>/anglesite:deploy</code> warns when your site has drifted far from the current Anglesite template before publishing.</li>
-      <li><strong>Concrete markdown over diagrams</strong> — Visual proposals (color palettes, sitemaps, analytics, timelines) render as markdown tables, nested lists, and checkboxes instead of canvas drawings. Faster to read, easier to skim, and they work everywhere.</li>
-      <li><strong>Smarter imports and conversions</strong> — Source-site branding is extracted during convert. Pagination-based pages are discovered automatically. Existing pages are protected from being overwritten when re-importing. Content collections are only scaffolded when needed for the site type. Wix imports now prefer the official Wix MCP server when available, with the Playwright path as fallback.</li>
-      <li><strong>Agent readability gate</strong> — A new <a href="https://a14y.dev">a14y</a> audit checks whether AI agents can actually read your site, and gates deploys if you've declared agents are welcome (<code>AGENTIC_CRAWLERS=allow</code>). The same setting drives <code>llms.txt</code> generation and <code>robots.txt</code> rules — one switch, three surfaces.</li>
       <li><strong>Per-page performance budgets</strong> — The deploy pipeline now reports per-page weight, JS, and CSS against budgets you can tune. Warn-only by default while you settle on numbers; flip to a hard gate when ready.</li>
+      <li><strong>Setup without sudo</strong> — On systems without sudo (such as Claude Cowork), the local HTTPS preview gracefully falls back to <code>http://localhost:4321</code> instead of failing. The Keystatic editor URL adapts automatically via <code>HTTPS_AVAILABLE</code> in <code>.site-config</code>.</li>
+    </ul>
+
+    <h4>Content and imports</h4>
+    <ul>
+      <li><strong>Astro 5 Content Layer migration</strong> — Content collections now use Astro 5's Content Layer API, with glob-loader warnings suppressed for empty collections so first-run sites don't show false errors.</li>
+      <li><strong>Smarter imports and conversions</strong> — Source-site branding is extracted during convert. Pagination-based pages are discovered automatically. Existing pages are protected from being overwritten when re-importing. Content collections are only scaffolded when needed for the site type. Wix imports now prefer the official Wix MCP server when available, with the Playwright path as fallback.</li>
+      <li><strong>Concrete markdown over diagrams</strong> — Visual proposals (color palettes, sitemaps, analytics, timelines) render as markdown tables, nested lists, and checkboxes instead of canvas drawings. Faster to read, easier to skim, and they work everywhere.</li>
+    </ul>
+
+    <h4>Visibility and safety</h4>
+    <ul>
+      <li><strong>Agent readability gate</strong> — A new <a href="https://a14y.dev">a14y</a> audit checks whether AI agents can actually read your site, and gates deploys if you've declared agents are welcome (<code>AGENTIC_CRAWLERS=allow</code>). The same setting drives <code>llms.txt</code> generation and <code>robots.txt</code> rules — one switch, three surfaces.</li>
       <li><strong>Backup restore</strong> — <code>/anglesite:backup</code> can now restore a site from a GitHub backup, not just push to it.</li>
       <li><strong>Honest analytics</strong> — <code>/anglesite:stats</code> distinguishes unique visitors, page views, and requests; splits Cloudflare Web Analytics RUM data from zone HTTP logs; works on free Cloudflare zones; and surfaces a country breakdown plus caveats on bot-inflated numbers.</li>
-      <li><strong>Setup without sudo</strong> — On systems without sudo (such as Claude Cowork), the local HTTPS preview gracefully falls back to <code>http://localhost:4321</code> instead of failing. The Keystatic editor URL adapts automatically via <code>HTTPS_AVAILABLE</code> in <code>.site-config</code>.</li>
       <li><strong>Phone number allowlist</strong> — Add <code>PII_PHONE_ALLOW</code> to <code>.site-config</code> for sites that intentionally publish a contact number.</li>
     </ul>
 
@@ -255,16 +287,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p>First public pre-release. Anglesite ships as a Claude Code plugin with everything you need to build, design, and publish a website.</p>
 
     <h3>✨ New</h3>
+
+    <h4>Webmaster toolkit</h4>
     <ul>
       <li><strong>9 slash commands</strong> — <code>/start</code>, <code>/deploy</code>, <code>/design-interview</code>, <code>/check</code>, <code>/fix</code>, <code>/update</code>, <code>/new-page</code>, <code>/setup</code>, and <code>/domain</code> give you a full webmaster toolkit.</li>
       <li><strong>56 business types</strong> — Tell the AI what kind of site you need and it tailors the structure, content prompts, and structured data to match.</li>
+      <li><strong>DNS management</strong> — Set up email forwarding, verify your Bluesky handle, add Google site verification — all through the AI, no dashboard needed.</li>
+      <li><strong>Token efficiency</strong> — A built-in calculator helps the AI use your Claude subscription efficiently, so you get more done per conversation.</li>
+    </ul>
+
+    <h4>Stack and standards</h4>
+    <ul>
       <li><strong>Astro 5 + Keystatic CMS</strong> — Your site is built on a modern static site generator with a visual content editor for writing blog posts.</li>
       <li><strong>Local HTTPS</strong> — Preview your site securely on your own machine with a custom hostname, powered by mkcert.</li>
       <li><strong>One-command deploy</strong> — Publish to Cloudflare Pages with a built-in privacy and security scan that runs before every deploy.</li>
-      <li><strong>DNS management</strong> — Set up email forwarding, verify your Bluesky handle, add Google site verification — all through the AI, no dashboard needed.</li>
       <li><strong>Design system</strong> — Colors, typography, and layout tokens generated from a design interview, with per-industry guidance so your bakery doesn't look like a law firm.</li>
       <li><strong>IndieWeb support</strong> — Microformats (h-card, h-entry, h-feed), Webmention, and RSS built in. Your site is a citizen of the open web from day one.</li>
-      <li><strong>Token efficiency</strong> — A built-in calculator helps the AI use your Claude subscription efficiently, so you get more done per conversation.</li>
       <li><strong>Dual license</strong> — Code is ISC licensed (do what you want). Content templates are CC BY 4.0 (use freely, give credit).</li>
     </ul>
 

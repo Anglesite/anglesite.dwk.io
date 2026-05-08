@@ -125,11 +125,14 @@ const hasDesign = design.mood || design.colors || design.typography;
           I know the regulations for your industry so you don't have to research
           them.
         </p>
-        <ul class="check-list">
+        <div class="compliance-list">
           {compliance.map((item) => (
-            <li set:html={md(`<strong>${item.name}.</strong> ${item.detail}`)} />
+            <div class="compliance-item">
+              <h3>{item.name}</h3>
+              <p set:html={md(item.detail)} />
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
     )
   }
@@ -290,6 +293,37 @@ const hasDesign = design.mood || design.colors || design.typography;
     left: 0;
     color: var(--color-primary);
     font-weight: 700;
+  }
+
+  .compliance-list {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .compliance-item {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .compliance-item::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .compliance-item h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--font-size-base);
+    line-height: 1.4;
+  }
+
+  .compliance-item p {
+    margin: 0;
+    color: var(--color-muted);
+    line-height: 1.6;
   }
 
   .dates-list {
