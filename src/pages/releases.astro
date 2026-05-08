@@ -1,26 +1,5 @@
 ---
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-// Read the current Anglesite version from .site-config so the topmost
-// release entry auto-flips between "Coming soon · in beta as X" and the
-// hardcoded ship date once 1.0.0 stable lands. Matches the inline-read
-// convention used in BaseLayout.astro.
-const configPath = resolve(process.cwd(), ".site-config");
-const configContent = existsSync(configPath)
-  ? readFileSync(configPath, "utf-8")
-  : "";
-const currentVersion =
-  configContent.match(/^ANGLESITE_VERSION=(.+)$/m)?.[1]?.trim() ?? "1.0.0";
-const isPrerelease = currentVersion.includes("-");
-const upcomingVersion = currentVersion.split("-")[0]; // e.g. "1.0.0"
-
-// Update this when 1.0.0 ships and ANGLESITE_VERSION drops the -beta tag.
-const SHIPPED_DATE_1_0_0 = "TBD";
-const upcomingBadge = isPrerelease
-  ? `Coming soon · in beta as ${currentVersion}`
-  : SHIPPED_DATE_1_0_0;
 ---
 
 <BaseLayout
@@ -32,11 +11,13 @@ const upcomingBadge = isPrerelease
   <p>Here's what I've learned, what's changed, and what's gone — in plain English.</p>
 
   <section class="release">
-    <h2>Version {upcomingVersion} <span class="release-date">{upcomingBadge}</span></h2>
-    <p>First stable release. Print materials, buy buttons, design imports from Canva and Figma, a curated design library, and a tighter focus on Claude Code and Claude Cowork.{isPrerelease ? " In active beta — features below are the planned 1.0.0 scope." : ""}</p>
+    <h2>Version 1.0.1 <span class="release-date">May 8, 2026</span></h2>
+    <p>First stable release. Print materials, buy buttons, design imports from Canva and Figma, a curated design library, a Cloudflare Workers Static Assets scaffold, and a tighter focus on Claude Code and Claude Cowork.</p>
 
     <h3>✨ New</h3>
     <ul>
+      <li><strong>Cloudflare Workers Static Assets</strong> — New sites scaffold onto Workers Static Assets instead of Cloudflare Pages. Helper Workers (contact, forms, inbox, membership, podcast) deploy alongside the site under a single account, with Workers Logs and Analytics Engine wired in for observability and conversion stats.</li>
+      <li><strong>Tracking pixels via Partytown</strong> — <code>/anglesite:tracking</code> sets up Google Analytics, Meta Pixel, or other ad/analytics scripts isolated in a Web Worker via Partytown, so third-party trackers can't tank Core Web Vitals. Off by default; opt-in only.</li>
       <li><strong>Curated design library</strong> — When we design your site together, I pull a starting point from <a href="https://freedesignmd.com">freedesignmd.com</a>'s curated library of <code>design.md</code> files and tailor it to your business. The result: an intentional, coherent design from the first preview, rather than generic AI-generated styling.</li>
       <li><strong>WCAG 2.1 AA accessibility audit</strong> — <code>/anglesite:check</code> runs a unified accessibility audit across every page in your build. Heuristic checks (heading hierarchy, link text, alt text quality) always run; install <code>pa11y</code> or <code>@axe-core/playwright</code> for full WCAG 2.1 AA coverage. Severity-aware exit codes mean you can wire it into deploys via <code>A11Y_GATE=true</code> in <code>.site-config</code>.</li>
       <li><strong>Automated link checker</strong> — A new check finds broken internal links and orphaned pages. Add <code>--external</code> to also verify off-site URLs.</li>
@@ -65,6 +46,10 @@ const upcomingBadge = isPrerelease
 
     <h3>🔧 Improved</h3>
     <ul>
+      <li><strong>Inbox storage on D1</strong> — Form submissions land in a Cloudflare D1 database instead of Workers KV. Queryable, joinable, and easier to back up — you read them through <code>/anglesite:inbox</code> in Keystatic.</li>
+      <li><strong>Astro 5 Content Layer migration</strong> — Content collections now use Astro 5's Content Layer API, with glob-loader warnings suppressed for empty collections so first-run sites don't show false errors.</li>
+      <li><strong>Cloudflare account locking</strong> — Each site is pinned to a specific Cloudflare account during deploy, so multi-account setups can't accidentally publish to the wrong tenant. <code>/anglesite:check</code> also detects deployed Worker drift against your local config.</li>
+      <li><strong>Pre-deploy freshness warning</strong> — A maintenance log tracks dependency and template updates; <code>/anglesite:deploy</code> warns when your site has drifted far from the current Anglesite template before publishing.</li>
       <li><strong>Concrete markdown over diagrams</strong> — Visual proposals (color palettes, sitemaps, analytics, timelines) render as markdown tables, nested lists, and checkboxes instead of canvas drawings. Faster to read, easier to skim, and they work everywhere.</li>
       <li><strong>Smarter imports and conversions</strong> — Source-site branding is extracted during convert. Pagination-based pages are discovered automatically. Existing pages are protected from being overwritten when re-importing. Content collections are only scaffolded when needed for the site type. Wix imports now prefer the official Wix MCP server when available, with the Playwright path as fallback.</li>
       <li><strong>Agent readability gate</strong> — A new <a href="https://a14y.dev">a14y</a> audit checks whether AI agents can actually read your site, and gates deploys if you've declared agents are welcome (<code>AGENTIC_CRAWLERS=allow</code>). The same setting drives <code>llms.txt</code> generation and <code>robots.txt</code> rules — one switch, three surfaces.</li>
@@ -79,7 +64,7 @@ const upcomingBadge = isPrerelease
     <ul>
       <li><strong>npm distribution</strong> — Anglesite is now Claude Code or Claude Cowork only. The plugin model is the supported install path.</li>
       <li><strong>Gemini CLI support</strong> — Removed to focus on Claude.</li>
-      <li><strong>tldraw integration</strong> — A brief experiment in early 1.0.0 betas, retired before stable in favor of the curated design library and concrete markdown communication.</li>
+      <li><strong>tldraw integration</strong> — A brief experiment during the 1.0.0 beta cycle, retired before stable in favor of the curated design library and concrete markdown communication.</li>
     </ul>
   </section>
 
