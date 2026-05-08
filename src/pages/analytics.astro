@@ -1,0 +1,168 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Analytics & Growth — Anglesite",
+  description:
+    "Understand your visitors, test what works, and grow your audience — with privacy-first analytics, A/B testing, and plain-English insights.",
+  url: new URL("/analytics", Astro.site).toString(),
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout
+  title="Analytics & Growth — Anglesite"
+  description="Understand your visitors, test what works, and grow your audience — with privacy-first analytics, A/B testing, and plain-English insights."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <h1>Know what's working.<br />Fix what isn't.</h1>
+    <p>I give you visitor insights in plain English — no dashboards to learn, no data science degree required. Ask me how your site is doing and I'll tell you.</p>
+  </section>
+
+  <section class="section">
+    <h2>What you can see</h2>
+    <p>Just ask "how is my site doing?" and I'll give you a clear picture.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg> Visitor count</h3>
+        <p>How many people visited your site this week, compared to last week. Is traffic going up or down? By how much? I'll tell you in one sentence.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m5 12-3 3 3 3" /><path d="m9 18 3-3-3-3" /></svg> Top pages</h3>
+        <p>Which pages people read the most. This tells you what content resonates — and where to invest your time writing more.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> Traffic sources</h3>
+        <p>Where your visitors come from — Google search, social media, other websites, or typing your URL directly. Knowing this helps you focus your marketing effort where it matters.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg> Devices</h3>
+        <p>How many visitors are on phones vs. computers. If most of your traffic is mobile (and it probably is), you know where to focus your design attention.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg> Busiest days</h3>
+        <p>When your site gets the most traffic. I'll suggest the best days to publish new content based on when people are already visiting.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg> Trends</h3>
+        <p>Are more people finding your site over time? Which pages are growing? I'll track the patterns and flag when something changes — good or bad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How to read your numbers</h2>
+    <p>Analytics are only useful if you know what they mean. Here's a quick guide.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>Visits vs. page views</h3>
+        <p><strong>Visits</strong> (or sessions) count unique visitors. <strong>Page views</strong> count every page loaded. One visitor reading three pages is 1 visit and 3 page views. Both numbers matter — visits tell you reach, page views tell you engagement.</p>
+      </div>
+      <div class="card">
+        <h3>Bounce rate</h3>
+        <p>The percentage of visitors who leave after seeing only one page. A high bounce rate on your homepage might mean people aren't finding what they need. A high bounce rate on a contact page is fine — they found your phone number and left to call you.</p>
+      </div>
+      <div class="card">
+        <h3>Referrers</h3>
+        <p>Where visitors came from before landing on your site. "Direct" means they typed your URL or used a bookmark. "Google" means they searched and found you. Social media referrers tell you which platforms are actually sending you traffic.</p>
+      </div>
+      <div class="card">
+        <h3>What's "good" traffic?</h3>
+        <p>It depends on your business. A local bakery with 50 visits per week that turns into 5 orders is doing great. A national blog with 10,000 visits and no conversions needs work. Quality matters more than quantity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>A/B testing</h2>
+    <p>Stop guessing what works. Test two versions and let the data decide.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5" /><path d="M8 3H3v5" /><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /><path d="m15 9 6-6" /></svg> How it works</h3>
+        <p>Tell me what to test — "try a different headline" or "test two versions of my call-to-action." I create the variants, split your traffic 50/50, and monitor the results. No flicker, no setup, no third-party tools.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></svg> What to test</h3>
+        <p>Headlines make the biggest difference, followed by call-to-action buttons, social proof placement, and form length. I'll suggest tests based on what usually moves the needle for your type of site.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg> Plain-English results</h3>
+        <p>No statistical jargon. I'll tell you things like "Version B is getting 18% more clicks — we're 87% confident. A few more days of data will confirm it." When a winner is clear, I promote it automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Growing your audience</h2>
+    <p>Getting traffic isn't magic — it's consistent effort in the right places.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg> Search (SEO)</h3>
+        <p>Write about what your customers search for. I handle the technical SEO — structured data, sitemaps, meta tags — but the content is what ranks. Answer real questions, use natural language, and update regularly.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4a16 16 0 0 1 16 16" /><path d="M4 11a9 9 0 0 1 9 9" /><circle cx="5" cy="19" r="1" /></svg> Social sharing (POSSE)</h3>
+        <p>Publish on your site first, then share to social media. I generate ready-to-post summaries for Bluesky, Mastodon, LinkedIn, and more. Your site is always the source of truth.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg> Email newsletters</h3>
+        <p>Build a direct line to your audience. Blog posts can be sent as email newsletters automatically — write once, reach everyone. No algorithm between you and your readers.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg> Consistent publishing</h3>
+        <p>One post per week is better than five posts in one week and nothing for a month. Search engines reward consistency, and your audience learns when to expect new content.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg> Local directories</h3>
+        <p>If you're a local business, claim your Google Business Profile, list on Yelp, and get listed in industry directories. These send traffic and help search rankings.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg> Patience pays off</h3>
+        <p>SEO takes 3-6 months to show results. Social media builds over weeks and months. There are no shortcuts — but the compounding effect is real. Your 100th post gets more traffic than your 10th.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Privacy-first analytics</h2>
+    <p>Your analytics run on <a href="https://developers.cloudflare.com/analytics/web-analytics/">Cloudflare Web Analytics</a> — the privacy-respecting alternative to Google Analytics.</p>
+    <div class="feature-grid" style="max-width: 36rem; margin: 0 auto;">
+      <div class="card">
+        <h3>What makes it different</h3>
+        <ul>
+          <li><strong>No cookies</strong> — visitors are never tracked across sites</li>
+          <li><strong>No personal data</strong> — no IP addresses, no fingerprinting</li>
+          <li><strong>GDPR-friendly</strong> — no consent banner needed</li>
+          <li><strong>No performance impact</strong> — lightweight beacon, auto-injected by Cloudflare</li>
+          <li><strong>Free</strong> — included with every Cloudflare account</li>
+        </ul>
+        <p style="margin-top: var(--space-sm);">You still see what matters — page views, referrers, devices, and trends. You just don't need to spy on your visitors to get it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>Ready to understand your audience?</h2>
+    <p>Analytics are included automatically with every Anglesite website. Just ask me "how is my site doing?" anytime.</p>
+    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .card ul {
+    margin-top: var(--space-sm);
+    padding-left: var(--space-md);
+  }
+
+  .card li {
+    margin-bottom: var(--space-xs);
+    line-height: 1.6;
+  }
+</style>

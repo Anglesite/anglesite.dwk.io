@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Import Your Old Site — Anglesite",
+  description:
+    "Move your content from WordPress, Squarespace, Wix, and 15+ other platforms to a site you own. Posts, images, and redirects — all preserved.",
+  url: new URL("/import", Astro.site).toString(),
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout
+  title="Import Your Old Site — Anglesite"
+  description="Move your content from WordPress, Squarespace, Wix, and 15+ other platforms to a site you own. Posts, images, and redirects — all preserved."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <h1>Bring your content with you.</h1>
+    <p>Already have a website? I'll move your posts, pages, and images to a site you actually own — no copy-pasting, no data left behind.</p>
+  </section>
+
+  <section class="section">
+    <h2>How it works</h2>
+    <p>Give me a URL and I'll handle the migration. Here's what happens behind the scenes.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Detect your platform</h3>
+        <p>I identify whether you're on WordPress, Squarespace, Wix, or one of 15+ other platforms — and use the right extraction method for each one.</p>
+      </div>
+      <div class="step">
+        <h3>Extract your content</h3>
+        <p>Blog posts, pages, images, titles, dates, descriptions — everything gets pulled from your existing site via RSS feed, API, or HTML scraping, depending on what works best for your platform.</p>
+      </div>
+      <div class="step">
+        <h3>Convert to Markdoc</h3>
+        <p>Your content is converted to <a href="https://markdoc.dev/">Markdoc</a> files — clean, portable, and future-proof. No proprietary format, no database. Just files you can read and edit.</p>
+      </div>
+      <div class="step">
+        <h3>Download images locally</h3>
+        <p>Every image is downloaded and stored in your project. No hotlinking to your old platform's CDN — your images live alongside your content, forever.</p>
+      </div>
+      <div class="step">
+        <h3>Verify and review</h3>
+        <p>I run a full build to make sure everything compiles. You review the imported content, check that nothing was missed, and we go live when you're ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Supported platforms</h2>
+    <p>I can import from any of these — and I'm adding more all the time.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>Website builders</h3>
+        <ul>
+          <li><a href="https://wordpress.org/">WordPress</a></li>
+          <li><a href="https://www.squarespace.com/">Squarespace</a></li>
+          <li><a href="https://www.wix.com/">Wix</a></li>
+          <li><a href="https://webflow.com/">Webflow</a></li>
+          <li><a href="https://www.weebly.com/">Weebly</a></li>
+          <li><a href="https://carrd.co/">Carrd</a></li>
+          <li><a href="https://www.godaddy.com/">GoDaddy</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Blogging platforms</h3>
+        <ul>
+          <li><a href="https://ghost.org/">Ghost</a></li>
+          <li><a href="https://medium.com/">Medium</a></li>
+          <li><a href="https://substack.com/">Substack</a></li>
+          <li><a href="https://www.blogger.com/">Blogger</a></li>
+          <li><a href="https://www.tumblr.com/">Tumblr</a></li>
+          <li><a href="https://micro.blog/">Micro.blog</a></li>
+          <li><a href="https://writefreely.org/">WriteFreely</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ecommerce</h3>
+        <ul>
+          <li><a href="https://www.shopify.com/">Shopify</a> (blog content)</li>
+        </ul>
+        <p style="margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--font-size-sm);">Product catalogs and store features require a different approach — I'll recommend the right tool for your needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What you should know</h2>
+    <p>Import works well, but there are some things to be aware of.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg> Content first, design second</h3>
+        <p>I prioritize getting your words and images right. Your new site won't look identical to your old one — it'll use your new Anglesite design. That's the point: a fresh start with all your content intact.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg> Embeds are removed</h3>
+        <p>YouTube videos, Twitter posts, Instagram photos, and other third-party embeds can't be imported. I'll leave a note in your content where each embed was, so you can decide what to do with it.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg> Platform features don't transfer</h3>
+        <p>Booking systems, online stores, event calendars, and membership areas are platform-specific features that can't be migrated. I'll recommend standalone tools that do the same thing — often better and cheaper.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg> Image CDN expiry</h3>
+        <p>Some platforms (especially Squarespace and Wix) host images on CDN URLs that expire after you cancel your account. I download all images during import — but don't cancel your old account until you've verified everything transferred correctly.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg> Old links still work</h3>
+        <p>I generate redirect mappings from your old URLs to your new ones. Bookmarks and search engine links to your old posts will find their way to the right place on your new site.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" /></svg> Provenance preserved</h3>
+        <p>Every imported post includes a link to the original URL on your old platform. Your content's history is tracked, and search engines understand where it came from.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>After the import</h2>
+    <p>Once your content is moved, here's what to do next.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Review your content</h3>
+        <p>Read through imported posts and check that formatting, images, and links look right. I'll flag anything that needs attention.</p>
+      </div>
+      <div class="step">
+        <h3>Set up your domain</h3>
+        <p>Point your existing domain to your new site — or pick a new one. Either way, I handle the DNS configuration.</p>
+      </div>
+      <div class="step">
+        <h3>Go live</h3>
+        <p>When everything looks right, say "deploy" and your new site is live. Keep your old account active for a few weeks while you verify everything.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>Ready to move?</h2>
+    <p>Just give me the URL of your current website and I'll take it from there.</p>
+    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+    <p style="margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--font-size-sm);">Have an existing static site project? I can <a href="https://docs.astro.build/en/guides/migrate-to-astro/">convert Hugo, Jekyll, Eleventy, and other SSG projects</a> too.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .card ul {
+    margin-top: var(--space-sm);
+    padding-left: var(--space-md);
+  }
+
+  .card li {
+    margin-bottom: var(--space-xs);
+    line-height: 1.6;
+  }
+</style>
