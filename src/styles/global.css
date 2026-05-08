@@ -356,11 +356,31 @@ header nav a.nav-eyebrow {
 }
 
 .card-icon {
-  display: block;
+  display: inline-block;
   width: 1.5rem;
   height: 1.5rem;
   color: var(--color-text);
-  margin-bottom: var(--space-md);
+  vertical-align: baseline;
+  flex-shrink: 0;
+  /* Nudge down so the icon's visual bottom rests on the heading's baseline */
+  transform: translateY(0.15em);
+}
+
+/* Icon nested inside a card heading — sit inline with the text */
+.card h3 > .card-icon {
+  margin-right: var(--space-sm);
+}
+
+/* Icon as a sibling of the heading — pair them on the first row */
+.card:has(> .card-icon) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-sm);
+  align-items: baseline;
+}
+
+.card:has(> .card-icon) > :not(.card-icon):not(h2):not(h3):not(h4) {
+  grid-column: 1 / -1;
 }
 
 /* Step modules — bento-grid wrapper provides the layout, .step.card provides card chrome */
