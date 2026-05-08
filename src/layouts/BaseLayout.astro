@@ -110,7 +110,20 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
         </svg>
         Anglesite
       </a>
-      <nav aria-label="Main navigation">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Menu"
+      >
+        <svg class="nav-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+          <line class="nav-toggle-line" x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line class="nav-toggle-line" x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line class="nav-toggle-line" x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <nav id="primary-nav" aria-label="Main navigation">
         <ul>
           <li><a href="/about" aria-current={currentPath === "/about/" || currentPath === "/about" ? "page" : undefined}>About</a></li>
           <li><a href="/getting-started" aria-current={currentPath === "/getting-started/" || currentPath === "/getting-started" ? "page" : undefined}>Getting Started</a></li>
@@ -120,6 +133,24 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
         </ul>
       </nav>
     </header>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
+      const nav = document.getElementById("primary-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const open = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!open));
+          nav.classList.toggle("is-open", !open);
+        });
+        nav.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => {
+            toggle.setAttribute("aria-expanded", "false");
+            nav.classList.remove("is-open");
+          });
+        });
+      }
+    </script>
 
     <main id="main" data-pagefind-body>
       <slot />
