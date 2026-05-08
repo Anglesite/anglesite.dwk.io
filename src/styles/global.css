@@ -331,6 +331,12 @@ header nav a.nav-eyebrow {
   margin: var(--space-sm) 0 var(--space-lg);
 }
 
+/* Centered sections: center the constrained-width paragraphs too,
+   not just the text inside them. */
+.section[style*="text-align: center"] > p {
+  margin-inline: auto;
+}
+
 /* Bento sections: left-aligned eyebrow + heading */
 .bento-section .eyebrow,
 .sub-bento .eyebrow {
@@ -402,6 +408,11 @@ footer a {
 
 footer a:hover {
   color: var(--color-primary);
+}
+
+footer img {
+  margin-inline: auto;
+  margin-top: var(--space-md);
 }
 
 /* Releases */
