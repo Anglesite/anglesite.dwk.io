@@ -168,7 +168,13 @@ export function buildCSP(providers: SiteProviders): string {
 
   const scriptSrc = ["'self'", "static.cloudflareinsights.com", ...(extra["script-src"] ?? [])];
   const styleSrc = ["'self'", "'unsafe-inline'", ...(extra["style-src"] ?? [])];
-  const imgSrc = ["'self'", "data:", ...(extra["img-src"] ?? [])];
+  const imgSrc = [
+    "'self'",
+    "data:",
+    "https://app.greenweb.org",
+    "https://s3.nl-ams.scw.cloud",
+    ...(extra["img-src"] ?? []),
+  ];
   const connectSrc = ["'self'", "cloudflareinsights.com", ...(extra["connect-src"] ?? [])];
   const frameSrc = extra["frame-src"] ?? [];
 
