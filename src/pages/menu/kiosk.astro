@@ -85,8 +85,11 @@ const menuTabs = allMenus
 ---
 
 <KioskLayout
-  title={activeMenu?.data.name ?? "Menu"}
-  description={activeMenu?.data.description ?? `${siteName} menu`}
+  title={activeMenu?.data.name ?? "Kiosk Menu"}
+  description={
+    activeMenu?.data.description ??
+    `Headerless mobile menu for ${siteName} — designed for QR/NFC table access. Demo of Anglesite's kiosk layout.`
+  }
   siteName={siteName}
   jsonLd={jsonLd}
 >

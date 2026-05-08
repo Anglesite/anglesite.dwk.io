@@ -21,7 +21,10 @@ const hasOlderPosts = allPosts.some(
 );
 ---
 
-<BaseLayout title="Blog" description="Latest news and updates.">
+<BaseLayout
+  title="Anglesite Blog — Updates and Notes"
+  description="Notes from the Anglesite project — release notes, design choices, and posts about being an AI webmaster."
+>
   <h1>Blog</h1>
 
   {recentPosts.length === 0 && <p>No recent posts. Check back soon!</p>}

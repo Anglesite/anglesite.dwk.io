@@ -9,7 +9,10 @@ const workerUrl = config.match(/^SUBSCRIBE_WORKER_URL=(.+)$/m)?.[1]?.trim() ?? "
 const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
 ---
 
-<BaseLayout title="Subscribe" description={`Subscribe to updates from ${siteName}.`}>
+<BaseLayout
+  title={`Subscribe to ${siteName} — Email Updates`}
+  description={`Subscribe to email updates from ${siteName}. Get new posts and announcements in your inbox. Demo of Anglesite's newsletter signup.`}
+>
   <h1>Subscribe</h1>
   <p>Get updates from {siteName} delivered to your inbox.</p>
 

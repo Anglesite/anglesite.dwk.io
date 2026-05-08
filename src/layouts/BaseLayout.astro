@@ -45,6 +45,16 @@ const generator = `Anglesite ${version} (${aiModel}, ${Astro.generator})`;
 const currentPath = Astro.url.pathname;
 const GITHUB_URL = "https://github.com/Anglesite/anglesite";
 
+// Pages that don't pass a custom jsonLd still get a basic WebPage entry
+// so search engines and AI crawlers see a structured-data baseline.
+const resolvedJsonLd = jsonLd ?? {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: canonicalURL.toString(),
+};
+
 const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
 ---
 
@@ -81,9 +91,8 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- Structured data -->
-    {jsonLd && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(resolvedJsonLd)} />
+
 
     <style is:global>
       @import "../styles/global.css";

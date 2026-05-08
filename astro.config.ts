@@ -74,7 +74,13 @@ export default defineConfig({
     react(),
     markdoc(),
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
-    sitemap(),
+    sitemap({
+      // Stamp every entry with the build time. Search engines treat lastmod
+      // as a recrawl hint; without it they fall back to their own heuristics.
+      serialize(item) {
+        return { ...item, lastmod: new Date().toISOString() };
+      },
+    }),
   ],
 
   // The site doesn't use Astro Sessions; declaring an in-memory driver stops
