@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Free Static Site Hosting — Anglesite",
+  description:
+    "Your Anglesite website is hosted for free on Cloudflare Workers — a global CDN with automatic deploys, instant rollbacks, and zero hosting bills.",
+  url: new URL("/hosting", Astro.site).toString(),
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: Astro.site?.toString(),
+  },
+};
+---
+
+<BaseLayout
+  title="Free Static Site Hosting — Anglesite"
+  description="Your Anglesite website is hosted for free on Cloudflare Workers — a global CDN with automatic deploys, instant rollbacks, and zero hosting bills."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <h1>Free hosting.<br />No catch.</h1>
+    <p>Your site runs on <a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare Workers Static Assets</a> — one of the fastest hosting platforms on the internet. Unlimited bandwidth, automatic deploys, and global distribution. The free tier is all you need.</p>
+  </section>
+
+  <section class="section">
+    <h2>Why static hosting?</h2>
+    <p>Traditional websites run a server 24/7. Static sites don't need one — and that changes everything.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg> Blazing fast</h3>
+        <p>There's no server processing each request, no database to query, no PHP to execute. Your pages are pre-built HTML files served directly from a CDN edge node near your visitor. Most pages load in under a second.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Inherently secure</h3>
+        <p>No server means no server to hack. No database means no SQL injection. No admin panel means no brute-force login attacks. The entire attack surface that plagues WordPress and other dynamic sites simply doesn't exist.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /></svg> Zero maintenance</h3>
+        <p>No operating system to patch, no web server to configure, no database to back up, no PHP version to upgrade. Your site is a folder of files on a CDN. That's it.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> Scales to anything</h3>
+        <p>A static site served from a CDN can handle thousands of simultaneous visitors without slowing down. No load balancers, no scaling configuration. If your blog post goes viral, your site won't go down.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 1c1 2 2 4.5 2 8 0 5.5-4.78 11-10 11Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg> Better for the planet</h3>
+        <p>No server running 24/7 means dramatically lower energy use. A static site produces up to 90% less carbon than a traditional CMS. The greenest server is the one you don't run.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> Completely portable</h3>
+        <p>Your site is a folder of HTML, CSS, and image files. You can host it on any web server, any CDN, any cloud provider. There's no vendor lock-in because there's nothing proprietary about the output.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What Cloudflare hosting includes</h2>
+    <p>Everything you need to host a website, included free with every Cloudflare account.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>Unlimited bandwidth</h3>
+        <p>No traffic limits, no overage charges. Whether you get 100 visitors or 100,000, you pay the same: nothing.</p>
+      </div>
+      <div class="card">
+        <h3>Unlimited sites</h3>
+        <p>Host as many sites as you want on one account. Each gets its own subdomain and can have a custom domain attached.</p>
+      </div>
+      <div class="card">
+        <h3>Generous build allowance</h3>
+        <p>Every time you deploy, Cloudflare builds your site. The free tier covers far more build minutes than most sites need — even daily updates barely make a dent.</p>
+      </div>
+      <div class="card">
+        <h3>Automatic HTTPS</h3>
+        <p>SSL certificates are issued and renewed automatically. Every page is encrypted. The padlock icon shows up without you doing anything.</p>
+      </div>
+      <div class="card">
+        <h3>Preview deploys</h3>
+        <p>Push to any branch and get a unique preview URL. Test changes, share with clients, check on your phone — all before going live.</p>
+      </div>
+      <div class="card">
+        <h3>Instant rollbacks</h3>
+        <p>Every deploy is saved. If something goes wrong, roll back to any previous version from the dashboard with one click. Your site is restored in seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How deploys work</h2>
+    <p>Publishing is automatic. Push code, and your site updates.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Connect to GitHub</h3>
+        <p>Your site's code lives in a GitHub repository. Cloudflare watches that repository for changes.</p>
+      </div>
+      <div class="step">
+        <h3>Push to main</h3>
+        <p>When I deploy your site, I push to the <code>main</code> branch. Cloudflare detects the change, builds your site with Astro, and distributes it to 300+ data centers worldwide.</p>
+      </div>
+      <div class="step">
+        <h3>Live in under a minute</h3>
+        <p>From push to live typically takes about 30-60 seconds. The build runs on Cloudflare's infrastructure — fast, reliable, and free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Static vs. traditional hosting</h2>
+    <p>Here's how static site hosting compares to what you might be used to.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>WordPress hosting</h3>
+        <p>WordPress needs a server running PHP and MySQL 24/7. Hosting costs $5-30/month. Plugins need constant updates. Security patches are urgent. With static hosting, all of that disappears — your site is pre-built files on a CDN.</p>
+      </div>
+      <div class="card">
+        <h3>Squarespace / Wix</h3>
+        <p>Website builders charge $16-49/month for hosting that's bundled with their editor. You can't separate the two. With Anglesite, the hosting is free and the site is yours — you're never paying for permission to use your own website.</p>
+      </div>
+      <div class="card">
+        <h3>Shared hosting</h3>
+        <p>Traditional shared hosting (GoDaddy, Bluehost, etc.) puts hundreds of sites on one server. If another site gets hacked or gets heavy traffic, yours suffers. On Cloudflare, your site is distributed globally — no noisy neighbors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>Free hosting, forever</h2>
+    <p>No credit card, no trial period, no "free for 14 days." Cloudflare's free tier is genuinely free — and it's more than enough for any website I build.</p>
+    <div style="display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-lg);">
+      <a href="/getting-started" class="btn btn-primary">Get started</a>
+      <a href="/cloudflare" class="btn btn-secondary">See all Cloudflare features</a>
+    </div>
+  </section>
+</BaseLayout>

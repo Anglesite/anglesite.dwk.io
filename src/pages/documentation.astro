@@ -131,7 +131,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section id="deploy">
     <h3><code>/anglesite:deploy</code></h3>
     <p><strong>I build, scan, and publish your site to the web.</strong></p>
-    <p>I build the site, run mandatory security scans (PII, API tokens, third-party scripts, Keystatic admin routes), and deploy to Cloudflare Pages. On first deploy, I also help you create a Cloudflare account and connect your domain.</p>
+    <p>I build the site, run mandatory security scans (PII, API tokens, third-party scripts, Keystatic admin routes), and deploy to Cloudflare Workers. On first deploy, I also help you create a Cloudflare account and connect your domain.</p>
     <h4>What to expect</h4>
     <ul>
       <li>A build and security scan — if either fails, I block the deployment</li>
@@ -216,7 +216,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section id="redirects">
     <h3><code>/anglesite:redirects</code></h3>
     <p><strong>I manage URL redirects.</strong></p>
-    <p>Renamed a page? Migrated from another platform with different slugs? Imported a CSV from your old host? I keep an authoritative redirect map and generate the Cloudflare Pages <code>_redirects</code> file at deploy time so old links keep working.</p>
+    <p>Renamed a page? Migrated from another platform with different slugs? Imported a CSV from your old host? I keep an authoritative redirect map and generate a Cloudflare <code>_redirects</code> file at deploy time so old links keep working.</p>
     <h4>What to expect</h4>
     <ul>
       <li>One-off rename: I add a redirect when you rename a page</li>
