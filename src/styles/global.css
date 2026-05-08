@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light dark;
+
   /* Colors — Bento Quiet: ink + indigo on warm-off-white, single accent */
   --color-primary: #3552d4;
   --color-bg: #f4f3ef;
@@ -48,6 +50,19 @@
   /* Shadows — Bento Quiet uses hairlines, not elevation */
   --shadow-sm: none;
   --shadow-md: none;
+}
+
+/* Dark mode — same Bento Quiet system, ink-on-warm-off-white inverted.
+   Indigo lightens for AA contrast on the dark background. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #8da3f7;
+    --color-bg: #14161b;
+    --color-text: #e8e6e0;
+    --color-muted: #9da1ab;
+    --color-surface: #1d1f26;
+    --color-border: #2c2f37;
+  }
 }
 
 *,
@@ -178,7 +193,7 @@ tr:last-child td {
 .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .btn-primary { background: var(--color-primary); color: #fff; }
 .btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
-.btn-inverted { background: #fff; color: var(--color-text); } /* used in dark CTA section */
+.btn-inverted { background: var(--color-bg); color: var(--color-text); } /* used in inverted CTA section */
 
 /* Cards — white modules, hairline border, no shadow */
 .card {
@@ -795,13 +810,13 @@ footer img {
 }
 
 .cta-inverted p {
-  color: rgba(244, 243, 239, 0.8); /* color-bg at 80% */
+  color: color-mix(in oklab, var(--color-bg) 80%, transparent);
   max-width: 36rem;
   margin: var(--space-md) auto;
 }
 
 .cta-inverted .credit {
-  color: rgba(244, 243, 239, 0.6);
+  color: color-mix(in oklab, var(--color-bg) 60%, transparent);
   font-size: var(--font-size-sm);
 }
 
