@@ -377,6 +377,7 @@ header nav a.nav-eyebrow {
 
 .hero .btn {
   margin-top: var(--space-md);
+  justify-self: start;
 }
 
 .hero-image {
