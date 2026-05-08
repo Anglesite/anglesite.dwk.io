@@ -14,10 +14,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Your site is just files</h2>
 
     <p>When I build your site, I create a normal <a href="https://astro.build">Astro</a> project with a standard directory structure. Every file is readable, editable, and portable. You can open it in any text editor — VS Code, Sublime Text, Vim, whatever you prefer.</p>
-
-    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: Project folder open in VS Code showing the standard Astro file structure">
-      <p>Screenshot: Project folder in VS Code</p>
-    </div>
   </section>
 
   <section class="section">
@@ -32,10 +28,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="card">
       <h3>Install the Astro extension</h3>
       <p>For the best editing experience, install the <a href="https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode">Astro VS Code extension</a>. It gives you syntax highlighting, IntelliSense, and error checking for <code>.astro</code> files — the same benefits you get with HTML and TypeScript but tailored to Astro's component format.</p>
-    </div>
-
-    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: VS Code with the Astro extension installed, showing syntax highlighting in an .astro file">
-      <p>Screenshot: VS Code with Astro extension</p>
     </div>
   </section>
 
@@ -78,10 +70,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </tr>
       </tbody>
     </table>
-
-    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: VS Code file explorer showing the project file tree with src, public, and config files">
-      <p>Screenshot: File tree in VS Code</p>
-    </div>
   </section>
 
   <section class="section">
@@ -93,11 +81,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <pre><code>npm run dev</code></pre>
 
-    <p>Then open the local URL it prints (usually <code>https://localhost:4321</code>). Every time you save a file, the browser refreshes automatically.</p>
-
-    <div class="screenshot-placeholder" role="img" aria-label="Screenshot placeholder: Split view showing a code edit in VS Code on the left and the live preview in a browser on the right">
-      <p>Screenshot: Live preview of an edit</p>
-    </div>
+    <p>Then open the local URL it prints (usually <code>http://localhost:4321</code>). Every time you save a file, the browser refreshes automatically.</p>
   </section>
 
   <section class="section">
@@ -123,20 +107,4 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p>You own your site completely. Always have, always will.</p>
   </section>
 
-  <style>
-    .screenshot-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 12rem;
-      margin: var(--space-lg) 0;
-      padding: var(--space-lg);
-      background: var(--color-surface);
-      border: 2px dashed var(--color-border);
-      border-radius: var(--radius-md);
-      color: var(--color-muted);
-      font-style: italic;
-      text-align: center;
-    }
-  </style>
 </BaseLayout>
