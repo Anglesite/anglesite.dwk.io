@@ -10,7 +10,7 @@
 
 The web has a carbon problem. Dynamic, server-rendered websites consume far more energy than their static equivalents. The three dominant small-business website platforms — WordPress, Wix, and Squarespace — collectively power more than half the websites on the internet, and all three share the same fundamental inefficiency: they serve dynamically generated pages that are heavier, slower, and more carbon-intensive than they need to be.
 
-Anglesite migrates websites from these platforms to static HTML hosted on Cloudflare Pages — infrastructure independently verified as 100% renewable by the Green Web Foundation. The result is a reduction in per-visit carbon emissions of **85–90%**, depending on the source platform.
+Anglesite migrates websites from these platforms to static HTML hosted on Cloudflare Workers — infrastructure independently verified as 100% renewable by the Green Web Foundation. The result is a reduction in per-visit carbon emissions of **85–90%**, depending on the source platform.
 
 > **Squarespace sites are the worst performers.** At 3,323 KB median page weight with no verified renewable energy policy, they generate nearly 10× the per-visit emissions of an optimized Anglesite site.
 
@@ -57,7 +57,7 @@ SWDM v4 introduces a **Green Hosting Factor (GHF)** — a value from 0 to 1 repr
 | WordPress (shared hosting) | 0.10 | GoDaddy, Bluehost, SiteGround, etc. | ❌ Not verified. Mixed grid. |
 | Wix | 0.50 | Google Cloud | ⚠️ Not GWF-verified. Google matches 100% renewable but is not listed in GWF directory as a standalone host. |
 | Squarespace | 0.10 | Proprietary / co-located | ❌ Not verified. No renewable energy policy identified. |
-| **Anglesite (Cloudflare Pages)** | **1.00** | Cloudflare global CDN | ✅ GWF-verified. Auto-listed in GWF global directory. Qualifies for verified green badge. |
+| **Anglesite (Cloudflare Workers)** | **1.00** | Cloudflare global edge network | ✅ GWF-verified. Auto-listed in GWF global directory. Qualifies for verified green badge. |
 
 Wix benefits from Google Cloud's renewable energy matching, which earns a higher GHF than unverified shared hosting — but stops short of GWF verification. Squarespace and typical WordPress shared hosting are treated equivalently at 0.10.
 
@@ -135,7 +135,7 @@ Only the datacenter segment is adjusted by the Green Hosting Factor. All other s
 | Anglesite target page weight | 400 KB | Achievable with AVIF, Brotli, zero-runtime Astro |
 | WordPress/Squarespace GHF | 0.10 | Unverified mixed-grid shared hosting |
 | Wix GHF | 0.50 | Google Cloud renewable match, not GWF-listed |
-| Cloudflare Pages GHF | 1.00 | GWF-verified, global directory listed |
+| Cloudflare Workers GHF | 1.00 | GWF-verified, global directory listed |
 | Grid carbon intensity | 494 gCO₂e/kWh | Ember global average, SWDM v4 default |
 
 ### 2.4 Conservative Assumptions
@@ -161,7 +161,7 @@ Real-world savings are likely higher than the figures presented here.
 | WordPress / shared hosting | 2,252 KB | 0.10 | 0.296 g |
 | Wix | 2,560 KB | 0.50 | 0.316 g |
 | Squarespace | 3,323 KB | 0.10 | 0.437 g |
-| **Anglesite / Cloudflare Pages** | **400 KB** | **1.00** | **0.0453 g** |
+| **Anglesite / Cloudflare Workers** | **400 KB** | **1.00** | **0.0453 g** |
 
 ### 3.2 Annual Savings by Traffic Level
 
@@ -278,7 +278,7 @@ The migration friction — not the technology — is why millions of migratable 
 
 **Built-in optimization.** AVIF image generation, Brotli compression, semantic HTML, and minimal JavaScript are build-step defaults — not advanced configuration options.
 
-**Cloudflare Pages hosting.** GWF-verified, globally distributed CDN, free tier covers virtually all SMB traffic levels. Every Anglesite site is automatically listed in the GWF global directory and qualifies for the verified green badge.
+**Cloudflare Workers hosting.** Static assets served from Cloudflare's GWF-verified, globally distributed edge network. Free tier covers virtually all SMB traffic levels. Every Anglesite site is automatically listed in the GWF global directory and qualifies for the verified green badge.
 
 **Platform import.** `/anglesite:import` migrates content from WordPress, Squarespace, Wix, and 20+ other platforms. Posts, images, and redirects come with you.
 
@@ -307,7 +307,7 @@ Four established models exist for estimating website carbon emissions. We select
 | Wix | 86% | 84% | 2 pp |
 | Squarespace | 90% | 88% | 2 pp |
 
-The 2–3 percentage point gap is explained by the green hosting factor: SWDM v4 credits Cloudflare Pages' GWF-verified renewable energy, which OneByte does not model. The savings claim of 82–90% holds across both methodologies. Notably, under OneByte, Wix loses the partial credit from Google Cloud's renewable matching, converging toward the same reduction profile as the others — reinforcing that hosting choice, while meaningful, is secondary to page weight.
+The 2–3 percentage point gap is explained by the green hosting factor: SWDM v4 credits Cloudflare's GWF-verified renewable energy, which OneByte does not model. The savings claim of 82–90% holds across both methodologies. Notably, under OneByte, Wix loses the partial credit from Google Cloud's renewable matching, converging toward the same reduction profile as the others — reinforcing that hosting choice, while meaningful, is secondary to page weight.
 
 **SWDM is a model, not a measurement.** Data transfer is a proxy for total resource consumption — a known simplification acknowledged by the model's authors. Real-world energy use can only be measured with instrumentation at each system boundary.
 

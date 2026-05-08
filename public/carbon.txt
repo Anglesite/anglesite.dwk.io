@@ -1,5 +1,5 @@
 # carbon.txt — https://carbontxt.org
-# Anglesite is hosted on Cloudflare Pages, a verified green host.
+# Anglesite is hosted on Cloudflare Workers, a verified green host.
 
 [upstream]
 providers = [
