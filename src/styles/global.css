@@ -261,9 +261,13 @@ header nav a.nav-eyebrow {
   color: var(--color-muted);
 }
 
-/* Hero — left-aligned, no card chrome */
+/* Hero — left-aligned text, illustration on the right */
 .hero {
   padding: var(--space-2xl) 0 var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: center;
 }
 
 .hero h1 {
@@ -280,6 +284,24 @@ header nav a.nav-eyebrow {
 
 .hero .btn {
   margin-top: var(--space-md);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .hero-image {
+    order: -1;
+  }
 }
 
 /* Sections */

@@ -77,6 +77,11 @@ export default defineConfig({
     sitemap(),
   ],
 
+  // The site doesn't use Astro Sessions; declaring an in-memory driver stops
+  // the Cloudflare adapter from auto-enabling KV-backed sessions and warning
+  // about a missing `SESSION` binding.
+  session: { driver: "memory" },
+
   vite: isDev
     ? {
         server: {
@@ -85,5 +90,7 @@ export default defineConfig({
       }
     : {},
 
-  adapter: cloudflare()
+  // `imageService: "compile"` is the adapter's default, but passing it
+  // explicitly silences the "sharp at runtime" warning by signalling intent.
+  adapter: cloudflare({ imageService: "compile" })
 });
