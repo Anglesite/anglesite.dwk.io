@@ -7,15 +7,20 @@
  * 3. Unauthorized third-party scripts
  * 4. Keystatic admin routes in production build
  * 5. OG image presence (warn only)
+ * 6. Maintenance log freshness (warn only) — checks the monthly,
+ *    quarterly, and annual stamps recorded by /anglesite:check and
+ *    /anglesite:update. Never blocks deploy.
  *
  * Usage: tsx scripts/pre-deploy-check.ts
  * Also runs on Cloudflare's build system via the build command.
  */
 
-import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
-import { join, extname, resolve } from "node:path";
+import { readdirSync, readFileSync, statSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, extname, resolve, dirname } from "node:path";
 import { readConfig } from "./config.js";
 import { parseProviders, buildAllowedScripts } from "./csp.js";
+import { runAudit as runSeoAudit } from "./seo-audit.js";
+import { formatSeoReport, type AgenticCrawlersPolicy } from "./seo.js";
 
 // ---------------------------------------------------------------------------
 // Exported patterns and constants
@@ -23,8 +28,44 @@ import { parseProviders, buildAllowedScripts } from "./csp.js";
 
 export const emailPattern = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 export const emailExcludes = ["charset", "viewport", "@astro", "@import", "@keyframes", "@media", "@font-face", "@layer", "@property"];
+
+/**
+ * RFC 2606 reserved second-level domains. Email addresses on these domains are
+ * documentation placeholders by convention and never represent real PII.
+ */
+export const reservedExampleDomains = ["example.com", "example.net", "example.org"];
+
+/**
+ * RFC 2606 / RFC 6761 reserved top-level domains. Any address whose domain
+ * ends in one of these is a placeholder.
+ */
+export const reservedExampleTlds = [".example", ".test", ".invalid", ".localhost"];
+
+/**
+ * True when an email address sits on a reserved documentation domain. Used by
+ * the PII scan to ignore scaffold-shipped placeholders like `you@example.com`
+ * without forcing owners to enumerate them in `PII_EMAIL_ALLOW`.
+ */
+export function isReservedExampleEmail(email: string): boolean {
+  const at = email.lastIndexOf("@");
+  if (at < 0) return false;
+  const domain = email.slice(at + 1).toLowerCase();
+  if (reservedExampleDomains.includes(domain)) return true;
+  return reservedExampleTlds.some(tld => domain.endsWith(tld));
+}
 export const phonePattern = /\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
-export const tokenPattern = /(?:pat[A-Za-z0-9]{14,}|sk-[A-Za-z0-9]{20,})/;
+/**
+ * Airtable Personal Access Token: `pat` + 14 alphanumerics + `.` + 32+ alphanumerics.
+ * The literal dot and second segment are mandatory in real PATs and eliminate
+ * false positives against framework identifiers like `pathnameContainsDefaultLocale`.
+ */
+export const airtablePatPattern = /\bpat[A-Za-z0-9]{14}\.[A-Za-z0-9]{32,}\b/;
+
+/** OpenAI secret key: `sk-` + 20+ alphanumerics. */
+export const openaiKeyPattern = /\bsk-[A-Za-z0-9]{20,}\b/;
+
+/** @deprecated Use airtablePatPattern or openaiKeyPattern. Kept for backwards-compatible imports. */
+export const tokenPattern = new RegExp(`${airtablePatPattern.source}|${openaiKeyPattern.source}`);
 export const scriptSrcPattern = /<script[^>]*src=/gi;
 
 /**
@@ -85,6 +126,8 @@ export function scanEmails(content: string, allowlist: string[]): string[] {
   return matches.filter(m => {
     // Skip CSS at-rules and meta tags
     if (emailExcludes.some(ex => m.includes(ex))) return false;
+    // Skip RFC 2606 / RFC 6761 reserved documentation domains
+    if (isReservedExampleEmail(m)) return false;
     // Skip emails in mailto: links (intentionally published)
     const idx = content.indexOf(m);
     if (idx >= 7 && content.slice(idx - 7, idx).includes("mailto:")) return false;
@@ -104,9 +147,19 @@ export function scanPhones(content: string, allowlist: string[] = []): string[] 
   return matches.filter(m => !allowed.has(norm(m)));
 }
 
-export function scanTokens(content: string): boolean {
-  return tokenPattern.test(content);
+export type TokenKind = "airtable-pat" | "openai-key";
+
+export function scanTokens(content: string): TokenKind[] {
+  const found: TokenKind[] = [];
+  if (airtablePatPattern.test(content)) found.push("airtable-pat");
+  if (openaiKeyPattern.test(content)) found.push("openai-key");
+  return found;
 }
+
+const tokenLabels: Record<TokenKind, string> = {
+  "airtable-pat": "Airtable Personal Access Token",
+  "openai-key": "OpenAI secret key",
+};
 
 export function scanScripts(content: string, scriptAllowlist?: string[]): string[] {
   const allowed = scriptAllowlist ?? allowedScripts;
@@ -121,6 +174,89 @@ export function scanScripts(content: string, scriptAllowlist?: string[]): string
     }
   }
   return results;
+}
+
+// ---------------------------------------------------------------------------
+// Maintenance log
+// ---------------------------------------------------------------------------
+
+/**
+ * Maintenance categories tracked in `.site-config`.
+ * Each entry pairs the config key with a grace period in days — the scan
+ * warns once the recorded date is older than that many days. Grace periods
+ * include a small buffer over the nominal cadence so a one-week slip does
+ * not nag the owner.
+ */
+export const maintenanceCategories: ReadonlyArray<{
+  key: string;
+  label: string;
+  graceDays: number;
+  command: string;
+}> = [
+  { key: "MAINTENANCE_MONTHLY_LAST",   label: "monthly health check",   graceDays: 35,  command: "/anglesite:check"  },
+  { key: "MAINTENANCE_QUARTERLY_LAST", label: "quarterly update",       graceDays: 100, command: "/anglesite:update" },
+  { key: "MAINTENANCE_ANNUAL_LAST",    label: "annual review",          graceDays: 380, command: "/anglesite:check"  },
+];
+
+/**
+ * Compute days between two ISO calendar dates (YYYY-MM-DD).
+ * Returns null if `iso` cannot be parsed. Uses UTC midnight to avoid
+ * timezone drift turning "today" into a one-day stale warning.
+ */
+export function daysSince(iso: string, now: Date = new Date()): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!match) return null;
+  const [, y, m, d] = match;
+  const then = Date.UTC(Number(y), Number(m) - 1, Number(d));
+  if (Number.isNaN(then)) return null;
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.floor((today - then) / 86_400_000);
+}
+
+export interface MaintenanceWarning {
+  key: string;
+  label: string;
+  command: string;
+  /** Days since the last recorded run, or null if no record exists. */
+  age: number | null;
+  graceDays: number;
+}
+
+/**
+ * Inspect the maintenance log and return a warning for each category that
+ * is overdue or has never been recorded. Pure function — pass the config
+ * value lookup as `read` so callers can stub it in tests.
+ */
+export function scanMaintenance(
+  read: (key: string) => string | undefined,
+  now: Date = new Date(),
+  categories: ReadonlyArray<{ key: string; label: string; graceDays: number; command: string }> = maintenanceCategories,
+): MaintenanceWarning[] {
+  const warnings: MaintenanceWarning[] = [];
+  for (const cat of categories) {
+    const value = read(cat.key);
+    if (!value) {
+      warnings.push({ key: cat.key, label: cat.label, command: cat.command, age: null, graceDays: cat.graceDays });
+      continue;
+    }
+    const age = daysSince(value, now);
+    if (age === null) {
+      warnings.push({ key: cat.key, label: cat.label, command: cat.command, age: null, graceDays: cat.graceDays });
+      continue;
+    }
+    if (age > cat.graceDays) {
+      warnings.push({ key: cat.key, label: cat.label, command: cat.command, age, graceDays: cat.graceDays });
+    }
+  }
+  return warnings;
+}
+
+/** Format a maintenance warning into a single-line, owner-facing message. */
+export function formatMaintenanceWarning(w: MaintenanceWarning): string {
+  if (w.age === null) {
+    return `Maintenance: no record of a ${w.label}. Run \`${w.command}\` to log one.`;
+  }
+  return `Maintenance: ${w.label} last logged ${w.age} days ago (over the ${w.graceDays}-day window). Run \`${w.command}\`.`;
 }
 
 // ---------------------------------------------------------------------------
@@ -183,8 +319,8 @@ if (process.argv[1]?.endsWith("pre-deploy-check.ts")) {
     for (const file of walkAll(dir)) {
       try {
         const content = readFileSync(file, "utf-8");
-        if (scanTokens(content)) {
-          failures.push(`TOKEN: API token pattern found in ${file}`);
+        for (const kind of scanTokens(content)) {
+          failures.push(`TOKEN: ${tokenLabels[kind]} found in ${file} — rotate this credential immediately`);
         }
       } catch {
         // Binary file, skip
@@ -212,6 +348,38 @@ if (process.argv[1]?.endsWith("pre-deploy-check.ts")) {
   const hasOgImage = htmlFiles.some(f => readFileSync(f, "utf-8").includes("og:image"));
   if (!hasOgImage) {
     warnings.push("No og:image meta tag found. Social shares won't show a preview image. Run `npm run ai-images` to generate one.");
+  }
+
+  // 6. Maintenance log (warn only)
+  for (const w of scanMaintenance(readConfig)) {
+    warnings.push(formatMaintenanceWarning(w));
+  }
+
+  // 7. SEO audit (warn only; critical issues surface as warnings here so they
+  //    don't block deploy — the deploy skill walks the owner through fixes)
+  const skipSeo = process.argv.includes("--skip-seo");
+  if (!skipSeo) {
+    try {
+      const siteDomain = readConfig("SITE_DOMAIN");
+      const siteUrl = siteDomain ? `https://${siteDomain}` : "";
+      const agenticCrawlers =
+        (readConfig("AGENTIC_CRAWLERS") as AgenticCrawlersPolicy | undefined) ?? "allow";
+      const seoReport = runSeoAudit({ distDir: DIST, siteUrl, agenticCrawlers });
+      const seoReportPath = "reports/seo-report.md";
+      mkdirSync(dirname(seoReportPath), { recursive: true });
+      writeFileSync(seoReportPath, formatSeoReport(seoReport.issues), "utf-8");
+      if (seoReport.totals.critical > 0) {
+        warnings.push(
+          `SEO: ${seoReport.totals.critical} critical issue(s) — see ${seoReportPath}. Run \`/anglesite:seo\` to review.`,
+        );
+      } else if (seoReport.totals.warning > 0 || seoReport.totals.niceToHave > 0) {
+        warnings.push(
+          `SEO: ${seoReport.totals.warning} warning(s), ${seoReport.totals.niceToHave} nice-to-have — see ${seoReportPath}.`,
+        );
+      }
+    } catch (err) {
+      warnings.push(`SEO audit failed: ${(err as Error).message}`);
+    }
   }
 
   // Report

@@ -17,6 +17,7 @@ import sitemap from "@astrojs/sitemap";
 import anglesiteToolbar from "./src/integrations/anglesite-toolbar";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { execSync } from "node:child_process";
 
 import cloudflare from "@astrojs/cloudflare";
 
@@ -57,6 +58,73 @@ function getHttpsConfig() {
   return undefined;
 }
 
+/**
+ * Build a Map<trackedFile, lastCommitISO> from `git log` once, then return a
+ * `serialize` function that stamps each sitemap entry with the source file's
+ * last-commit time. Falls back to build time when git is unavailable, the file
+ * is untracked, or the URL doesn't resolve to a known source path. Existing
+ * `lastmod` values on the item (e.g. set by another integration) are preserved.
+ */
+function makeLastmodSerializer() {
+  let cache: Map<string, string> | null = null;
+  const buildTime = new Date().toISOString();
+
+  function loadCache(): Map<string, string> {
+    const map = new Map<string, string>();
+    try {
+      const out = execSync("git log --name-only --pretty=format:__C__%aI", {
+        encoding: "utf-8",
+        cwd: process.cwd(),
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+      let date = "";
+      for (const line of out.split("\n")) {
+        if (line.startsWith("__C__")) {
+          date = line.slice(5);
+        } else if (line && date && !map.has(line)) {
+          map.set(line, date);
+        }
+      }
+    } catch {
+      // git not available, shallow clone with no history, or non-repo build —
+      // serializer falls back to build time.
+    }
+    return map;
+  }
+
+  function urlToSourceCandidates(url: string): string[] {
+    let path: string;
+    try {
+      path = new URL(url).pathname;
+    } catch {
+      path = url;
+    }
+    const trimmed = path.replace(/^\/+|\/+$/g, "");
+    const exts = [".astro", ".md", ".mdoc", ".mdx", ".html"];
+    const out: string[] = [];
+    if (trimmed === "") {
+      for (const e of exts) out.push(`src/pages/index${e}`);
+    } else {
+      for (const e of exts) {
+        out.push(`src/pages/${trimmed}${e}`);
+        out.push(`src/pages/${trimmed}/index${e}`);
+        out.push(`src/content/${trimmed}${e}`);
+      }
+    }
+    return out;
+  }
+
+  return (item: { url: string; lastmod?: string }) => {
+    if (item.lastmod) return item;
+    if (!cache) cache = loadCache();
+    for (const candidate of urlToSourceCandidates(item.url)) {
+      const mtime = cache.get(candidate);
+      if (mtime) return { ...item, lastmod: mtime };
+    }
+    return { ...item, lastmod: buildTime };
+  };
+}
+
 const siteDomain = readConfig("SITE_DOMAIN");
 const devHostname = readConfig("DEV_HOSTNAME") ?? "localhost";
 const siteUrl = siteDomain
@@ -69,34 +137,15 @@ export default defineConfig({
   site: siteUrl,
   devToolbar: { enabled: isDev },
   output: isDev ? "server" : "static",
-
   integrations: [
     react(),
     markdoc(),
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
-    sitemap({
-      // Stamp every entry with the build time. Search engines treat lastmod
-      // as a recrawl hint; without it they fall back to their own heuristics.
-      serialize(item) {
-        return { ...item, lastmod: new Date().toISOString() };
-      },
-    }),
+    sitemap({ serialize: makeLastmodSerializer() }),
   ],
-
-  // The site doesn't use Astro Sessions; declaring an in-memory driver stops
-  // the Cloudflare adapter from auto-enabling KV-backed sessions and warning
-  // about a missing `SESSION` binding.
-  session: { driver: "memory" },
-
-  vite: isDev
-    ? {
-        server: {
-          https: getHttpsConfig(),
-        },
-      }
-    : {},
-
-  // `imageService: "compile"` is the adapter's default, but passing it
-  // explicitly silences the "sharp at runtime" warning by signalling intent.
-  adapter: cloudflare({ imageService: "compile" })
+  vite: { server: { https: getHttpsConfig() } },
+  // prerenderEnvironment: "node" keeps the prerender step in Node so the
+  // adapter doesn't spin up a workerd-based preview server that conflicts
+  // with the custom worker entry in worker/site-entry.js.
+  adapter: cloudflare({ prerenderEnvironment: "node" }),
 });

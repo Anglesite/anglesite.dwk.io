@@ -1,223 +1,283 @@
 /**
- * SEO audit runner. Crawls dist/, runs auditPage / auditSite /
- * validateSitemap / auditRobotsTxt / auditChunkability, prints a
- * formatted markdown report on stdout, summary on stderr.
+ * SEO audit orchestrator.
  *
- * Wraps the bundled seo.ts helpers with site-local fixes:
- *   - tolerant meta extraction (handles apostrophes inside content="")
- *   - sitemap path normalization (matches validateSitemap canonicalization)
- *   - skips noindex pages from length and og:image checks
+ * Walks `dist/` and runs the audit functions exported from `seo.ts`:
  *
- * Run via: npm run ai-seo
+ * 1. `auditPage` per HTML file (title, description, canonical, OG, Twitter)
+ * 2. `auditSite` across collected pages (duplicate titles/descriptions)
+ * 3. Schema.org JSON-LD presence per page
+ * 4. `validateSitemap` against `dist/sitemap-index.xml` or `dist/sitemap-0.xml`
+ * 5. `auditRobotsTxt` against the `AGENTIC_CRAWLERS` policy
+ * 6. `auditChunkability` per content-heavy HTML page
+ *
+ * Pages with `<meta name="robots" content="...noindex...">` are skipped — they
+ * are intentionally excluded from search and don't need title/description tuning.
+ *
+ * Sitemap URLs are normalized before comparison so a built page like
+ * `/blog/index.html` matches a sitemap entry of `/blog/`.
+ *
+ * Writes the formatted report to `reports/seo-report.md` (the `reports/`
+ * directory is gitignored — regenerated on demand) and prints a one-line
+ * summary to stderr. Exit codes are severity-aware so the script is usable
+ * in CI:
+ *
+ *   0  — no critical issues (warnings or nice-to-have are OK, or `--warn-only`)
+ *   1  — at least one critical issue
+ *
+ * Usage:
+ *   tsx scripts/seo-audit.ts                       # write reports/seo-report.md, log summary
+ *   tsx scripts/seo-audit.ts --json                # machine-readable report on stdout
+ *   tsx scripts/seo-audit.ts --warn-only           # always exit 0 (non-blocking mode)
+ *   tsx scripts/seo-audit.ts --report path.md      # write the report to a custom path
  */
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, relative } from "node:path";
+
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, relative } from "node:path";
+import { readConfig } from "./config.js";
 import {
-  auditPage,
-  auditSite,
-  validateSitemap,
-  auditRobotsTxt,
   auditChunkability,
+  auditPage,
+  auditRobotsTxt,
+  auditSite,
   formatSeoReport,
+  validateSitemap,
+  type AgenticCrawlersPolicy,
   type PageSeoData,
   type SeoIssue,
-  type AgenticCrawlersPolicy,
-} from "./seo.ts";
+} from "./seo.js";
 
-const SITE_URL = "https://anglesite.dwk.io";
-const DIST = join(process.cwd(), "dist");
+// ---------------------------------------------------------------------------
+// HTML walking
+// ---------------------------------------------------------------------------
 
-function readSiteConfig(): Record<string, string> {
-  const path = join(process.cwd(), ".site-config");
-  if (!existsSync(path)) return {};
-  const out: Record<string, string> = {};
-  for (const line of readFileSync(path, "utf8").split("\n")) {
-    const m = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/);
-    if (m) out[m[1]] = m[2];
+export function walkHtml(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkHtml(full));
+    } else if (extname(entry.name) === ".html") {
+      results.push(full);
+    }
   }
-  return out;
+  return results;
 }
 
-function walkHtml(dir: string, acc: string[] = []): string[] {
-  for (const entry of readdirSync(dir)) {
-    if (entry.startsWith("_") || entry === "keystatic") continue;
-    const full = join(dir, entry);
-    const s = statSync(full);
-    if (s.isDirectory()) walkHtml(full, acc);
-    else if (entry.endsWith(".html")) acc.push(full);
-  }
-  return acc;
-}
+// ---------------------------------------------------------------------------
+// Per-file extraction helpers
+// ---------------------------------------------------------------------------
 
-function urlFor(file: string): string {
-  const rel = relative(DIST, file).replace(/\\/g, "/");
+/**
+ * Convert a built HTML path under `dist/` to a public URL path.
+ *   dist/blog/index.html      -> /blog/
+ *   dist/blog/post/index.html -> /blog/post/
+ *   dist/about.html           -> /about
+ *   dist/index.html           -> /
+ */
+export function htmlPathToUrlPath(file: string, distDir: string): string {
+  const rel = relative(distDir, file).replace(/\\/g, "/");
   if (rel === "index.html") return "/";
-  if (rel.endsWith("/index.html")) return "/" + rel.slice(0, -"index.html".length);
-  return "/" + rel;
-}
-
-// Tolerates apostrophes inside double-quoted attribute values (the bundled
-// auditPage regex uses [^"'] which truncates at the first ' — e.g. "I'm").
-function extractMeta(html: string, prop: string, attr: "name" | "property"): string | undefined {
-  const re = new RegExp(
-    `<meta\\s+[^>]*${attr}=["']${prop}["'][^>]*content=(?:"([^"]*)"|'([^']*)')[^>]*/?>` +
-      `|<meta\\s+[^>]*content=(?:"([^"]*)"|'([^']*)')[^>]*${attr}=["']${prop}["'][^>]*/?>`,
-    "i",
-  );
-  const m = html.match(re);
-  return m ? (m[1] ?? m[2] ?? m[3] ?? m[4]) : undefined;
-}
-
-function extractTitle(html: string): string | undefined {
-  return html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
-}
-
-function hasJsonLd(html: string): boolean {
-  return /<script[^>]+type=["']application\/ld\+json["']/i.test(html);
-}
-
-function isNoindex(html: string): boolean {
-  return /<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
-}
-
-const config = readSiteConfig();
-const agenticCrawlers: AgenticCrawlersPolicy =
-  (config.AGENTIC_CRAWLERS as AgenticCrawlersPolicy) || "allow";
-
-const htmlFiles = walkHtml(DIST).filter((f) => !f.includes("/404.html"));
-console.error(`Auditing ${htmlFiles.length} HTML files…`);
-
-const allIssues: SeoIssue[] = [];
-const pageData: PageSeoData[] = [];
-const pagesWithoutJsonLd: string[] = [];
-
-for (const file of htmlFiles) {
-  const html = readFileSync(file, "utf8");
-  const url = urlFor(file);
-  // Skip noindex pages — search engines won't index them, so the SEO
-  // length and og:image checks don't apply.
-  if (isNoindex(html)) continue;
-
-  // Drop bundled auditPage's title-length/description-length issues —
-  // its regex truncates at apostrophes. We recompute below from a
-  // tolerant extractor.
-  const pageIssues = auditPage(html, url).filter(
-    (i) => i.code !== "title-length" && i.code !== "description-length",
-  );
-  allIssues.push(...pageIssues);
-  allIssues.push(...auditChunkability(html, url));
-  if (!hasJsonLd(html)) pagesWithoutJsonLd.push(url);
-
-  const title = extractTitle(html);
-  const desc = extractMeta(html, "description", "name");
-  if (title) {
-    if (title.length < 30) {
-      allIssues.push({
-        code: "title-length",
-        severity: "warning",
-        message: `Title is too short (${title.length} chars, aim for 30–60)`,
-        page: url,
-      });
-    } else if (title.length > 60) {
-      allIssues.push({
-        code: "title-length",
-        severity: "warning",
-        message: `Title is too long (${title.length} chars, aim for 30–60)`,
-        page: url,
-      });
-    }
+  if (rel.endsWith("/index.html")) {
+    return "/" + rel.slice(0, -"index.html".length);
   }
-  if (desc) {
-    if (desc.length < 50) {
-      allIssues.push({
-        code: "description-length",
-        severity: "warning",
-        message: `Meta description is too short (${desc.length} chars, aim for 50–160)`,
-        page: url,
-      });
-    } else if (desc.length > 160) {
-      allIssues.push({
-        code: "description-length",
-        severity: "warning",
-        message: `Meta description is too long (${desc.length} chars, aim for 50–160)`,
-        page: url,
-      });
-    }
+  return "/" + rel.replace(/\.html$/, "");
+}
+
+export function isNoindex(html: string): boolean {
+  const m = html.match(
+    /<meta\s+[^>]*name=["']robots["'][^>]*content=["']([^"']*)["'][^>]*\/?>|<meta\s+[^>]*content=["']([^"']*)["'][^>]*name=["']robots["'][^>]*\/?>/i,
+  );
+  const content = m ? (m[1] ?? m[2] ?? "") : "";
+  return /\bnoindex\b/i.test(content);
+}
+
+export function extractTitle(html: string): string {
+  const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  return m ? m[1].trim() : "";
+}
+
+export function extractDescription(html: string): string {
+  const m = html.match(
+    /<meta\s+[^>]*name=["']description["'][^>]*content=["']([^"']*)["'][^>]*\/?>|<meta\s+[^>]*content=["']([^"']*)["'][^>]*name=["']description["'][^>]*\/?>/i,
+  );
+  return m ? (m[1] ?? m[2] ?? "").trim() : "";
+}
+
+export function hasJsonLd(html: string): boolean {
+  return /<script[^>]+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i.test(html);
+}
+
+// ---------------------------------------------------------------------------
+// Sitemap discovery
+// ---------------------------------------------------------------------------
+
+export function findSitemapFile(distDir: string): string | null {
+  const candidates = ["sitemap-index.xml", "sitemap-0.xml", "sitemap.xml"];
+  for (const name of candidates) {
+    const full = join(distDir, name);
+    if (existsSync(full)) return full;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Audit
+// ---------------------------------------------------------------------------
+
+export interface SeoAuditReport {
+  issues: SeoIssue[];
+  totals: { critical: number; warning: number; niceToHave: number };
+  pagesAudited: number;
+  pagesSkipped: number;
+}
+
+export interface RunAuditOptions {
+  distDir?: string;
+  siteUrl?: string;
+  agenticCrawlers?: AgenticCrawlersPolicy;
+}
+
+export function runAudit(opts: RunAuditOptions = {}): SeoAuditReport {
+  const distDir = opts.distDir ?? "dist";
+  const siteUrl = opts.siteUrl ?? "";
+  const agenticCrawlers = opts.agenticCrawlers ?? "allow";
+
+  const issues: SeoIssue[] = [];
+  let pagesAudited = 0;
+  let pagesSkipped = 0;
+
+  if (!existsSync(distDir)) {
+    return {
+      issues,
+      totals: { critical: 0, warning: 0, niceToHave: 0 },
+      pagesAudited: 0,
+      pagesSkipped: 0,
+    };
   }
 
-  pageData.push({ url, title, description: desc });
+  const htmlFiles = walkHtml(distDir);
+  const pageData: PageSeoData[] = [];
+  const indexedPagePaths: string[] = [];
+
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, "utf-8");
+    const urlPath = htmlPathToUrlPath(file, distDir);
+
+    if (isNoindex(html)) {
+      pagesSkipped += 1;
+      continue;
+    }
+
+    pagesAudited += 1;
+    indexedPagePaths.push(urlPath);
+
+    // Per-page audit
+    issues.push(...auditPage(html, urlPath));
+
+    // Schema.org presence
+    if (!hasJsonLd(html)) {
+      issues.push({
+        code: "missing-jsonld",
+        severity: "warning",
+        message: "Page is missing Schema.org JSON-LD structured data",
+        page: urlPath,
+      });
+    }
+
+    // Chunkability
+    issues.push(...auditChunkability(html, urlPath));
+
+    pageData.push({
+      url: urlPath,
+      title: extractTitle(html),
+      description: extractDescription(html),
+    });
+  }
+
+  // Cross-page audit
+  issues.push(...auditSite(pageData));
+
+  // Sitemap validation — only when we have a site URL to normalize against
+  const sitemapPath = findSitemapFile(distDir);
+  if (sitemapPath && siteUrl) {
+    const xml = readFileSync(sitemapPath, "utf-8");
+    issues.push(...validateSitemap(xml, indexedPagePaths, siteUrl));
+  } else if (!sitemapPath) {
+    issues.push({
+      code: "missing-sitemap",
+      severity: "warning",
+      message: "No sitemap.xml / sitemap-index.xml found in dist/",
+      page: "sitemap.xml",
+    });
+  }
+
+  // robots.txt audit
+  const robotsPath = join(distDir, "robots.txt");
+  if (existsSync(robotsPath)) {
+    const content = readFileSync(robotsPath, "utf-8");
+    issues.push(...auditRobotsTxt(content, siteUrl, agenticCrawlers));
+  } else {
+    issues.push({
+      code: "missing-robots",
+      severity: "warning",
+      message: "No robots.txt found in dist/",
+      page: "robots.txt",
+    });
+  }
+
+  const totals = {
+    critical: issues.filter((i) => i.severity === "critical").length,
+    warning: issues.filter((i) => i.severity === "warning").length,
+    niceToHave: issues.filter((i) => i.severity === "nice-to-have").length,
+  };
+
+  return { issues, totals, pagesAudited, pagesSkipped };
 }
 
-allIssues.push(...auditSite(pageData));
+export function exitCodeFor(report: SeoAuditReport, warnOnly: boolean): number {
+  if (warnOnly) return 0;
+  return report.totals.critical > 0 ? 1 : 0;
+}
 
-// Sitemap
-const sitemapPath = existsSync(join(DIST, "sitemap-0.xml"))
-  ? join(DIST, "sitemap-0.xml")
-  : join(DIST, "sitemap-index.xml");
-if (existsSync(sitemapPath)) {
-  const xml = readFileSync(sitemapPath, "utf8");
-  const builtPages = pageData.map((p) =>
-    p.url === "/" ? "/" : p.url.replace(/\/$/, ""),
+// ---------------------------------------------------------------------------
+// Script entry — executed when run directly
+// ---------------------------------------------------------------------------
+
+if (process.argv[1]?.endsWith("seo-audit.ts")) {
+  const args = process.argv.slice(2);
+  const wantJson = args.includes("--json");
+  const reportIdx = args.indexOf("--report");
+  const reportPath = reportIdx >= 0 ? args[reportIdx + 1] : "reports/seo-report.md";
+  const warnOnly = args.includes("--warn-only");
+
+  if (!existsSync("dist")) {
+    console.error("dist/ not found — run `npm run build` first.");
+    process.exit(warnOnly ? 0 : 1);
+  }
+
+  const siteDomain = readConfig("SITE_DOMAIN");
+  const siteUrl = siteDomain ? `https://${siteDomain}` : "";
+  const agenticCrawlers =
+    (readConfig("AGENTIC_CRAWLERS") as AgenticCrawlersPolicy | undefined) ?? "allow";
+
+  const report = runAudit({ distDir: "dist", siteUrl, agenticCrawlers });
+
+  if (reportPath) {
+    mkdirSync(dirname(reportPath), { recursive: true });
+    writeFileSync(reportPath, formatSeoReport(report.issues), "utf-8");
+  }
+
+  if (wantJson) {
+    console.log(JSON.stringify(report, null, 2));
+  } else if (reportPath) {
+    console.log(`Wrote SEO report to ${reportPath}`);
+  } else {
+    console.log(formatSeoReport(report.issues));
+  }
+
+  console.error(
+    `SEO audit: ${report.totals.critical} critical, ${report.totals.warning} warning, ${report.totals.niceToHave} nice-to-have across ${report.pagesAudited} page(s) (skipped ${report.pagesSkipped} noindex).`,
   );
-  allIssues.push(...validateSitemap(xml, builtPages, SITE_URL));
-} else {
-  allIssues.push({
-    severity: "critical",
-    code: "sitemap-missing",
-    message: "No sitemap-index.xml or sitemap-0.xml in dist/",
-    page: "sitemap.xml",
-  });
-}
 
-// robots.txt
-const robotsPath = join(DIST, "robots.txt");
-if (existsSync(robotsPath)) {
-  const robots = readFileSync(robotsPath, "utf8");
-  allIssues.push(...auditRobotsTxt(robots, SITE_URL, agenticCrawlers));
-} else {
-  allIssues.push({
-    severity: "warning",
-    code: "robots-missing",
-    message: "No robots.txt in dist/",
-    page: "robots.txt",
-  });
+  process.exit(exitCodeFor(report, warnOnly));
 }
-
-// llms.txt drift check
-const llmsPath = join(DIST, "llms.txt");
-if (agenticCrawlers === "block" && existsSync(llmsPath)) {
-  allIssues.push({
-    severity: "warning",
-    code: "llms-drift",
-    message:
-      "llms.txt exists but AGENTIC_CRAWLERS=block — delete public/llms.txt to match policy",
-    page: "llms.txt",
-  });
-}
-if (agenticCrawlers === "allow" && !existsSync(llmsPath)) {
-  allIssues.push({
-    severity: "nice-to-have",
-    code: "llms-missing",
-    message:
-      "AGENTIC_CRAWLERS=allow but no llms.txt — generate public/llms.txt for AI search visibility",
-    page: "llms.txt",
-  });
-}
-
-// JSON-LD coverage
-if (pagesWithoutJsonLd.length) {
-  allIssues.push({
-    severity: "warning",
-    code: "schema-missing",
-    message: `${pagesWithoutJsonLd.length} pages have no Schema.org JSON-LD`,
-    page: pagesWithoutJsonLd.slice(0, 30).join(", ") +
-      (pagesWithoutJsonLd.length > 30 ? `, …${pagesWithoutJsonLd.length - 30} more` : ""),
-  });
-}
-
-console.log(formatSeoReport(allIssues));
-console.error(
-  `\nDone. ${allIssues.filter((i) => i.severity === "critical").length} critical, ` +
-    `${allIssues.filter((i) => i.severity === "warning").length} warnings, ` +
-    `${allIssues.filter((i) => i.severity === "nice-to-have").length} nice-to-have.`
-);

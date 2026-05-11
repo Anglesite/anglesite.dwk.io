@@ -9,7 +9,26 @@
  * - generateLlmsTxt: generate /llms.txt for AI crawlers (skipped when blocked)
  * - auditChunkability: flag pages with long unbroken prose
  * - formatSeoReport: produce ranked issues table as markdown
+ *
+ * Schema.org JSON-LD construction is validated at compile time against the
+ * `schema-dts` types. The exported return type stays as a plain `Record` so
+ * Astro layouts can keep their current `jsonLd` prop typing without churn —
+ * the `satisfies WithContext<T>` checks inside each branch are what enforce
+ * Schema.org correctness.
  */
+
+import type {
+  AboutPage,
+  Article,
+  BlogPosting,
+  BreadcrumbList,
+  ContactPage,
+  Event,
+  FAQPage,
+  Product,
+  WebPage,
+  WithContext,
+} from "schema-dts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -115,13 +134,18 @@ function getMetaContent(
   attr: string,
   value: string,
 ): string | undefined {
-  // Match both name="x" and property="x" meta tags
+  // Each capture is anchored to the same quote that opened it, so a value
+  // like `What's new` (with a stray apostrophe inside a double-quoted attr)
+  // isn't truncated at the first inner quote.
+  const attrPart = `${attr}=(?:"${value}"|'${value}')`;
+  const contentPart = `content=(?:"([^"]*)"|'([^']*)')`;
   const re = new RegExp(
-    `<meta\\s+[^>]*${attr}=["']${value}["'][^>]*content=["']([^"']*)["'][^>]*/?>|<meta\\s+[^>]*content=["']([^"']*)["'][^>]*${attr}=["']${value}["'][^>]*/?>`,
+    `<meta\\s+[^>]*${attrPart}[^>]*${contentPart}[^>]*/?>|<meta\\s+[^>]*${contentPart}[^>]*${attrPart}[^>]*/?>`,
     "i",
   );
   const m = html.match(re);
-  return m ? (m[1] ?? m[2]) : undefined;
+  if (!m) return undefined;
+  return m[1] ?? m[2] ?? m[3] ?? m[4];
 }
 
 function getLinkHref(
@@ -140,7 +164,24 @@ function getLinkHref(
 // auditPage — single-page SEO checks
 // ---------------------------------------------------------------------------
 
+/**
+ * Detect whether a page opts out of search indexing via `<meta name="robots">`
+ * (or `googlebot`). Pages with `noindex` won't appear in search results, so
+ * the SEO checks aren't actionable for them.
+ */
+function isNoindex(html: string): boolean {
+  const robots = getMetaContent(html, "name", "robots");
+  if (robots && /\bnoindex\b/i.test(robots)) return true;
+  const googlebot = getMetaContent(html, "name", "googlebot");
+  if (googlebot && /\bnoindex\b/i.test(googlebot)) return true;
+  return false;
+}
+
 export function auditPage(html: string, url: string): SeoIssue[] {
+  // Pages explicitly marked noindex (e.g. KioskLayout) won't be indexed by
+  // search engines, so warning about missing meta/og tags isn't actionable.
+  if (isNoindex(html)) return [];
+
   const issues: SeoIssue[] = [];
 
   // Title
@@ -320,59 +361,130 @@ export function inferPageSchemaType(pageType: string): string {
 // generatePageJsonLd — produce JSON-LD for any page type
 // ---------------------------------------------------------------------------
 
+type PrimaryPageSchema =
+  | WithContext<WebPage>
+  | WithContext<BlogPosting>
+  | WithContext<Article>
+  | WithContext<FAQPage>
+  | WithContext<Event>
+  | WithContext<Product>
+  | WithContext<AboutPage>
+  | WithContext<ContactPage>;
+
+function buildBlogPosting(input: PageSchemaInput): WithContext<BlogPosting> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    name: input.title,
+    url: input.url,
+    description: input.description,
+    headline: input.title,
+    publisher: { "@type": "Organization", name: input.siteName },
+    ...(input.datePublished && { datePublished: input.datePublished }),
+    ...(input.dateModified && { dateModified: input.dateModified }),
+    ...(input.author && { author: { "@type": "Person", name: input.author } }),
+    ...(input.image && { image: input.image }),
+  };
+}
+
+function buildArticle(input: PageSchemaInput): WithContext<Article> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    name: input.title,
+    url: input.url,
+    description: input.description,
+    headline: input.title,
+    publisher: { "@type": "Organization", name: input.siteName },
+    ...(input.datePublished && { datePublished: input.datePublished }),
+    ...(input.dateModified && { dateModified: input.dateModified }),
+    ...(input.author && { author: { "@type": "Person", name: input.author } }),
+    ...(input.image && { image: input.image }),
+  };
+}
+
+function buildFaqPage(input: PageSchemaInput): WithContext<FAQPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    name: input.title,
+    url: input.url,
+    description: input.description,
+    ...(input.faqItems?.length && {
+      mainEntity: input.faqItems.map((faq) => ({
+        "@type": "Question" as const,
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer" as const,
+          text: faq.answer,
+        },
+      })),
+    }),
+  };
+}
+
+function buildSimplePage<T extends "WebPage" | "Event" | "Product" | "AboutPage" | "ContactPage">(
+  type: T,
+  input: PageSchemaInput,
+): WithContext<WebPage | Event | Product | AboutPage | ContactPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    name: input.title,
+    url: input.url,
+    description: input.description,
+  };
+}
+
+function buildBreadcrumbList(
+  breadcrumbs: BreadcrumbItem[],
+): WithContext<BreadcrumbList> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((bc, i) => ({
+      "@type": "ListItem" as const,
+      position: i + 1,
+      name: bc.name,
+      item: bc.url,
+    })),
+  };
+}
+
 export function generatePageJsonLd(
   input: PageSchemaInput,
 ): Record<string, unknown> | Record<string, unknown>[] {
   const schemaType = inferPageSchemaType(input.pageType);
 
-  const basePage: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": schemaType,
-    name: input.title,
-    url: input.url,
-    description: input.description,
-  };
-
-  // BlogPosting / Article specifics
-  if (schemaType === "BlogPosting" || schemaType === "Article") {
-    basePage.headline = input.title;
-    if (input.datePublished) basePage.datePublished = input.datePublished;
-    if (input.dateModified) basePage.dateModified = input.dateModified;
-    if (input.author) {
-      basePage.author = { "@type": "Person", name: input.author };
-    }
-    if (input.image) basePage.image = input.image;
-    basePage.publisher = { "@type": "Organization", name: input.siteName };
+  let basePage: PrimaryPageSchema;
+  switch (schemaType) {
+    case "BlogPosting":
+      basePage = buildBlogPosting(input);
+      break;
+    case "Article":
+      basePage = buildArticle(input);
+      break;
+    case "FAQPage":
+      basePage = buildFaqPage(input);
+      break;
+    case "Event":
+    case "Product":
+    case "AboutPage":
+    case "ContactPage":
+      basePage = buildSimplePage(schemaType, input);
+      break;
+    default:
+      basePage = buildSimplePage("WebPage", input);
   }
 
-  // FAQPage specifics
-  if (schemaType === "FAQPage" && input.faqItems?.length) {
-    basePage.mainEntity = input.faqItems.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    }));
-  }
-
-  // BreadcrumbList for interior pages
   if (input.breadcrumbs?.length) {
-    const breadcrumb: Record<string, unknown> = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: input.breadcrumbs.map((bc, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: bc.name,
-        item: bc.url,
-      })),
-    };
-    return [basePage, breadcrumb];
+    return [
+      basePage as unknown as Record<string, unknown>,
+      buildBreadcrumbList(input.breadcrumbs) as unknown as Record<string, unknown>,
+    ];
   }
 
-  return basePage;
+  return basePage as unknown as Record<string, unknown>;
 }
 
 // ---------------------------------------------------------------------------
@@ -420,15 +532,23 @@ export function validateSitemap(
     sitemapUrls.push(sm[1].trim());
   }
 
-  // Normalize sitemap URLs to paths
+  // Normalize sitemap URLs to paths (strip trailing slash so `/about/` and
+  // `/about` compare equal). We apply the same rule to `builtPages` because
+  // Astro's default `trailingSlash: 'ignore'` produces directory-style URLs.
   const normalizedBase = siteUrl.replace(/\/$/, "");
-  const sitemapPaths = sitemapUrls.map((url) => {
-    const path = url.replace(normalizedBase, "");
-    return path === "" ? "/" : path.replace(/\/$/, "") || "/";
-  });
+  const normalizePath = (p: string): string => {
+    if (p === "" || p === "/") return "/";
+    return p.replace(/\/$/, "") || "/";
+  };
+  const sitemapPaths = sitemapUrls.map((url) =>
+    normalizePath(url.replace(normalizedBase, "")),
+  );
+  const normalizedBuiltPages = builtPages.map(normalizePath);
 
   // Check which built pages are missing from sitemap
-  const missing = builtPages.filter((p) => !sitemapPaths.includes(p));
+  const missing = normalizedBuiltPages.filter(
+    (p) => !sitemapPaths.includes(p),
+  );
   if (missing.length > 0) {
     issues.push({
       code: "sitemap-missing-page",
@@ -635,8 +755,24 @@ export function generateLlmsTxt(input: LlmsTxtInput): string | null {
 export function auditChunkability(html: string, url: string): SeoIssue[] {
   const issues: SeoIssue[] = [];
 
+  // Scope to <main> if present, otherwise <article>, otherwise the full page
+  // with global chrome (header/footer/nav/aside) stripped out — those would
+  // otherwise lump into the trailing chunk after the last heading and falsely
+  // inflate word counts.
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const articleMatch = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i);
+  const scope = mainMatch
+    ? mainMatch[1]
+    : articleMatch
+    ? articleMatch[1]
+    : html
+        .replace(/<header[\s\S]*?<\/header>/gi, " ")
+        .replace(/<footer[\s\S]*?<\/footer>/gi, " ")
+        .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
+        .replace(/<aside[\s\S]*?<\/aside>/gi, " ");
+
   // Split content by headings (h1-h6) to get sections
-  const sections = html.split(/<h[1-6][^>]*>/i);
+  const sections = scope.split(/<h[1-6][^>]*>/i);
 
   for (const section of sections) {
     // Strip HTML tags to get raw text
