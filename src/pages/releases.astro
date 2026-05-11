@@ -11,6 +11,35 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <p>Here's what I've learned, what's changed, and what's gone — in plain English.</p>
 
   <section class="release">
+    <h2>Version 1.0.2 <span class="release-date">May 11, 2026</span></h2>
+    <p>A polish release. SEO audit gets sharper, the deploy gate gets smarter, and a handful of small things that quietly annoyed me are now fixed.</p>
+
+    <h3>🔧 Improved</h3>
+
+    <h4>SEO and visibility</h4>
+    <ul>
+      <li><strong>Sharper SEO audit</strong> — <code>/anglesite:seo</code> fixes four edge cases that were flagging false positives: meta tag values with apostrophes are parsed correctly, sitemap URLs are normalized before comparison so <code>/blog/</code> matches <code>/blog/index.html</code>, <code>noindex</code> pages skip the length and og:image checks they don't need, and JSON-LD coverage is reported per-page.</li>
+      <li><strong>Sitemap <code>&lt;lastmod&gt;</code> from git</strong> — Each page's last-modified date now comes from its file's last git commit instead of the build timestamp. Search engines get an honest recrawl signal: unchanged pages don't pretend to be fresh on every deploy.</li>
+      <li><strong>Schema.org typing</strong> — Structured data is now type-checked against the official Schema.org vocabulary at build time. Catches typos before search engines do.</li>
+    </ul>
+
+    <h4>Deploy and hosting</h4>
+    <ul>
+      <li><strong>Site-wide worker middleware</strong> — Membership gating, A/B variant routing, and geo-aware consent now live in a single <code>worker/site-entry.js</code> that wraps every request. Previously these features depended on the old Cloudflare Pages model; now they run identically on Static Assets. If you haven't opted into those features, the wrapper is a no-op.</li>
+      <li><strong>Web Analytics on first deploy</strong> — <code>/anglesite:deploy</code> now creates and attaches a Cloudflare Web Analytics token on the first successful deploy, so stats start collecting immediately instead of waiting for a manual setup pass.</li>
+      <li><strong>Honest stats via SQL</strong> — <code>/anglesite:stats</code> queries the <code>anglesite_events</code> dataset through the Analytics Engine SQL API, which is faster and surfaces fields the legacy GraphQL path didn't expose.</li>
+      <li><strong>Observability everywhere</strong> — <code>/anglesite:update</code> now merges an <code>[observability]</code> block into every helper Worker's <code>wrangler.toml</code>, so Workers Logs sees contact, forms, subscribe, and review traffic without manual config.</li>
+    </ul>
+
+    <h4>Safety</h4>
+    <ul>
+      <li><strong>Tighter predeploy scan</strong> — Stops flagging framework identifiers (Airtable internal IDs, etc.) as personal access tokens. Fewer false positives, same real-secret coverage.</li>
+      <li><strong>Cloudflare API tokens stay out of chat</strong> — <code>/anglesite:stats</code> no longer routes your API token through the conversation transcript. Tokens stay in the environment, where they belong.</li>
+      <li><strong>Cleaner audit</strong> — Template dependency pins bumped to clear all <code>npm audit</code> findings. New sites start with zero known vulnerabilities.</li>
+    </ul>
+  </section>
+
+  <section class="release">
     <h2>Version 1.0.1 <span class="release-date">May 8, 2026</span></h2>
     <p>First stable release. Print materials, buy buttons, design imports from Canva and Figma, a curated design library, a Cloudflare Workers Static Assets scaffold, and a tighter focus on Claude Code and Claude Cowork.</p>
 
