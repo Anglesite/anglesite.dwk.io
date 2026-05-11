@@ -1,13 +1,14 @@
 # Cloudflare
 
-## Pages project
+## Workers project
 
-- Project name: stored in `.site-config` as `CF_PROJECT_NAME` (set during first `/anglesite:deploy`)
-- Connected to GitHub via Cloudflare Pages Git integration (dashboard setup)
+- Project name: stored in `.site-config` as `CF_PROJECT_NAME` (matches the `name` field in `wrangler.jsonc`)
+- Deployed as **Cloudflare Workers Static Assets** via the `@astrojs/cloudflare` adapter
+- Connected to GitHub via Cloudflare Workers Builds (dashboard setup)
 - Production branch: `main` — push triggers auto-deploy
-- Preview branches: any non-`main` branch creates a preview at `branch.CF_PROJECT_NAME.pages.dev`
+- Preview branches: any non-`main` branch creates a preview at `branch.CF_PROJECT_NAME.workers.dev`
 - Build command: `npm run build && npm run predeploy`
-- Build output: `dist`
+- Build output: `dist` (with `dist/_worker.js/index.js` as the Worker entry, configured in `wrangler.jsonc`)
 
 ## Custom domain
 
@@ -27,14 +28,14 @@ DNS records are managed via the Cloudflare dashboard or `/anglesite:domain`. The
 
 Typical configuration after domain is on Cloudflare:
 
-- CNAME `www` → `project-name.pages.dev` (auto-created when custom domain is added to Pages project)
+- Worker custom domain attaches a CNAME (or AAAA for an apex) automatically when added under **Workers & Pages → your Worker → Domains & Routes → Add Custom Domain**
 - SSL certificate: provisioned automatically (free)
 - Email records (MX, SPF, DKIM, DMARC) added via `/anglesite:domain`
 - Verification records (Bluesky, Google) added via `/anglesite:domain`
 
 ## Web Analytics
 
-Enabled on the Pages project. Cloudflare auto-injects the beacon script. No additional configuration needed. Privacy-first: no cookies, no personal data collected.
+Cloudflare auto-injects the Web Analytics beacon for sites served by a Worker on a Cloudflare-managed domain. No additional configuration needed. Privacy-first: no cookies, no personal data collected.
 
 Dashboard: `https://dash.cloudflare.com/?to=/:account/web-analytics`
 
@@ -44,10 +45,10 @@ The Cloudflare MCP is provided by the Claude.ai built-in integration (claude.ai 
 
 ## Staging previews
 
-Cloudflare Pages Git integration creates preview deploys for any branch that isn't `main`. The `draft` branch automatically gets a preview at:
+Cloudflare Workers Builds creates preview deploys for any branch that isn't `main`. A feature branch gets a preview at:
 
 ```text
-draft.CF_PROJECT_NAME.pages.dev
+branch-name.CF_PROJECT_NAME.workers.dev
 ```
 
 Use previews for:
@@ -63,18 +64,14 @@ If a deploy breaks something:
 **Quick rollback via Cloudflare dashboard:**
 
 1. Open the Cloudflare dashboard
-2. Go to **Workers & Pages** → your project → **Deployments**
+2. Go to **Workers & Pages** → your Worker → **Deployments** (or **Versions**)
 3. Find the last working deploy
-4. Click **Rollback to this deploy**
+4. Click **Rollback** (or **Promote** that version back to production)
 
 This instantly reverts the live site. The broken code is still in git — you'll need to fix it and redeploy.
 
 **Rollback via git:**
 If the issue is in a recent commit, use git revert on `main`, then push to trigger a new deploy:
-
-```sh
-git checkout main
-```
 
 ```sh
 git revert HEAD
@@ -83,12 +80,6 @@ git revert HEAD
 ```sh
 git push origin main
 ```
-
-```sh
-git checkout draft
-```
-
-Also cherry-pick or revert on `draft` so the fix is reflected in the working branch.
 
 **When to use which:**
 
@@ -107,10 +98,10 @@ Defined in `public/_headers`. Applied to all routes:
 
 ## Troubleshooting
 
-- **Deploy fails:** Check the Cloudflare Pages build log in the dashboard. Common: build command error, missing dependency.
+- **Deploy fails:** Check the Cloudflare Workers build log in the dashboard. Common: build command error, missing dependency.
 - **Site not updating:** Cloudflare cache. Wait 1–2 minutes or purge cache in dashboard.
 - **DNS not resolving:** Propagation can take up to 48 hours (usually minutes). Check nameserver configuration.
 - **Domain transfer stuck:** Check email for transfer confirmation from previous registrar. Some registrars require manual approval.
 - **SSL not working:** Cloudflare provisions SSL automatically. If it shows "pending", wait 15 minutes. Check that the domain's DNS is proxied (orange cloud icon in Cloudflare DNS settings).
 - **CSP errors in console:** A script or style is loading from an unapproved domain. Check `_headers`.
-- **Push rejected:** Run `git pull --rebase origin main` (or `draft`) then retry push.
+- **Push rejected:** Run `git pull --rebase origin main` then retry push.

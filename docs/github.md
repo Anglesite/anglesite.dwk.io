@@ -20,16 +20,13 @@ Configured during `/anglesite:start` (Step 5). The setup:
 
 ## Branches
 
-- **`draft`** — Default working branch. All changes happen here.
-- **`main`** — Production branch. Only updated by merging `draft` during `/anglesite:deploy`.
+This site commits directly to `main`. Every push to `main` triggers a production deploy via Cloudflare Workers Builds (Git integration). There is no `draft` branch.
 
-Push to `draft` creates a preview deploy at `draft.CF_PROJECT_NAME.pages.dev`. Push to `main` triggers production deploy via Cloudflare Pages Git integration.
-
-Never commit directly to `main`. Always work on `draft` and merge via the deploy workflow.
+The pre-deploy gate (`npm run predeploy`) and a clean local `npm run build` are sufficient before pushing.
 
 ## Backup
 
-Every `/anglesite:deploy` pushes `draft` to GitHub before merging to `main`. Push failures are non-blocking — the deploy still succeeds, and the push will be retried on the next deploy.
+Every push to `main` is also the off-site backup — GitHub holds a full history of the site.
 
 The owner's entire website — code, content, configuration, images — is stored in the repository. The only things NOT in the repo are `.env` files, `node_modules`, build output, and local HTTPS certificates (all in `.gitignore`).
 

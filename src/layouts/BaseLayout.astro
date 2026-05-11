@@ -26,7 +26,7 @@ function resolveOgImage(pathname: string, customImage?: string): string {
 const ogImagePath = resolveOgImage(Astro.url.pathname, image);
 const ogImage = new URL(ogImagePath, Astro.site).toString();
 
-// Build generator string: Anglesite 1.0.0-beta.5 (Claude Opus 4.6, Astro v5.18.1)
+// Build generator string: Anglesite 1.0.1 (Claude Opus 4.7, Astro v5.18.1)
 // Version comes from .site-config (ANGLESITE_VERSION), not package.json — the
 // site-config value is the operator-facing version of record and may legitimately
 // trail or lead package.json (e.g. while a beta is on its way to stable).

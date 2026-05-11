@@ -28,6 +28,9 @@ Thumbs.db
 # annotation feedback (runtime data)
 annotations.json
 
+# audit reports (regenerable)
+seo-report.md
+
 # playwright MCP scratch (screenshots, console logs, page snapshots)
 .playwright-mcp/
 

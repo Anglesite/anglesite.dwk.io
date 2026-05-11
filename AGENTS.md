@@ -33,7 +33,7 @@ The owner trusts you to deliver working changes. Verifying your own work before 
 
 ## Stack
 
-Astro 5 · Keystatic CMS · TypeScript strict · Cloudflare Pages · Web Analytics
+Astro 5 · Keystatic CMS · TypeScript strict · Cloudflare Workers (Static Assets) · Web Analytics
 
 ## Workflows
 
@@ -103,12 +103,11 @@ The owner owns everything (code, domain, content, hosting). They can switch deve
 
 ## Branches
 
-All day-to-day work happens on the `draft` branch. The `main` branch is production-only — it's updated by merging `draft` during `/anglesite:deploy`.
+This site commits directly to `main`. There is no `draft` branch — every push to `main` deploys to production via Cloudflare's Git integration.
 
-- Push to `draft` → backup to GitHub + Cloudflare preview deploy at `draft.CF_PROJECT_NAME.pages.dev`
 - Push to `main` → Cloudflare production deploy (triggered automatically by Git integration)
 
-Never commit directly to `main`. Always work on `draft` and merge via the deploy workflow.
+Owner preference: skip the `draft` → `main` merge workflow. The pre-deploy gate (`npm run predeploy`) and a clean local `npm run build` are sufficient before pushing.
 
 ## Backup and recovery
 

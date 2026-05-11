@@ -1,17 +1,19 @@
 # Deploy Workflow
 
-Build, scan, and deploy the site to Cloudflare Pages via Git integration.
+Build, scan, and deploy the site to Cloudflare Workers (Static Assets) via Git integration.
 
 ## Prerequisites
 
 - Cloudflare account (free at <https://dash.cloudflare.com/sign-up>)
-- Cloudflare Pages project connected to GitHub (set up during first `/anglesite:deploy`)
-- `CF_PROJECT_NAME` set in `.site-config`
+- Cloudflare Workers project connected to GitHub via Cloudflare Workers Builds (set up during first `/anglesite:deploy`)
+- `CF_PROJECT_NAME` set in `.site-config` (matches the `name` field in `wrangler.jsonc`)
 - `GITHUB_REPO` set in `.site-config`
 
 ## How it works
 
-Cloudflare Pages is connected to the GitHub repository via Git integration. Pushing to `main` triggers a production deploy. Pushing to `draft` (or any other branch) creates a preview deploy.
+Cloudflare Workers Builds is connected to the GitHub repository via Git integration. Pushing to `main` triggers a production deploy. Pushing to any other branch creates a preview deploy.
+
+This site commits directly to `main` — there is no `draft` branch.
 
 ## Quick deploy
 
@@ -32,23 +34,7 @@ git commit -m "Publish: YYYY-MM-DD HH:MM"
 ```
 
 ```sh
-git push origin draft
-```
-
-```sh
-git checkout main
-```
-
-```sh
-git merge draft --no-edit
-```
-
-```sh
 git push origin main
-```
-
-```sh
-git checkout draft
 ```
 
 ## Step-by-step
@@ -144,23 +130,22 @@ npm run ai-perf -- --report perf-report.md
 
 ### 3. First-time setup
 
-If this is the first deploy, connect Cloudflare Pages to GitHub via the dashboard:
+If this is the first deploy, connect Cloudflare Workers Builds to GitHub via the dashboard:
 
-1. Open: `https://dash.cloudflare.com/?to=/:account/pages/new/provider/github`
+1. Open: <https://dash.cloudflare.com> → Workers & Pages → Create → Workers → Connect to Git
 2. Authorize the Cloudflare GitHub app
 3. Select the repository
 4. Build settings:
-   - Framework preset: **Astro**
    - Build command: `npm run build && npm run predeploy`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
    - Production branch: `main`
 5. Click **Save and Deploy**
 
-Save `CF_PROJECT_NAME` to `.site-config`.
+Confirm that `CF_PROJECT_NAME` in `.site-config` matches the `name` field in `wrangler.jsonc`.
 
 ### 4. Deploy
 
-Commit changes and push `draft` to GitHub (backup + preview):
+Commit changes and push to `main` (triggers production deploy):
 
 ```sh
 git add -A
@@ -171,27 +156,7 @@ git commit -m "Publish: YYYY-MM-DD HH:MM"
 ```
 
 ```sh
-git push origin draft
-```
-
-Merge to `main` and push (triggers production deploy):
-
-```sh
-git checkout main
-```
-
-```sh
-git merge draft --no-edit
-```
-
-```sh
 git push origin main
-```
-
-Return to working branch:
-
-```sh
-git checkout draft
 ```
 
 ### 5. Custom domain (first deploy)
@@ -202,10 +167,10 @@ Options:
 - **Transfer to Cloudflare** — unlock at current registrar, get EPP/auth code, transfer via dashboard
 - **Point existing domain** — add domain to Cloudflare, update nameservers at current registrar
 
-After the domain is on Cloudflare, connect it to the Pages project:
+After the domain is on Cloudflare, attach it to the Worker:
 
-1. Dashboard → Pages → your project → Custom domains
-2. Add domain → Activate
+1. Dashboard → Workers & Pages → your Worker → Domains & Routes → Add Custom Domain
+2. Enter the domain → Add
 3. Cloudflare auto-provisions SSL
 
 Save `SITE_DOMAIN` to `.site-config`.
@@ -213,21 +178,17 @@ Save `SITE_DOMAIN` to `.site-config`.
 ### 6. After deploy
 
 - Check analytics: <https://dash.cloudflare.com> → Web Analytics
-- Preview deploys available at `draft.CF_PROJECT_NAME.pages.dev`
+- Preview deploys for feature branches available at `branch-name.CF_PROJECT_NAME.workers.dev`
 
-## Merge conflicts
+## Push rejected
 
-If `git merge draft` fails on `main`, there are changes on `main` that `draft` doesn't have:
-
-```sh
-git checkout draft
-```
+If `git push origin main` is rejected because the remote has commits you don't:
 
 ```sh
-git merge main
+git pull --rebase origin main
 ```
 
-Resolve any conflicts, commit, then retry the deploy.
+Resolve any conflicts, then retry the push.
 
 ## Security rules
 

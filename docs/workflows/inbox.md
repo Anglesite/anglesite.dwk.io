@@ -5,7 +5,7 @@ Read every contact and form submission inside Keystatic instead of digging throu
 ## Prerequisites
 
 - `/anglesite:contact` and/or `/anglesite:forms` already configured (the inbox sits on top of those Workers)
-- Site deployed to Cloudflare Pages (`CF_PROJECT_NAME` and `SITE_DOMAIN` in `.site-config`)
+- Site deployed to Cloudflare Workers (`CF_PROJECT_NAME` and `SITE_DOMAIN` in `.site-config`)
 
 ## What gets created
 
