@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+
+const configPath = resolve(process.cwd(), ".site-config");
+const config = existsSync(configPath) ? readFileSync(configPath, "utf-8") : "";
+const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "This website";
+const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(",")[0] ?? "";
+---
+
+<BaseLayout
+  title={`Privacy — ${siteName}`}
+  description={`Privacy policy for ${siteName}. What we collect, what we don't, and how to reach us.`}
+>
+  <h1>Privacy</h1>
+
+  <p>
+    <em>Last updated: {new Date().toISOString().slice(0, 10)}</em>
+  </p>
+
+  <h2>The short version</h2>
+  <p>
+    {siteName} is a static website. It sets no cookies, runs no third-party
+    JavaScript, and tracks no one across the web. The only personal data we
+    receive is what you send us through the contact form — your name, your
+    email address, and your message — and we only use it to reply.
+  </p>
+
+  <h2>What this site collects</h2>
+
+  <h3>Contact form</h3>
+  <p>
+    If you fill in the <a href="/contact">contact form</a>, we receive your
+    name, email address, and the message you send. That information is
+    forwarded by email to the site owner and is used to respond to your
+    enquiry. We do not add you to a marketing list, and we do not share or
+    sell your information.
+  </p>
+  <p>
+    The contact form is processed by a small piece of code running on
+    Cloudflare's network and uses
+    <a href="https://www.cloudflare.com/application-services/products/turnstile/">Cloudflare Turnstile</a>
+    to block automated spam. Turnstile is privacy-respecting and does not use
+    tracking cookies.
+  </p>
+
+  <h3>Server logs</h3>
+  <p>
+    The site is hosted on <a href="https://www.cloudflare.com/">Cloudflare</a>,
+    which keeps short-lived access logs containing IP addresses, request
+    paths, and timestamps. Cloudflare uses these logs to operate the network
+    and protect against abuse, and their handling is governed by
+    <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
+    We do not download, retain, or share these logs.
+  </p>
+
+  <h3>Analytics</h3>
+  <p>
+    When enabled, we use <strong>Cloudflare Web Analytics</strong>, which is
+    cookieless and aggregates page-view counts at the network level. It does
+    not build profiles of individual visitors and does not share data with
+    any advertising network.
+  </p>
+
+  <h2>What this site does not do</h2>
+  <ul>
+    <li>No cookies are set by this site.</li>
+    <li>No third-party JavaScript runs in your browser — no ad scripts, no
+    social-media trackers, no tag managers.</li>
+    <li>No newsletter mailing list. (If we add one later, it will be
+    opt-in only.)</li>
+    <li>No data is sold or shared with advertisers.</li>
+  </ul>
+
+  <h2>Third parties that may see your IP</h2>
+  <p>
+    A small badge in the footer is an image hosted by the
+    <a href="https://www.thegreenwebfoundation.org/">Green Web Foundation</a>.
+    Loading that image lets their server see your IP address and which page
+    you were on. We include it because it verifies the site is hosted on
+    renewable energy.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Because we only receive data when you choose to send it through the
+    contact form, asserting your rights is simple: contact us and we'll
+    tell you what we have, correct it, or delete it. We will respond within
+    30 days.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This site is not directed at children under 13, and we do not knowingly
+    collect personal information from children.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    If this policy changes in a meaningful way, the date at the top of this
+    page will be updated. The site's revision history is publicly available
+    in our <a href="https://github.com/Anglesite/anglesite.dwk.io">source repository</a>.
+  </p>
+
+  <h2>Contact</h2>
+  {contactEmail ? (
+    <p>
+      For questions about this privacy policy, email
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      or use the <a href="/contact">contact form</a>.
+    </p>
+  ) : (
+    <p>
+      For questions about this privacy policy, use the
+      <a href="/contact">contact form</a>.
+    </p>
+  )}
+</BaseLayout>
