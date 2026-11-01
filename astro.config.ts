@@ -143,7 +143,17 @@ export default defineConfig({
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
     sitemap({ serialize: makeLastmodSerializer() }),
   ],
-  vite: { server: { https: getHttpsConfig() } },
+  vite: {
+    server: { https: getHttpsConfig() },
+    build: {
+      // Never inline scripts or fonts: public/_headers sets a strict CSP
+      // (script-src 'self'; font-src 'self'), which blocks inline <script>
+      // and data: font URIs. Emitting them as /_astro/* files keeps them
+      // same-origin. Other assets keep the default 4 KB inline threshold.
+      assetsInlineLimit: (filePath: string) =>
+        /\.(js|woff2?)$/.test(filePath) ? false : undefined,
+    },
+  },
   // prerenderEnvironment: "node" keeps the prerender step in Node so the
   // adapter doesn't spin up a workerd-based preview server that conflicts
   // with the custom worker entry in worker/site-entry.js.
