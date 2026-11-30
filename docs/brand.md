@@ -63,8 +63,8 @@ Geometric bracket + bar mark (`</ >` ligature) in indigo `#3552d4`. References t
 
 ## Links
 
-- **GitHub:** <https://github.com/Anglesite/anglesite>
-- **Support:** <https://github.com/Anglesite/anglesite/issues>
+- **GitHub:** <https://github.com/Anglesite/anglesite-skills>
+- **Support:** <https://github.com/Anglesite/anglesite-skills/issues>
 - **Builder:** <https://dwk.io>
 
 ## Structured data
