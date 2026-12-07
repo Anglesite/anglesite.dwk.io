@@ -110,6 +110,8 @@ Defined in `public/_headers`. Applied to all routes:
 
 Caching: `/*` keeps Cloudflare's default `max-age=0, must-revalidate`. `/_astro/*` (hashed file names) detaches it with `! Cache-Control` and sets `max-age=31536000, immutable`. Without the detach, Cloudflare joins both values and browsers use the first one ([Cloudflare docs](https://developers.cloudflare.com/workers/static-assets/headers/#detach-a-header)).
 
+Content type: Cloudflare sends `text/html` with no charset. The `/` and `/*/` rules set `Content-Type: text/html; charset=utf-8` on HTML pages (a14y check `http.content-type-html`). These patterns match only trailing-slash URLs, so CSS, JS, XML, TXT and image files keep their own type. If you add a page whose URL does not end in `/`, it does not get this header.
+
 ## Troubleshooting
 
 - **Deploy fails:** Check the Cloudflare Workers build log in the dashboard. Common: build command error, missing dependency.
