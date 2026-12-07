@@ -93,6 +93,10 @@ body {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--page-padding);
+  /* Break long unbroken strings (domain names, URLs) only when they would
+     not fit, so they wrap instead of running past the edge on small
+     screens (WCAG 1.4.10 Reflow). Normal words are not affected. */
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 768px) {
