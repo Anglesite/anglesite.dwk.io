@@ -3,6 +3,7 @@
 
   /* Colors — Bento Quiet: ink + indigo on warm-off-white, single accent */
   --color-primary: #3552d4;
+  --color-on-primary: #ffffff; /* text on --color-primary backgrounds (6.5:1) */
   --color-bg: #f4f3ef;
   --color-text: #1a1d24;
   --color-muted: #6b6f78;
@@ -57,6 +58,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-primary: #8da3f7;
+    --color-on-primary: #14161b; /* white on light indigo is 2.4:1 — fails AA; ink is 7.6:1 */
     --color-bg: #14161b;
     --color-text: #e8e6e0;
     --color-muted: #9da1ab;
@@ -153,6 +155,15 @@ img {
   display: block;
 }
 
+/* Long code lines and display equations scroll inside their box
+   instead of widening the page on small screens (WCAG 1.4.10 Reflow). */
+pre,
+.math-scroll,
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* Tables */
 table {
   width: 100%;
@@ -199,7 +210,7 @@ tr:last-child td {
 
 .btn:hover { opacity: 0.9; }
 .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary { background: var(--color-primary); color: var(--color-on-primary, #fff); }
 .btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
 .btn-inverted { background: var(--color-bg); color: var(--color-text); } /* used in inverted CTA section */
 
@@ -217,7 +228,7 @@ tr:last-child td {
   top: -40px;
   left: 0;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
   padding: var(--space-xs) var(--space-sm);
   z-index: 100;
 }
@@ -633,7 +644,7 @@ footer img {
   align-self: flex-start;
   padding: var(--space-sm) var(--space-lg);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
   border: none;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-base);
@@ -723,7 +734,7 @@ footer img {
   align-self: flex-start;
   padding: var(--space-sm) var(--space-lg);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
   border: none;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-base);
@@ -745,7 +756,7 @@ footer img {
   display: inline-block;
   padding: var(--space-sm) var(--space-lg);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
   border: none;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-base);
@@ -756,7 +767,7 @@ footer img {
 
 .buy-button:hover {
   opacity: 0.9;
-  color: #fff;
+  color: var(--color-on-primary, #fff);
 }
 
 .buy-button:focus-visible {
@@ -895,7 +906,7 @@ footer img {
 }
 
 .cta-inverted .credit {
-  color: color-mix(in oklab, var(--color-bg) 60%, transparent);
+  color: color-mix(in oklab, var(--color-bg) 68%, transparent);
   font-size: var(--font-size-sm);
 }
 
