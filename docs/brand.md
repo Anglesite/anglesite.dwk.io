@@ -64,6 +64,8 @@ Geometric bracket + bar mark (`</ >` ligature) in indigo `#3552d4`. References t
 ## Links
 
 - **GitHub:** <https://github.com/Anglesite/anglesite-skills>
+- **Agent Skills (skills.sh):** <https://skills.sh/anglesite/agent-skills> — install with `npx skills add Anglesite/agent-skills`
+- **Agent Skills source:** <https://github.com/Anglesite/agent-skills> (generated from the plugin repo)
 - **Support:** <https://github.com/Anglesite/anglesite-skills/issues>
 - **Builder:** <https://dwk.io>
 
