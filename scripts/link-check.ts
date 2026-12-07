@@ -10,6 +10,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve, extname, dirname, posix } from "node:path";
 import { readConfig } from "./config.js";
+import { resolveDistDir } from "./dist-dir.js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -486,7 +487,7 @@ export function formatReport(result: LinkCheckResult): string {
 // ---------------------------------------------------------------------------
 
 if (process.argv[1]?.endsWith("link-check.ts")) {
-  const DIST = "dist";
+  const DIST = resolveDistDir("dist");
 
   if (!existsSync(DIST)) {
     console.error("dist/ not found — run `npm run build` first.");

@@ -34,6 +34,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import { readConfig } from "./config.js";
+import { resolveDistDir } from "./dist-dir.js";
 import {
   auditChunkability,
   auditPage,
@@ -120,6 +121,26 @@ export function findSitemapFile(distDir: string): string | null {
   return null;
 }
 
+/**
+ * Read the page entries of a sitemap. A sitemap index (`<sitemapindex>`, as
+ * written by @astrojs/sitemap) lists other sitemap files, not pages: read
+ * the child sitemaps it names from `distDir` and return their XML joined,
+ * so page URLs are compared, not sitemap file URLs.
+ */
+export function readSitemapXml(sitemapPath: string, distDir: string): string {
+  const xml = readFileSync(sitemapPath, "utf-8");
+  if (!/<sitemapindex[\s>]/i.test(xml)) return xml;
+  const children: string[] = [];
+  const locRe = /<loc>([\s\S]*?)<\/loc>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = locRe.exec(xml)) !== null) {
+    const name = m[1].trim().split("/").pop() ?? "";
+    const childPath = join(distDir, name);
+    if (name && existsSync(childPath)) children.push(readFileSync(childPath, "utf-8"));
+  }
+  return children.join("\n");
+}
+
 // ---------------------------------------------------------------------------
 // Audit
 // ---------------------------------------------------------------------------
@@ -138,7 +159,7 @@ export interface RunAuditOptions {
 }
 
 export function runAudit(opts: RunAuditOptions = {}): SeoAuditReport {
-  const distDir = opts.distDir ?? "dist";
+  const distDir = resolveDistDir(opts.distDir ?? "dist");
   const siteUrl = opts.siteUrl ?? "";
   const agenticCrawlers = opts.agenticCrawlers ?? "allow";
 
@@ -200,7 +221,7 @@ export function runAudit(opts: RunAuditOptions = {}): SeoAuditReport {
   // Sitemap validation — only when we have a site URL to normalize against
   const sitemapPath = findSitemapFile(distDir);
   if (sitemapPath && siteUrl) {
-    const xml = readFileSync(sitemapPath, "utf-8");
+    const xml = readSitemapXml(sitemapPath, distDir);
     issues.push(...validateSitemap(xml, indexedPagePaths, siteUrl));
   } else if (!sitemapPath) {
     issues.push({

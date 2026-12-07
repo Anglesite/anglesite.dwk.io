@@ -31,6 +31,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, posix, resolve } from "node:path";
 import { readConfig } from "./config.js";
+import { resolveDistDir } from "./dist-dir.js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -388,7 +389,7 @@ export interface AuditOptions {
 }
 
 export async function runAudit(options: AuditOptions = {}): Promise<PerfReport> {
-  const distDir = options.distDir ?? "dist";
+  const distDir = resolveDistDir(options.distDir ?? "dist");
   const configPath = resolve(process.cwd(), ".site-config");
   const configContent = options.configContent ?? (existsSync(configPath) ? readFileSync(configPath, "utf-8") : "");
 

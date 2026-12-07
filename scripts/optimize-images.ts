@@ -6,7 +6,8 @@
  * - Converts to WebP
  * - Generates responsive srcset variants (480, 768, 1024, 1920)
  * - Strips EXIF metadata (privacy: removes GPS, camera info)
- * - Preserves originals in public/images/originals/
+ * - Preserves originals in image-originals/ (outside public/, so they are
+ *   not deployed and their EXIF data is not published)
  *
  * Supports: jpg, jpeg, png, gif, tiff, heif, heic
  * Skips: svg, webp, avif, favicon files, og-image
@@ -15,7 +16,7 @@
  */
 
 import { readdirSync, existsSync, statSync, mkdirSync, copyFileSync } from "node:fs";
-import { join, extname, basename, relative } from "node:path";
+import { join, extname, basename, dirname, relative } from "node:path";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -45,6 +46,13 @@ const SKIP_FILENAMES = new Set([
 ]);
 
 export const DEFAULT_WIDTHS = [480, 768, 1024, 1920];
+
+/**
+ * Where source images are kept after optimization. Outside public/ on
+ * purpose: everything in public/ is deployed, and originals are large and
+ * still carry their EXIF metadata.
+ */
+export const ORIGINALS_DIR = "image-originals";
 export const DEFAULT_MAX_WIDTH = 1920;
 
 // ---------------------------------------------------------------------------
@@ -143,10 +151,11 @@ async function optimizeImage(
   const originalBytes = statSync(inputPath).size;
   const name = basename(inputPath, extname(inputPath));
 
-  // Preserve original
-  const originalsDir = join(outputDir, "originals");
-  mkdirSync(originalsDir, { recursive: true });
-  copyFileSync(inputPath, join(originalsDir, basename(inputPath)));
+  // Preserve the original outside public/, at the same path it had under
+  // outputDir (e.g. public/images/pages/a.png → image-originals/pages/a.png).
+  const originalPath = join(ORIGINALS_DIR, relative(outputDir, inputPath));
+  mkdirSync(dirname(originalPath), { recursive: true });
+  copyFileSync(inputPath, originalPath);
 
   let totalOptimizedBytes = 0;
   let variantCount = 0;
