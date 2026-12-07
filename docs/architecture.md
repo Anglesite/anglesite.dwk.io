@@ -2,7 +2,7 @@
 
 ## Stack decisions
 
-**Astro 5** — Static site generator. Fast builds, zero JS by default, great for content sites.
+**Astro 7** — Static site generator. Fast builds, zero JS by default, great for content sites. Upgraded from Astro 6 on 2026-12-07 (security fix); `compressHTML: true` in `astro.config.ts` keeps the Astro 6 whitespace behavior.
 
 **Keystatic CMS** — Browser-based editor at `/keystatic`. Writes `.mdoc` files directly. No database.
 
@@ -54,6 +54,12 @@ Removed 2026-12-07 because they had no content: `/blog/`, `/blog/archive/`, `/bl
 When the blog pages are restored: the listing page (`/blog/`) shows posts from the last 30 days, newest first. Older posts live at `/blog/archive/`, also newest first. This keeps the main blog page fresh without deleting anything.
 
 Posts with `draft: true` are excluded from both pages in production builds.
+
+## Structured data
+
+`src/layouts/BaseLayout.astro` writes one JSON-LD block per page as a `@graph`: the page's own entity (its `jsonLd` prop, or a basic `WebPage`) plus a `BreadcrumbList` built from the URL path. The main entity gets `dateModified` from `src/lib/last-modified.ts` unless the page sets it.
+
+`src/lib/last-modified.ts` gives a page's date as the newest git commit that touched its source files. The sitemap `lastmod` uses the same function. When a page renders content from another file, add that file to `EXTRA_SOURCES` in that module.
 
 ## Output
 

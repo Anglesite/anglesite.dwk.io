@@ -24,7 +24,7 @@ const jsonLd = {
   <section class="section">
     <div class="type-grid">
       {websiteTypes.map((type) => (
-        <a href={`/website-types/${type.slug}`} class="type-card">
+        <a href={`/website-types/${type.slug}/`} class="type-card">
           <h2><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={type.icon} /> {type.name}</h2>
           <p>{type.desc}</p>
         </a>
@@ -35,7 +35,7 @@ const jsonLd = {
   <section class="section" style="text-align: center;">
     <h2>Don't see your type?</h2>
     <p>I can combine multiple types for businesses that span categories — or start from scratch for something entirely new. Just tell me what you do.</p>
-    <a href="/getting-started" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+    <a href="/getting-started/" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
   </section>
 </BaseLayout>
 

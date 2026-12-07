@@ -20,7 +20,7 @@ export function md(text: string): string {
     .replace(/\[(.+?)\]\((.+?)\)/g, (_, label, href) => {
       if (href.endsWith(".md") && !href.includes("/")) {
         const cleanLabel = label.replace(/\.md$/, "").replace(/-/g, " ");
-        return `<a href="/website-types/${href.replace(".md", "")}">${cleanLabel}</a>`;
+        return `<a href="/website-types/${href.replace(".md", "")}/">${cleanLabel}</a>`;
       }
       if (href.startsWith("http")) return `<a href="${href}">${label}</a>`;
       return label;
