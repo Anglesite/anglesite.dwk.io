@@ -13,5 +13,14 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "dist"
-  }
+  },
+  // Astro sessions (added by @astrojs/cloudflare). Pin the existing namespace
+  // so Wrangler does not try to provision a new one on each upload, which
+  // fails with "a namespace with this account ID and title already exists".
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "bd538156b5374b968e7c9a94be6606a2"
+    }
+  ]
 }
