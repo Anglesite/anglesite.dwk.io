@@ -18,11 +18,14 @@ Reference spec: `docs/superpowers/specs/2026-05-04-bento-quiet-redesign-design.m
 | Token | Value | Use |
 |---|---|---|
 | `--color-primary` | `#3552d4` (indigo) | Links, buttons, interactive elements — the sole accent color |
+| `--color-on-primary` | `#ffffff` (white) | Text on a `--color-primary` background (buttons, skip link) |
 | `--color-bg` | `#f4f3ef` (warm off-white) | Page background |
 | `--color-text` | `#1a1d24` (ink near-black) | Body text and headings |
 | `--color-muted` | `#6b6f78` (cool stone) | Secondary text, metadata, eyebrow labels |
 | `--color-surface` | `#ffffff` (white) | Cards, bento modules |
 | `--color-border` | `#dcdad4` (warm border) | Hairline card and divider borders |
+
+**Dark mode** (`prefers-color-scheme: dark`) lightens `--color-primary` to `#8da3f7`. White text on that color is only 2.4:1, so `--color-on-primary` changes to ink `#14161b` (7.6:1). Always use `--color-on-primary` for text on a primary background, never a hard-coded `#fff`.
 
 **Rationale:** Single-accent. Indigo reads as both technical and calm — confident without being aggressive. Warm off-white background prevents sterility. No amber, no teal — those were the previous palette and have been removed. The system uses zero shadows; depth comes from the white card surface lifting off the `#f4f3ef` page background.
 

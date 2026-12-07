@@ -42,7 +42,7 @@
 
 .menu-nav a:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
 }
 
 .menu-nav a:focus-visible {
@@ -260,7 +260,7 @@
 .menu-selector a:hover,
 .menu-selector a[aria-current="page"] {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
   border-color: var(--color-primary);
 }
 
@@ -413,7 +413,7 @@
 
 .menu-cross-link:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary, #fff);
 }
 
 /* ----------------------------------------------------------------

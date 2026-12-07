@@ -29,12 +29,16 @@ All calculations use **[Version 4 of the Sustainable Web Design Model (SWDM v4)]
 
 Three platforms define the architecture of the small-business web:
 
+<div class="table-scroll" role="region" aria-label="Market Scale" tabindex="0">
+
 | Platform | Share of All Websites | Share of CMS Market | Active Sites (est.) | Median Page Weight |
 |---|---|---|---|---|
 | WordPress | 43% | 64% | ~30M | 2,252 KB |
 | Wix | 5% | 7% | ~4M | 2,560 KB |
 | Squarespace | 3% | 4% | ~2M | 3,323 KB |
 | **Combined** | **~51%** | **~75%** | **~36M** | — |
+
+</div>
 
 *Sources: [W3Techs March 2026](https://w3techs.com/technologies/details/cm-wordpress); [HTTP Archive 2024 Web Almanac CMS chapter (Figure 12.19)](https://almanac.httparchive.org/en/2024/cms#fig-19), desktop medians; [BuiltWith](https://trends.builtwith.com/cms) active site estimates.*
 
@@ -52,12 +56,16 @@ All three are far above the **400 KB** target achievable with a well-optimized A
 
 SWDM v4 introduces a **Green Hosting Factor (GHF)** — a value from 0 to 1 representing the proportion of datacenter energy sourced from verified renewable electricity. The three platforms have materially different profiles:
 
+<div class="table-scroll" role="region" aria-label="Green Hosting Status by Platform" tabindex="0">
+
 | Platform | GHF Used | Hosting Infrastructure | [GWF](https://www.thegreenwebfoundation.org/green-web-check/) Verification |
 |---|---|---|---|
 | WordPress (shared hosting) | 0.10 | GoDaddy, Bluehost, SiteGround, etc. | ❌ Not verified. Mixed grid. |
 | Wix | 0.50 | [Google Cloud](https://cloud.google.com/sustainability) | ⚠️ Not GWF-verified. Google matches 100% renewable but is not listed in GWF directory as a standalone host. |
 | Squarespace | 0.10 | Proprietary / co-located | ❌ Not verified. No renewable energy policy identified. |
 | **Anglesite ([Cloudflare Workers](https://blog.cloudflare.com/green-hosting-with-cloudflare-pages/))** | **1.00** | Cloudflare global edge network | ✅ [GWF-verified](https://www.thegreenwebfoundation.org/green-web-check/?url=cloudflare.com). Auto-listed in GWF global directory. Qualifies for verified green badge. |
+
+</div>
 
 Wix benefits from Google Cloud's renewable energy matching, which earns a higher GHF than unverified shared hosting — but stops short of GWF verification. Squarespace and typical WordPress shared hosting are treated equivalently at 0.10.
 
@@ -69,6 +77,8 @@ Wix benefits from Google Cloud's renewable energy matching, which earns a higher
 
 All calculations use [Version 4 of the Sustainable Web Design Model](https://sustainablewebdesign.org/estimating-digital-emissions/), released July 2024 and implemented in the Green Web Foundation's [CO2.js library](https://developers.thegreenwebfoundation.org/co2js/overview/). SWDM v4 uses **data transfer as a proxy** for total resource usage and models four system segments:
 
+<div class="table-scroll" role="region" aria-label="The Sustainable Web Design Model (SWDM v4)" tabindex="0">
+
 | Segment | Share of Total System Energy |
 |---|---|
 | User device (operational) | 52% |
@@ -76,10 +86,13 @@ All calculations use [Version 4 of the Sustainable Web Design Model](https://sus
 | Network transmission | 14% |
 | Embodied hardware (manufacturing) | 19% |
 
+</div>
+
 Carbon conversion uses the global average grid intensity of **494 gCO₂e/kWh** ([Ember annual global electricity review](https://ember-energy.org/latest-insights/global-electricity-review-2024/)).
 
 ### 2.2 Formula
 
+<div class="math-scroll" role="region" aria-label="Carbon formula" tabindex="0">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
   <mrow>
     <msub><mi>CO</mi><mn>2</mn></msub><mi>e</mi>
@@ -117,6 +130,7 @@ Carbon conversion uses the global average grid intensity of **494 gCO₂e/kWh** 
     </mrow>
   </mrow>
 </math>
+</div>
 
 Where:
 - `0.27 kWh/GB` is the SWDM v4 total system energy factor
@@ -126,6 +140,8 @@ Where:
 Only the datacenter segment is adjusted by the Green Hosting Factor. All other segments scale proportionally with page weight — making **page weight reduction the dominant lever**.
 
 ### 2.3 Inputs
+
+<div class="table-scroll" role="region" aria-label="Inputs" tabindex="0">
 
 | Variable | Value | Source |
 |---|---|---|
@@ -137,6 +153,8 @@ Only the datacenter segment is adjusted by the Green Hosting Factor. All other s
 | Wix GHF | 0.50 | [Google Cloud renewable match](https://cloud.google.com/sustainability), not GWF-listed |
 | Cloudflare Workers GHF | 1.00 | [GWF-verified](https://www.thegreenwebfoundation.org/green-web-check/?url=cloudflare.com), global directory listed |
 | Grid carbon intensity | 494 gCO₂e/kWh | [Ember global average](https://ember-energy.org/latest-insights/global-electricity-review-2024/), SWDM v4 default |
+
+</div>
 
 ### 2.4 Conservative Assumptions
 
@@ -156,6 +174,8 @@ Real-world savings are likely higher than the figures presented here.
 
 ### 3.1 Per-Visit Emissions
 
+<div class="table-scroll" role="region" aria-label="Per-Visit Emissions" tabindex="0">
+
 | Scenario | Page Size | GHF | CO₂e / visit |
 |---|---|---|---|
 | WordPress / shared hosting | 2,252 KB | 0.10 | 0.296 g |
@@ -163,9 +183,13 @@ Real-world savings are likely higher than the figures presented here.
 | Squarespace | 3,323 KB | 0.10 | 0.437 g |
 | **Anglesite / Cloudflare Workers** | **400 KB** | **1.00** | **0.0453 g** |
 
+</div>
+
 ### 3.2 Annual Savings by Traffic Level
 
 #### From WordPress
+
+<div class="table-scroll" role="region" aria-label="From WordPress" tabindex="0">
 
 | Monthly Visits | Before (kg/yr) | After (kg/yr) | Saved | Reduction |
 |---|---|---|---|---|
@@ -175,7 +199,11 @@ Real-world savings are likely higher than the figures presented here.
 | 5,000 | 17.8 | 2.72 | 15.1 kg | 85% |
 | 10,000 | 35.5 | 5.44 | 30.1 kg | 85% |
 
+</div>
+
 #### From Wix
+
+<div class="table-scroll" role="region" aria-label="From Wix" tabindex="0">
 
 | Monthly Visits | Before (kg/yr) | After (kg/yr) | Saved | Reduction |
 |---|---|---|---|---|
@@ -185,7 +213,11 @@ Real-world savings are likely higher than the figures presented here.
 | 5,000 | 19.0 | 2.72 | 16.3 kg | 86% |
 | 10,000 | 37.9 | 5.44 | 32.5 kg | 86% |
 
+</div>
+
 #### From Squarespace
+
+<div class="table-scroll" role="region" aria-label="From Squarespace" tabindex="0">
 
 | Monthly Visits | Before (kg/yr) | After (kg/yr) | Saved | Reduction |
 |---|---|---|---|---|
@@ -194,6 +226,8 @@ Real-world savings are likely higher than the figures presented here.
 | 1,000 | 5.24 | 0.544 | 4.69 kg | **90%** |
 | 5,000 | 26.2 | 2.72 | 23.5 kg | 90% |
 | 10,000 | 52.4 | 5.44 | 47.0 kg | 90% |
+
+</div>
 
 ### 3.3 Platform-Specific Notes
 
@@ -228,6 +262,8 @@ Moving from GHF 0.10 → 1.00 eliminates the datacenter segment (15% of total). 
 
 Not all sites on these platforms can migrate to static hosting. E-commerce, membership, and heavily dynamic sites require server-side capabilities. The conservative migratable fractions:
 
+<div class="table-scroll" role="region" aria-label="Addressable Market" tabindex="0">
+
 | Platform | Active Sites | Migratable Fraction | Migratable Sites |
 |---|---|---|---|
 | WordPress | ~30M | ~70% (brochure + blog) | ~21M |
@@ -235,9 +271,13 @@ Not all sites on these platforms can migrate to static hosting. E-commerce, memb
 | Squarespace | ~2M | ~90% (portfolio + brochure-heavy) | ~1.8M |
 | **Total** | **~36M** | | **~25.8M** |
 
+</div>
+
 ### 5.2 Conservative Aggregate Estimate
 
 Using a median of **300 visits/month** (reflecting the low-traffic long tail of the SMB web):
+
+<div class="table-scroll" role="region" aria-label="Conservative Aggregate Estimate" tabindex="0">
 
 | Platform | Migratable Sites | CO₂e saved/site/yr | **Annual Total** |
 |---|---|---|---|
@@ -246,7 +286,11 @@ Using a median of **300 visits/month** (reflecting the low-traffic long tail of 
 | Squarespace | 1.8M | 1.69 kg | **~3,000 t** |
 | **Combined** | **25.8M** | | **~29,000 t CO₂e/yr** |
 
+</div>
+
 ### 5.3 Moderate Estimate (1,000 visits/month median)
+
+<div class="table-scroll" role="region" aria-label="Moderate Estimate (1,000 visits/month median)" tabindex="0">
 
 | Platform | Migratable Sites | CO₂e saved/site/yr | **Annual Total** |
 |---|---|---|---|
@@ -255,9 +299,13 @@ Using a median of **300 visits/month** (reflecting the low-traffic long tail of 
 | Squarespace | 1.8M | 4.69 kg | **~8,400 t** |
 | **Combined** | **25.8M** | | **~81,000 t CO₂e/yr** |
 
+</div>
+
 ### 5.4 Context
 
 The credible mid-range: **29,000 to 81,000 tonnes CO₂e per year** across all three platforms.
+
+<div class="table-scroll" role="region" aria-label="Context" tabindex="0">
 
 | Reference Point | Equivalent |
 |---|---|
@@ -265,6 +313,8 @@ The credible mid-range: **29,000 to 81,000 tonnes CO₂e per year** across all t
 | Transatlantic flights avoided | ~4,000–11,000 |
 | US homes' annual electricity use | ~3,700–10,400 |
 | Share of global internet emissions (~1B t/yr) | 0.003–0.008% |
+
+</div>
 
 These numbers are honest and appropriately scoped. They should not be overstated. If server-side compute elimination were modeled, estimates would likely double.
 
@@ -292,6 +342,8 @@ The migration friction — not the technology — is why millions of migratable 
 
 Four established models exist for estimating website carbon emissions. We selected SWDM v4 as the primary methodology; the others are documented here for transparency.
 
+<div class="table-scroll" role="region" aria-label="Methodology landscape and model selection" tabindex="0">
+
 | Model | Approach | System scope | Role in this paper |
 |---|---|---|---|
 | **[SWDM v4](https://sustainablewebdesign.org/estimating-digital-emissions/)** ✓ | Data transfer proxy | Full: datacenter + network + device + embodied hardware | **Primary — GWF standard, peer-reviewed, most cited** |
@@ -299,15 +351,21 @@ Four established models exist for estimating website carbon emissions. We select
 | [GreenFrame](https://greenframe.io/) | Actual CPU/memory/network measurement | Partial: client + network; server optional | Not applicable — requires scripted test environment per site |
 | [DIMPACT](https://dimpact.org/) | Organization-level annual inputs | Full | Not applicable — requires operational data, not per-page |
 
+</div>
+
 #### Cross-validation: OneByte model
 
 As a secondary check, we ran all calculations through the OneByte model ([The Shift Project / Lean ICT](https://theshiftproject.org/en/lean-ict-our-new-report/)), which applies narrower system boundaries (datacenter and network only) and does not model green hosting. Because it excludes user devices and embodied hardware — which represent 71% of SWDM's total system energy — its absolute per-visit figures are roughly 75% lower. However, because those segments scale proportionally with page weight in both models, the *relative* savings are almost identical:
+
+<div class="table-scroll" role="region" aria-label="Cross-validation: OneByte model" tabindex="0">
 
 | Platform | SWDM v4 reduction | OneByte reduction | Difference |
 |---|---|---|---|
 | WordPress | 85% | 82% | 3 pp |
 | Wix | 86% | 84% | 2 pp |
 | Squarespace | 90% | 88% | 2 pp |
+
+</div>
 
 The 2–3 percentage point gap is explained by the green hosting factor: SWDM v4 credits Cloudflare's GWF-verified renewable energy, which OneByte does not model. The savings claim of 82–90% holds across both methodologies. Notably, under OneByte, Wix loses the partial credit from Google Cloud's renewable matching, converging toward the same reduction profile as the others — reinforcing that hosting choice, while meaningful, is secondary to page weight.
 
