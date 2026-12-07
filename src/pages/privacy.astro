@@ -31,7 +31,7 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
 
   <h3>Contact form</h3>
   <p>
-    If you fill in the <a href="/contact">contact form</a>, we receive your
+    If you fill in the <a href="/contact/">contact form</a>, we receive your
     name, email address, and the message you send. That information is
     forwarded by email to the site owner and is used to respond to your
     enquiry. We do not add you to a marketing list, and we do not share or
@@ -108,12 +108,12 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
     <p>
       For questions about this privacy policy, email
       <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-      or use the <a href="/contact">contact form</a>.
+      or use the <a href="/contact/">contact form</a>.
     </p>
   ) : (
     <p>
       For questions about this privacy policy, use the
-      <a href="/contact">contact form</a>.
+      <a href="/contact/">contact form</a>.
     </p>
   )}
 </BaseLayout>

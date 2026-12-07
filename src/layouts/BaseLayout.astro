@@ -125,10 +125,10 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
       </button>
       <nav id="primary-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="/about" aria-current={currentPath === "/about/" || currentPath === "/about" ? "page" : undefined}>About</a></li>
-          <li><a href="/getting-started" aria-current={currentPath === "/getting-started/" || currentPath === "/getting-started" ? "page" : undefined}>Getting Started</a></li>
-          <li><a href="/documentation" aria-current={currentPath === "/documentation/" || currentPath === "/documentation" ? "page" : undefined}>Documentation</a></li>
-          <li><a href="/releases" aria-current={currentPath === "/releases/" || currentPath === "/releases" ? "page" : undefined}>Releases</a></li>
+          <li><a href="/about/" aria-current={currentPath === "/about/" || currentPath === "/about" ? "page" : undefined}>About</a></li>
+          <li><a href="/getting-started/" aria-current={currentPath === "/getting-started/" || currentPath === "/getting-started" ? "page" : undefined}>Getting Started</a></li>
+          <li><a href="/documentation/" aria-current={currentPath === "/documentation/" || currentPath === "/documentation" ? "page" : undefined}>Documentation</a></li>
+          <li><a href="/releases/" aria-current={currentPath === "/releases/" || currentPath === "/releases" ? "page" : undefined}>Releases</a></li>
           <li><a href={GITHUB_URL} class="nav-eyebrow">GitHub ↗</a></li>
         </ul>
       </nav>
@@ -159,8 +159,8 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
     <footer data-pagefind-ignore>
       <p>
         &copy; {new Date().getFullYear()} <a href="https://dwk.io" rel="me">David W. Keith</a> &middot;
-        <a href="/privacy">Privacy</a> &middot;
-        <a href="/accessibility">Accessibility</a> &middot;
+        <a href="/privacy/">Privacy</a> &middot;
+        <a href="/accessibility/">Accessibility</a> &middot;
         <a href={GITHUB_URL}>Source</a> &middot;
         <a href={`${GITHUB_URL}/issues`}>Report a bug</a>
       </p>
