@@ -20,13 +20,13 @@ Configured during `/anglesite:start` (Step 5). The setup:
 
 ## Branches
 
-This site commits directly to `main`. Every push to `main` triggers a production deploy via Cloudflare Workers Builds (Git integration). There is no `draft` branch.
+Work on a branch, not on `main`. Push the branch and open a pull request into `main`. Cloudflare Workers Builds (Git integration) makes a preview deploy for each branch. Merging the pull request into `main` triggers the production deploy. There is no long-lived `draft` branch.
 
-The pre-deploy gate (`npm run predeploy`) and a clean local `npm run build` are sufficient before pushing.
+Run `npm run build` and the pre-deploy gate (`npm run predeploy`) before each push.
 
 ## Backup
 
-Every push to `main` is also the off-site backup — GitHub holds a full history of the site.
+Every push (to any branch) is also the off-site backup — GitHub holds a full history of the site.
 
 The owner's entire website — code, content, configuration, images — is stored in the repository. The only things NOT in the repo are `.env` files, `node_modules`, build output, and local HTTPS certificates (all in `.gitignore`).
 
