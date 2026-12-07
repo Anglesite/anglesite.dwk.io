@@ -80,6 +80,9 @@ html {
   background-color: var(--color-bg);
   line-height: 1.6;
   overflow-x: hidden;
+  /* Let long words (URLs, domain names) break at the edge of narrow screens
+     instead of pushing the page wider than the viewport. */
+  overflow-wrap: break-word;
 }
 
 img,
