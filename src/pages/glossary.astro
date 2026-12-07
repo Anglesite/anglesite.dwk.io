@@ -1,0 +1,285 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const SITE = "https://anglesite.dwk.io";
+const PAGE = `${SITE}/glossary/`;
+const title = "Glossary — Website Terms Explained by Anglesite";
+const description =
+  "Plain-English definitions of the web terms used on this site, from Agent Skills and Astro to POSSE, Schema.org, and WCAG.";
+
+interface Term {
+  id: string;
+  name: string;
+  definition: string;
+  /** A page that explains more: on this site where possible. */
+  more?: { href: string; label: string };
+}
+
+// Keep in alphabetical order by name.
+const terms: Term[] = [
+  {
+    id: "agent-skills",
+    name: "Agent Skills",
+    definition:
+      "An open format for packaging instructions that an AI agent can load and follow. My commands are also published as Agent Skills, so agents other than Claude can use them.",
+    more: { href: "/getting-started/#any-agent", label: "Install in any AI agent" },
+  },
+  {
+    id: "agents-md",
+    name: "AGENTS.md",
+    definition:
+      "A Markdown file that tells AI agents how to install, configure, and use a project. Mine is at /AGENTS.md.",
+    more: { href: "/AGENTS.md", label: "Read AGENTS.md" },
+  },
+  {
+    id: "astro",
+    name: "Astro",
+    definition:
+      "The web framework I use to build your site. It turns your pages into plain HTML files at build time and sends no JavaScript unless a page needs it.",
+    more: { href: "/astro/", label: "Built with Astro" },
+  },
+  {
+    id: "cdn",
+    name: "CDN (content delivery network)",
+    definition:
+      "A network of servers around the world that keep copies of your site. Each visitor gets the files from a server near them, so pages load fast.",
+    more: { href: "/hosting/", label: "Free static site hosting" },
+  },
+  {
+    id: "cloudflare-workers",
+    name: "Cloudflare Workers",
+    definition:
+      "The Cloudflare service that hosts your site's files on its global network. The free plan is enough for most small sites.",
+    more: { href: "/cloudflare/", label: "Hosted on Cloudflare" },
+  },
+  {
+    id: "cms",
+    name: "CMS (content management system)",
+    definition:
+      "An editor for the words and pictures on your site, so you can change them without editing code. I use Keystatic.",
+    more: { href: "/blog-publishing/", label: "Publish your first blog post" },
+  },
+  {
+    id: "dns",
+    name: "DNS (Domain Name System)",
+    definition:
+      "The internet's address book. DNS records connect your domain name to your website, your email, and services such as Bluesky.",
+    more: { href: "/documentation/#domain", label: "The domain command" },
+  },
+  {
+    id: "green-hosting",
+    name: "Green hosting",
+    definition:
+      "Web hosting that runs on renewable energy. The Green Web Foundation checks and lists green hosts.",
+    more: { href: "/sustainability/", label: "Sustainability" },
+  },
+  {
+    id: "indieauth",
+    name: "IndieAuth",
+    definition:
+      "A way to sign in to websites with your own domain name instead of a Google or Facebook account.",
+    more: { href: "/indie-web/", label: "The IndieWeb" },
+  },
+  {
+    id: "indieweb",
+    name: "IndieWeb",
+    definition:
+      "A community and a set of standards for owning your online identity and content on your own website, instead of on a social media platform.",
+    more: { href: "/indie-web/", label: "The IndieWeb" },
+  },
+  {
+    id: "json-ld",
+    name: "JSON-LD",
+    definition:
+      "A format for structured data. A block of JSON-LD in each page tells search engines and AI agents what the page is about, using the Schema.org vocabulary.",
+    more: { href: "/structured-data/", label: "Structured data" },
+  },
+  {
+    id: "keystatic",
+    name: "Keystatic",
+    definition:
+      "The open-source CMS that comes with every Anglesite site. It saves your content as files in your own project, not in someone else's database.",
+    more: { href: "/blog-publishing/", label: "Publish your first blog post" },
+  },
+  {
+    id: "llms-txt",
+    name: "llms.txt",
+    definition:
+      "A plain-text list of a site's pages, written for AI agents and large language models. I make it again on each build.",
+    more: { href: "/llms.txt", label: "Read llms.txt" },
+  },
+  {
+    id: "microformats",
+    name: "Microformats (h-card, h-entry)",
+    definition:
+      "Class names added to normal HTML so other sites can read who you are (h-card) and what you posted (h-entry).",
+    more: { href: "/indie-web/", label: "The IndieWeb" },
+  },
+  {
+    id: "open-graph",
+    name: "Open Graph",
+    definition:
+      "Meta tags that set the title, description, and image that show when someone shares your page on social media or in a chat app.",
+    more: { href: "/structured-data/", label: "Structured data" },
+  },
+  {
+    id: "pagefind",
+    name: "Pagefind",
+    definition:
+      "An open-source search tool. It indexes your site at build time, and the search runs in the visitor's browser with no search server.",
+    more: { href: "/search/", label: "Try site search" },
+  },
+  {
+    id: "plugin",
+    name: "Plugin",
+    definition:
+      "An add-on for Claude Code and Claude Cowork. Anglesite is a plugin: it gives Claude the skills and commands of a webmaster.",
+    more: { href: "/getting-started/", label: "Getting started" },
+  },
+  {
+    id: "posse",
+    name: "POSSE",
+    definition:
+      "Publish (on your) Own Site, Syndicate Elsewhere. You post on your own site first, then share copies to social media that link back.",
+    more: { href: "/indie-web/", label: "The IndieWeb" },
+  },
+  {
+    id: "rss",
+    name: "RSS feed",
+    definition:
+      "A file that lists your newest posts. Feed readers and newsletter tools check it to get your updates without a social network.",
+    more: { href: "/rss.xml", label: "This site's RSS feed" },
+  },
+  {
+    id: "schema-org",
+    name: "Schema.org",
+    definition:
+      "A shared vocabulary for describing things on the web, such as a business, a product, or an event. Search engines use it for rich results.",
+    more: { href: "/structured-data/", label: "Structured data" },
+  },
+  {
+    id: "sitemap",
+    name: "Sitemap",
+    definition:
+      "An XML file that lists every page on your site, so search engines can find them all. I make it on each build.",
+    more: { href: "/sitemap-index.xml", label: "This site's sitemap" },
+  },
+  {
+    id: "slash-command",
+    name: "Slash command",
+    definition:
+      "A command you type in Claude that starts with a slash, such as /anglesite:start. Each one starts a task.",
+    more: { href: "/documentation/", label: "Command reference" },
+  },
+  {
+    id: "ssg",
+    name: "SSG (static site generator)",
+    definition:
+      "A tool that turns templates and content into plain HTML files before anyone visits. Astro, Hugo, Jekyll, and Eleventy are SSGs.",
+    more: { href: "/documentation/#convert", label: "The convert command" },
+  },
+  {
+    id: "static-site",
+    name: "Static site",
+    definition:
+      "A site made of ready-made files, with no database or server code that runs on each visit. Static sites are fast, secure, and cheap to host.",
+    more: { href: "/hosting/", label: "Free static site hosting" },
+  },
+  {
+    id: "turnstile",
+    name: "Turnstile",
+    definition:
+      "Cloudflare's free check that a visitor is human. It protects forms from spam without a puzzle to solve.",
+    more: { href: "/contact-forms/", label: "Contact forms" },
+  },
+  {
+    id: "wcag",
+    name: "WCAG",
+    definition:
+      "Web Content Accessibility Guidelines: the international standard for making websites usable by people with disabilities. I build to level AA.",
+    more: { href: "/accessibility/", label: "Accessibility statement" },
+  },
+  {
+    id: "web-analytics",
+    name: "Web analytics",
+    definition:
+      "Counts of visits and popular pages. I use Cloudflare Web Analytics, which uses no cookies and does not track people across sites.",
+    more: { href: "/analytics/", label: "Analytics and growth" },
+  },
+  {
+    id: "webmention",
+    name: "Webmention",
+    definition:
+      "A web standard that tells a site when another site links to it. It lets replies and likes from other sites show on your posts.",
+    more: { href: "/indie-web/", label: "The IndieWeb" },
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": PAGE,
+      name: title,
+      description,
+      url: PAGE,
+      isPartOf: { "@type": "WebSite", name: "Anglesite", url: SITE },
+      mainEntity: { "@id": `${PAGE}#terms` },
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": `${PAGE}#terms`,
+      name: "Anglesite glossary",
+      hasDefinedTerm: terms.map((t) => ({
+        "@type": "DefinedTerm",
+        "@id": `${PAGE}#${t.id}`,
+        name: t.name,
+        description: t.definition,
+        url: `${PAGE}#${t.id}`,
+        inDefinedTermSet: { "@id": `${PAGE}#terms` },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <h1>Glossary</h1>
+  <p>These are the web terms I use on this site, in plain English. Each one links to a page with more detail.</p>
+
+  <dl class="glossary">
+    {
+      terms.map((t) => (
+        <div id={t.id}>
+          <dt>{t.name}</dt>
+          <dd>
+            <p>{t.definition}</p>
+            {t.more && (
+              <p>
+                <a href={t.more.href}>{t.more.label}</a>
+              </p>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</BaseLayout>
+
+<style>
+  .glossary > div {
+    padding-block: var(--space-md);
+    border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    scroll-margin-block-start: var(--space-md);
+  }
+  .glossary dt {
+    font-weight: 700;
+  }
+  .glossary dd {
+    margin: 0;
+  }
+  .glossary dd p {
+    margin-block: var(--space-xs);
+  }
+</style>
