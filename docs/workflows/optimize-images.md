@@ -7,7 +7,7 @@ Automatically optimize images for web performance and privacy.
 - **Resizes** to responsive widths (480, 768, 1024, 1920px)
 - **Converts** to WebP format (80% quality, much smaller files)
 - **Strips EXIF** metadata (removes GPS, camera info for privacy)
-- **Preserves originals** in `public/images/originals/`
+- **Preserves originals** in `image-originals/`, at the same path they had under `public/images/` (for example `public/images/pages/a.png` → `image-originals/pages/a.png`). This folder is outside `public/`, so originals are not deployed: they are large and still carry their EXIF data.
 
 ## Supported formats
 
