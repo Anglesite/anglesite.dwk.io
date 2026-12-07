@@ -61,6 +61,11 @@ Posts with `draft: true` are excluded from both pages in production builds.
 
 `src/lib/last-modified.ts` gives a page's date as the newest git commit that touched its source files. The sitemap `lastmod` uses the same function. When a page renders content from another file, add that file to `EXTRA_SOURCES` in that module.
 
+## Agent files
+
+- `public/llms.txt` is generated after each build by `scripts/generate-llms-txt.ts`. Do not edit it by hand.
+- `public/AGENTS.md` is written by hand. It tells AI agents how to install, configure and use Anglesite (a14y checks `agents-md.exists` and `agents-md.has-min-sections`). Keep its `## Installation`, `## Configuration` and `## Usage` headings. When the install steps or the command list change, update it with `getting-started.astro`.
+
 ## Output
 
 `static` mode in Astro config. All pages pre-rendered at build time. Keystatic integration runs server-side in dev mode only.
@@ -73,12 +78,13 @@ This marketing site tracks the Anglesite plugin at `/Users/dwk/Developer/github.
 
 | Plugin change | Marketing site update |
 |---|---|
-| New or removed skill | `documentation.astro` reference, `getting-started.astro` command list, `index.astro` feature cards |
+| New or removed skill | `documentation.astro` reference, `getting-started.astro` command list, `index.astro` feature cards, `public/AGENTS.md` command table |
 | New platform support (import, etc.) | `index.astro` cards, `about.astro` differentiators |
 | Business/site type count changed | `index.astro` ("56 site types"), `about.astro` ("56 site types") |
 | Version bump with CHANGELOG entry | `releases.astro` — add a new `<section class="release">` block |
 | License change | `index.astro`, `about.astro`, `releases.astro` |
-| Breaking change or renamed command | `setup.astro` command list, relevant feature cards |
+| Breaking change or renamed command | `setup.astro` command list, relevant feature cards, `public/AGENTS.md` |
+| Install steps changed | `getting-started.astro`, `public/AGENTS.md` |
 
 ### How to update release notes
 
