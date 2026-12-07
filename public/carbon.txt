@@ -1,12 +1,15 @@
-# carbon.txt — https://carbontxt.org
+# carbon.txt — https://carbontxt.org/syntax (v0.6)
 # Anglesite is hosted on Cloudflare Workers, a verified green host.
 
-[upstream]
-providers = [
-  { domain = "cloudflare.com" }
-]
+version = "0.6"
+last_updated = 2026-12-07
 
 [org]
-credentials = [
-  { domain = "anglesite.dwk.io", doctype = "webpage", url = "https://anglesite.dwk.io/sustainability" }
+disclosures = [
+  { doc_type = "sustainability-page", url = "https://anglesite.dwk.io/sustainability", domain = "anglesite.dwk.io", title = "The Green Case for Static Websites" }
+]
+
+[upstream]
+services = [
+  { domain = "cloudflare.com", service_type = "cdn" }
 ]
