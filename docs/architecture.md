@@ -47,9 +47,11 @@ See `docs/design-system.md` for the full type/spacing/radius/bento grid referenc
 
 Blog infrastructure (content collections, Keystatic CMS, RSS feed) is scaffolded but not active. Can be enabled later.
 
+Removed 2026-12-07 because they had no content: `/blog/`, `/blog/archive/`, `/blog/[slug]`, `/menu/`, `/menu/[slug]`, `/menu/kiosk/`, `/lab/`, `/testimonials/`. Their content collections stay in `src/content.config.ts` and `keystatic.config.ts`. To turn one on again, restore its page files from git history (`git log --diff-filter=D -- src/pages/`) or from the Anglesite template, then add content.
+
 ## Blog archive strategy
 
-The blog listing page (`/blog/`) shows posts from the last 30 days, newest first. Older posts live at `/blog/archive/`, also newest first. This keeps the main blog page fresh without deleting anything.
+When the blog pages are restored: the listing page (`/blog/`) shows posts from the last 30 days, newest first. Older posts live at `/blog/archive/`, also newest first. This keeps the main blog page fresh without deleting anything.
 
 Posts with `draft: true` are excluded from both pages in production builds.
 
