@@ -59,7 +59,7 @@ const hasDesign = design.mood || design.colors || design.typography;
   title={`${type.name} Websites with Anglesite`}
   description={`Anglesite builds ${type.name.toLowerCase()} websites with industry-specific pages, design, tools, and compliance — tailored from day one.`}
 >
-  <p class="breadcrumb"><a href="/website-types">&larr; All 56 website types</a></p>
+  <p class="breadcrumb"><a href="/website-types/">&larr; All 56 website types</a></p>
 
   <h1>{guide.title || type.name}</h1>
   {guide.intro && <div class="intro" set:html={mdBlocks(guide.intro)} />}
@@ -172,7 +172,7 @@ const hasDesign = design.mood || design.colors || design.typography;
       the right pages, design, tools, and compliance from day one.
     </p>
     <a
-      href="/getting-started"
+      href="/getting-started/"
       class="btn btn-primary"
       style="margin-top: var(--space-md);">Get started</a
     >

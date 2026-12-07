@@ -8,7 +8,9 @@
 - Production branch: `main` — push triggers auto-deploy
 - Preview branches: any non-`main` branch creates a preview at `branch.CF_PROJECT_NAME.workers.dev`
 - Build command: `npm run build && npm run predeploy`
-- Build output: `dist` (with `dist/_worker.js/index.js` as the Worker entry, configured in `wrangler.jsonc`)
+- Build output: `dist/client/` (static files). The adapter writes the deploy config to `dist/client/wrangler.json`, and it copies `compatibility_*`, `observability` and the `assets` options from `wrangler.jsonc`. It does not copy `main`, so the deploy is assets-only: `worker/site-entry.js` does not run in production.
+- Unknown URLs: `assets.not_found_handling: "404-page"` in `wrangler.jsonc` serves `404.html` with status 404. Without it, Cloudflare sends an empty 404.
+- Internal links end in `/` (for example `/about/`). Cloudflare answers `/about` with a 307 redirect to `/about/`.
 - No KV binding for Astro sessions: `astro.config.ts` sets `session: { driver: sessionDrivers.lruCache() }` because the site does not use sessions. Without it, `@astrojs/cloudflare` adds a `SESSION` KV binding with no ID, and Wrangler fails on upload with "a namespace with this account ID and title already exists [code: 10014]".
 
 ## Custom domain
@@ -104,6 +106,8 @@ Defined in `public/_headers`. Applied to all routes:
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `Permissions-Policy` — blocks camera, microphone, geolocation, payment, interest-cohort
+
+Caching: `/*` keeps Cloudflare's default `max-age=0, must-revalidate`. `/_astro/*` (hashed file names) detaches it with `! Cache-Control` and sets `max-age=31536000, immutable`. Without the detach, Cloudflare joins both values and browsers use the first one ([Cloudflare docs](https://developers.cloudflare.com/workers/static-assets/headers/#detach-a-header)).
 
 ## Troubleshooting
 
