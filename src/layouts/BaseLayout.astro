@@ -10,9 +10,11 @@ interface Props {
   description: string;
   image?: string;
   jsonLd?: Record<string, unknown>;
+  /** Ask search engines not to index this page (for example, the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description, image, jsonLd } = Astro.props;
+const { title, description, image, jsonLd, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // Auto-resolve OG image: custom image > per-page generated > site-wide default
@@ -105,7 +107,11 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
     <meta name="generator" content={generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonicalURL} />
+    )}
     {hasFavicon && <link rel="icon" type="image/svg+xml" href="/favicon.svg" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
