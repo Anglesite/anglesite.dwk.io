@@ -19,9 +19,18 @@
 
 import { existsSync } from "node:fs";
 import { config, fields, collection } from "@keystatic/core";
+import type { Collection, ComponentSchema } from "@keystatic/core";
 
-/** All possible CMS collections — filtered to only those with content dirs. */
-const allCollections: Record<string, ReturnType<typeof collection>> = {
+/**
+ * All possible CMS collections — filtered to only those with content dirs.
+ *
+ * Uses `satisfies` (not a type annotation) so each `collection()` call keeps
+ * its own inferred schema. An annotation such as
+ * `Record<string, ReturnType<typeof collection>>` widens the schema to
+ * `Record<string, ComponentSchema>`, which makes the `slugField` type
+ * `never` and fails `astro check` with ts(2322).
+ */
+const allCollections = {
     posts: collection({
       label: "Blog Posts",
       slugField: "title",
@@ -473,7 +482,7 @@ const allCollections: Record<string, ReturnType<typeof collection>> = {
         content: fields.markdoc({ label: "Content" }),
       },
     }),
-};
+} satisfies Record<string, Collection<Record<string, ComponentSchema>, string>>;
 
 export default config({
   storage: { kind: "local" },
@@ -481,5 +490,5 @@ export default config({
     Object.entries(allCollections).filter(([name]) =>
       existsSync(`src/content/${name}`),
     ),
-  ) as typeof allCollections,
+  ) as Partial<typeof allCollections>,
 });

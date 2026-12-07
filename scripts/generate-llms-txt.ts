@@ -89,7 +89,7 @@ const pages: PageSeoData[] = walkHtml(DIST)
       description: getDesc(html),
     };
   })
-  .filter((p) => p.title && p.description)
+  .filter((p): p is PageSeoData => Boolean(p.title && p.description))
   .sort((a, b) => a.url.localeCompare(b.url));
 
 const out = generateLlmsTxt({
