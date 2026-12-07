@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "tsx scripts/ensure-git-history.ts",
     "build": "astro build",
     "postbuild": "tsx scripts/generate-llms-txt.ts",
     "preview": "npm run build && wrangler dev",
