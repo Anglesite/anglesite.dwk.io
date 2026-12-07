@@ -1,6 +1,7 @@
 ---
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { lastModified } from "../lib/last-modified";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
 
@@ -47,12 +48,50 @@ const GITHUB_URL = "https://github.com/Anglesite/anglesite-skills";
 
 // Pages that don't pass a custom jsonLd still get a basic WebPage entry
 // so search engines and AI crawlers see a structured-data baseline.
-const resolvedJsonLd = jsonLd ?? {
+const pageJsonLd: Record<string, unknown> = jsonLd ?? {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: title,
   description,
   url: canonicalURL.toString(),
+};
+
+// dateModified: newest git commit touching this page's source files
+// (same source as the sitemap lastmod). Added to the page's main entity
+// unless the page already sets it.
+const dateModified = lastModified(Astro.url.pathname);
+
+// BreadcrumbList from the URL path: Home › Section › Page.
+// The last item uses the page title without a " — subtitle" or " | site" tail.
+const segments = Astro.url.pathname.split("/").filter(Boolean);
+const crumbName = (seg: string) =>
+  seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const breadcrumb = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { name: siteName, path: "/" },
+    ...segments.map((seg, i) => ({
+      name: i === segments.length - 1 ? title.split(/ [—|–] /)[0] : crumbName(seg),
+      path: `/${segments.slice(0, i + 1).join("/")}/`,
+    })),
+  ].map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.name,
+    item: new URL(c.path, Astro.site).toString(),
+  })),
+};
+
+// One JSON-LD block: the page's own entities plus the breadcrumb, in a @graph.
+// dateModified goes on the first (main) entity unless the page set one.
+const { "@context": _ctx, "@graph": pageGraph, ...single } = pageJsonLd;
+const entities = (Array.isArray(pageGraph) ? [...pageGraph] : [single]) as Record<string, unknown>[];
+if (dateModified && entities[0] && !("dateModified" in entities[0])) {
+  entities[0] = { ...entities[0], dateModified };
+}
+const resolvedJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [...entities, breadcrumb],
 };
 
 const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));

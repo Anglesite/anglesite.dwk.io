@@ -8,6 +8,7 @@
 - Production branch: `main` — push triggers auto-deploy
 - Preview branches: any non-`main` branch creates a preview at `branch.CF_PROJECT_NAME.workers.dev`
 - Build command: `npm run build && npm run predeploy`
+- Workers Builds clones with depth 1. The `prebuild` script (`scripts/ensure-git-history.ts`) fetches the full git history so page dates (sitemap `lastmod`, JSON-LD `dateModified`) are correct. If the fetch fails, the build continues and the dates fall back to the newest commit.
 - Build output: `dist/client/` (static files). The adapter writes the deploy config to `dist/client/wrangler.json`, and it copies `compatibility_*`, `observability` and the `assets` options from `wrangler.jsonc`. It does not copy `main`, so the deploy is assets-only: `worker/site-entry.js` does not run in production.
 - Unknown URLs: `assets.not_found_handling: "404-page"` in `wrangler.jsonc` serves `404.html` with status 404. Without it, Cloudflare sends an empty 404.
 - Internal links end in `/` (for example `/about/`). Cloudflare answers `/about` with a 307 redirect to `/about/`.

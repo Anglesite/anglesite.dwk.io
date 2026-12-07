@@ -55,6 +55,12 @@ When the blog pages are restored: the listing page (`/blog/`) shows posts from t
 
 Posts with `draft: true` are excluded from both pages in production builds.
 
+## Structured data
+
+`src/layouts/BaseLayout.astro` writes one JSON-LD block per page as a `@graph`: the page's own entity (its `jsonLd` prop, or a basic `WebPage`) plus a `BreadcrumbList` built from the URL path. The main entity gets `dateModified` from `src/lib/last-modified.ts` unless the page sets it.
+
+`src/lib/last-modified.ts` gives a page's date as the newest git commit that touched its source files. The sitemap `lastmod` uses the same function. When a page renders content from another file, add that file to `EXTRA_SOURCES` in that module.
+
 ## Output
 
 `static` mode in Astro config. All pages pre-rendered at build time. Keystatic integration runs server-side in dev mode only.
