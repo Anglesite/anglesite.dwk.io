@@ -63,7 +63,8 @@ Posts with `draft: true` are excluded from both pages in production builds.
 
 ## Agent files
 
-- `public/llms.txt` is generated after each build by `scripts/generate-llms-txt.ts`. Do not edit it by hand.
+- `public/llms.txt` is generated after each build by `scripts/generate-llms-txt.ts`. Do not edit it by hand. Its page links point to the Markdown mirrors.
+- Markdown mirrors: the same script writes `index.md` next to each indexable page's `index.html` (for example `/about/index.md`), plus `/sitemap.md`, with `scripts/generate-md-mirrors.ts` ([Turndown](https://github.com/mixmark-io/turndown)). Each mirror has YAML frontmatter (`title`, `description`, `url`, `doc_version`, `last_updated`), the `<main>` content, and a `## Sitemap` list. `BaseLayout.astro` adds `<link rel="alternate" type="text/markdown">` to each page. Mirrors and the link exist only when `AGENTIC_CRAWLERS=allow`; `noindex` pages get neither. See [a14y markdown checks](https://a14y.dev).
 - `public/AGENTS.md` is written by hand. It tells AI agents how to install, configure and use Anglesite (a14y checks `agents-md.exists` and `agents-md.has-min-sections`). Keep its `## Installation`, `## Configuration` and `## Usage` headings. When the install steps or the command list change, update it with `getting-started.astro`.
 
 ## Output

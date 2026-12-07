@@ -4,6 +4,10 @@
  * from .site-config and crawls the build output (dist/client/ or dist/)
  * for page metadata.
  *
+ * Under AGENTIC_CRAWLERS=allow it first writes a Markdown mirror of each
+ * page and /sitemap.md (scripts/generate-md-mirrors.ts), and llms.txt links
+ * to those mirrors.
+ *
  * Runs automatically after `npm run build` (the "postbuild" script).
  * Run by hand via: npm run ai-llms
  */
@@ -11,6 +15,7 @@ import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "
 import { join, relative } from "node:path";
 import { resolveDistDir } from "./dist-dir.ts";
 import { generateLlmsTxt, type AgenticCrawlersPolicy, type PageSeoData } from "./seo.ts";
+import { generateMarkdownMirrors, mirrorUrlFor, type MirrorPage } from "./generate-md-mirrors.ts";
 
 // dist/client/ with the Cloudflare adapter; see scripts/dist-dir.ts.
 const DIST = resolveDistDir("dist");
@@ -81,18 +86,27 @@ const indexHtml = existsSync(join(DIST, "index.html"))
 const description =
   getDesc(indexHtml) ?? `Pages on ${siteName}.`;
 
-const pages: PageSeoData[] = walkHtml(DIST)
+function isNoindex(html: string): boolean {
+  return /<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+}
+
+const sitePages: MirrorPage[] = walkHtml(DIST)
   .filter((f) => !f.includes("/404.html") && !f.includes("/menu/kiosk/"))
-  .map((file) => {
+  .flatMap((file) => {
     const html = readFileSync(file, "utf8");
-    return {
-      url: urlFor(file),
-      title: getTitle(html),
-      description: getDesc(html),
-    };
+    if (isNoindex(html)) return [];
+    const title = getTitle(html);
+    const desc = getDesc(html);
+    return title && desc ? [{ url: urlFor(file), file, title, description: desc }] : [];
   })
-  .filter((p): p is PageSeoData => Boolean(p.title && p.description))
   .sort((a, b) => a.url.localeCompare(b.url));
+
+// llms.txt links to the Markdown mirrors (written below, before llms.txt).
+const pages: PageSeoData[] = sitePages.map((p) => ({
+  url: mirrorUrlFor(p.url),
+  title: p.title,
+  description: p.description,
+}));
 
 const out = generateLlmsTxt({
   siteName,
@@ -115,6 +129,9 @@ if (out === null) {
   }
   process.exit(0);
 }
+
+const mirrors = generateMarkdownMirrors(DIST, sitePages, { siteUrl, siteName, description });
+console.log(`Wrote ${mirrors} Markdown mirrors and sitemap.md to ${DIST}.`);
 
 for (const file of [OUT, BUILT_OUT]) {
   writeFileSync(file, out, "utf8");

@@ -112,6 +112,8 @@ Caching: `/*` keeps Cloudflare's default `max-age=0, must-revalidate`. `/_astro/
 
 Content type: Cloudflare sends `text/html` with no charset. The `/` and `/*/` rules set `Content-Type: text/html; charset=utf-8` on HTML pages (a14y check `http.content-type-html`). These patterns match only trailing-slash URLs, so CSS, JS, XML, TXT and image files keep their own type. If you add a page whose URL does not end in `/`, it does not get this header.
 
+Markdown mirrors: the `/index.md`, `/*/index.md` and `/sitemap.md` rules set `Content-Type: text/markdown; charset=utf-8`. The mirror rules also send `Link: <page URL>; rel="canonical"`, built with the `:splat` placeholder ([Cloudflare docs](https://developers.cloudflare.com/workers/static-assets/headers/)). Content negotiation (`Accept: text/markdown` on the HTML URL) needs a Worker, so this assets-only deploy does not do it.
+
 ## Troubleshooting
 
 - **Deploy fails:** Check the Cloudflare Workers build log in the dashboard. Common: build command error, missing dependency.

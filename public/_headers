@@ -17,3 +17,16 @@
 
 /*/
   Content-Type: text/html; charset=utf-8
+
+# Markdown mirrors (scripts/generate-md-mirrors.ts): send charset, and point
+# each mirror back to its HTML page (a14y markdown.canonical-header).
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://anglesite.dwk.io/>; rel="canonical"
+
+/*/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://anglesite.dwk.io/:splat/>; rel="canonical"
+
+/sitemap.md
+  Content-Type: text/markdown; charset=utf-8
