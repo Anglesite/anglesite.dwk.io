@@ -11,6 +11,7 @@
 - Build output: `dist/client/` (static files). The adapter writes the deploy config to `dist/client/wrangler.json`, and it copies `compatibility_*`, `observability` and the `assets` options from `wrangler.jsonc`. It does not copy `main`, so the deploy is assets-only: `worker/site-entry.js` does not run in production.
 - Unknown URLs: `assets.not_found_handling: "404-page"` in `wrangler.jsonc` serves `404.html` with status 404. Without it, Cloudflare sends an empty 404.
 - Internal links end in `/` (for example `/about/`). Cloudflare answers `/about` with a 307 redirect to `/about/`.
+- No KV binding for Astro sessions: `astro.config.ts` sets `session: { driver: sessionDrivers.lruCache() }` because the site does not use sessions. Without it, `@astrojs/cloudflare` adds a `SESSION` KV binding with no ID, and Wrangler fails on upload with "a namespace with this account ID and title already exists [code: 10014]".
 
 ## Custom domain
 
