@@ -20,8 +20,14 @@
 import { existsSync } from "node:fs";
 import { config, fields, collection } from "@keystatic/core";
 
-/** All possible CMS collections — filtered to only those with content dirs. */
-const allCollections: Record<string, ReturnType<typeof collection>> = {
+/**
+ * All possible CMS collections — filtered to only those with content dirs.
+ *
+ * No type annotation here on purpose: `ReturnType<typeof collection>` turns
+ * the generic slug-field parameter into `never`, so every `slugField` failed
+ * type checking. Let TypeScript infer each collection's exact type instead.
+ */
+const allCollections = {
     posts: collection({
       label: "Blog Posts",
       slugField: "title",
