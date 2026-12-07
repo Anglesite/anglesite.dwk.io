@@ -42,6 +42,7 @@ See `docs/design-system.md` for the full type/spacing/radius/bento grid referenc
 - `/getting-started` — Installation, prerequisites
 - `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes generated from the CHANGELOG
+- `/glossary` — Plain-English definitions of web terms used on the site. One `terms` array in `src/pages/glossary.astro` drives the list and the `DefinedTermSet` JSON-LD. The footer links to it on every page (a14y check `html.glossary-link`). When a page adds a new technical term, add it here.
 - `/website-types` — All 56 industry-specific site types with brief descriptions; each links to `/website-types/[slug]` subpages rendering the full SMB guide from `docs/smb/`
 - GitHub (external link) — Source code, issues, contributions
 
