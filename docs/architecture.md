@@ -2,7 +2,7 @@
 
 ## Stack decisions
 
-**Astro 5** — Static site generator. Fast builds, zero JS by default, great for content sites.
+**Astro 7** — Static site generator. Fast builds, zero JS by default, great for content sites. Upgraded from Astro 6 on 2026-12-07 (security fix); `compressHTML: true` in `astro.config.ts` keeps the Astro 6 whitespace behavior.
 
 **Keystatic CMS** — Browser-based editor at `/keystatic`. Writes `.mdoc` files directly. No database.
 

@@ -136,6 +136,10 @@ const siteUrl = siteDomain
 export default defineConfig({
   site: siteUrl,
   devToolbar: { enabled: isDev },
+  // Astro 7 changed the default to "jsx", which drops whitespace between
+  // inline elements ("<strong>a</strong> <em>b</em>" → "ab"). Keep the
+  // Astro 6 behavior so existing copy renders the same.
+  compressHTML: true,
   output: isDev ? "server" : "static",
   integrations: [
     react(),
