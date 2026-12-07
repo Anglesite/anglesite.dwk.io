@@ -9,15 +9,11 @@
  */
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { resolveDistDir } from "./dist-dir.ts";
 import { generateLlmsTxt, type AgenticCrawlersPolicy, type PageSeoData } from "./seo.ts";
 
-// The @astrojs/cloudflare adapter (Workers Static Assets) writes the static
-// pages to dist/client/, not dist/. Use dist/client/ when it exists so page
-// URLs have no "/client/" prefix and the homepage description is found.
-// Same rule as resolveDistDir() in the Anglesite template's seo-audit.ts.
-const BUILD_DIR = join(process.cwd(), "dist");
-const CLIENT_DIR = join(BUILD_DIR, "client");
-const DIST = existsSync(CLIENT_DIR) ? CLIENT_DIR : BUILD_DIR;
+// dist/client/ with the Cloudflare adapter; see scripts/dist-dir.ts.
+const DIST = resolveDistDir("dist");
 // Write to public/ (the committed copy, served by the dev server) and to the
 // build output (the copy that is deployed). public/ is copied into the
 // build before this script runs, so without the second write the deployed

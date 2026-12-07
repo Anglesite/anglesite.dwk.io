@@ -31,6 +31,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, extname, join, relative } from "node:path";
 import { validateHtml, type A11yIssue } from "./a11y-validate.js";
 import { readConfig } from "./config.js";
+import { resolveDistDir } from "./dist-dir.js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -466,7 +467,8 @@ export async function runAxeScan(htmlFiles: string[], distDir: string): Promise<
 // Main entry point
 // ---------------------------------------------------------------------------
 
-export async function runAudit(distDir = "dist"): Promise<A11yAuditReport> {
+export async function runAudit(baseDir = "dist"): Promise<A11yAuditReport> {
+  const distDir = resolveDistDir(baseDir);
   const toolsRun: Array<"heuristic" | "pa11y" | "axe-core"> = [];
   const issues: A11yAuditIssue[] = [];
 
