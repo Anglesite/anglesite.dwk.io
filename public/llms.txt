@@ -1,33 +1,29 @@
 # Anglesite
 
-> An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork, and Agent Skills for any AI agent. Free, open source, and yours to keep.
+> An AI-powered webmaster that helps anyone build a website they own. A Claude Code and Cowork plugin, plus Agent Skills for any AI agent. Free and open source.
 
 Website: https://anglesite.dwk.io
 
 ## Pages
 
-- [Anglesite — Your AI Webmaster, Free Forever](https://anglesite.dwk.io/): An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork, and Agent Skills for any AI agent. Free, open source, and yours to keep.
+- [Anglesite — Your AI Webmaster, Free Forever](https://anglesite.dwk.io/): An AI-powered webmaster that helps anyone build a website they own. A Claude Code and Cowork plugin, plus Agent Skills for any AI agent. Free and open source.
 - [About Anglesite — Your AI Webmaster](https://anglesite.dwk.io/about/): I'm Anglesite, an AI-powered webmaster. I help anyone build a website they own. Open source, free, no lock-in.
 - [Accessibility — Anglesite&#39;s WCAG AA Commitment](https://anglesite.dwk.io/accessibility/): Accessibility statement for Anglesite. We are committed to making this website accessible to everyone.
 - [Analytics &amp; Growth — Anglesite](https://anglesite.dwk.io/analytics/): Understand your visitors, test what works, and grow your audience — with privacy-first analytics, A/B testing, and plain-English insights.
 - [Built with Astro — How Anglesite Sites Work](https://anglesite.dwk.io/astro/): Anglesite builds your site with Astro, a modern web framework that produces fast, lightweight HTML with zero JavaScript by default.
 - [Publish Your First Blog Post — Anglesite](https://anglesite.dwk.io/blog-publishing/): A step-by-step walkthrough for publishing your first blog post with Anglesite. From opening the editor to going live.
-- [Anglesite Blog — Updates and Notes](https://anglesite.dwk.io/blog/): Notes from the Anglesite project — release notes, design choices, and posts about being an AI webmaster.
-- [Blog Archive — Every Anglesite Post](https://anglesite.dwk.io/blog/archive/): Every post we've published, organized by date. Notes on AI webmasters, indie web, releases, and design decisions.
 - [Hosted on Cloudflare — Anglesite](https://anglesite.dwk.io/cloudflare/): Anglesite websites run on Cloudflare's global network for free — fast, secure, and reliable without any hosting bills.
 - [Contact Forms — Built into Every Anglesite Site](https://anglesite.dwk.io/contact-forms/): Anglesite includes a contact form that works out of the box. No signups, no monthly fees, no data stored on third-party servers.
 - [Contact Anglesite — Get in Touch](https://anglesite.dwk.io/contact/): Send Anglesite a message about a project, partnership, or general feedback. We read every message and reply when relevant.
 - [Message Sent — Thanks for Reaching Out to Anglesite](https://anglesite.dwk.io/contact/thanks/): Your message has been sent successfully. We'll review it and reply by email when relevant.
-- [Contract for the Web — How Anglesite Aligns](https://anglesite.dwk.io/contract-for-the-web/): The Contract for the Web is a global plan to keep the web safe, open, and empowering. Here's how Anglesite puts its principles into practice — by default, for every site.
+- [Contract for the Web — How Anglesite Aligns](https://anglesite.dwk.io/contract-for-the-web/): The Contract for the Web is a global plan to keep the web safe, open, and empowering. Here's how Anglesite puts its principles into practice, by default.
 - [Documentation — How Anglesite Slash Commands Work](https://anglesite.dwk.io/documentation/): Reference for all Anglesite slash commands in Claude Code. What each command does, when to use it, and what to expect.
 - [Edit Your Site in VS Code — Anglesite](https://anglesite.dwk.io/export/): Your Anglesite site is a standard Astro project. Open it in VS Code, edit any file, and take it wherever you want. No lock-in, no export needed.
-- [Getting Started — Anglesite Setup in 5 Minutes](https://anglesite.dwk.io/getting-started/): How to install Anglesite, the AI-powered webmaster. Works on macOS, Linux, and Windows with Claude Code, Claude Cowork, and any agent that supports Agent Skills.
+- [Getting Started — Anglesite Setup in 5 Minutes](https://anglesite.dwk.io/getting-started/): How to install Anglesite, the AI webmaster. Works on macOS, Linux, and Windows with Claude Code, Claude Cowork, and any agent that supports Agent Skills.
 - [Free Static Site Hosting — Anglesite](https://anglesite.dwk.io/hosting/): Your Anglesite website is hosted for free on Cloudflare Workers — a global CDN with automatic deploys, instant rollbacks, and zero hosting bills.
 - [Import Your Old Site — Anglesite](https://anglesite.dwk.io/import/): Move your content from WordPress, Squarespace, Wix, and 15+ other platforms to a site you own. Posts, images, and redirects — all preserved.
 - [The IndieWeb — POSSE and Microformats in Anglesite](https://anglesite.dwk.io/indie-web/): Own your content, own your identity. Learn how IndieWeb principles protect you from platform lock-in and how Anglesite implements them for every site it builds.
-- [Lab — Creative Coding Experiments](https://anglesite.dwk.io/lab/): Interactive experiments and creative coding projects. Generative art, p5.js sketches, and other web-native explorations.
 - [Location &amp; Hours — Anglesite](https://anglesite.dwk.io/location/): Find Anglesite — address, opening hours, and directions. Plan your visit, or grab the coordinates for your map app.
-- [Menu Demo — Restaurant Sites with Anglesite](https://anglesite.dwk.io/menu/): Demo of Anglesite's restaurant menu support — sections, items, prices, dietary tags, and a separate kiosk mode for QR-code table access.
 - [Email Newsletters — Send Posts via Anglesite](https://anglesite.dwk.io/newsletter/): Send your blog posts as email newsletters automatically. Anglesite connects to Buttondown or Mailchimp — write once, deliver everywhere.
 - [Privacy Policy — No Cookies, No Tracking — Anglesite](https://anglesite.dwk.io/privacy/): Privacy policy for Anglesite. What we collect, what we don't, and how to reach us.
 - [Release Notes — Every Anglesite Version Explained](https://anglesite.dwk.io/releases/): What's new in Anglesite. Release notes for every version, in plain English.
@@ -38,7 +34,6 @@ Website: https://anglesite.dwk.io
 - [Subscribe to Anglesite — Email Updates](https://anglesite.dwk.io/subscribe/): Subscribe to email updates from Anglesite. Get new posts and announcements in your inbox. Demo of Anglesite's newsletter signup.
 - [Subscribed — Check Your Inbox to Confirm](https://anglesite.dwk.io/subscribe/thanks/): You've been subscribed to our newsletter. Check your inbox for a confirmation email — once confirmed, updates will arrive automatically.
 - [Sustainability — Anglesite&#39;s Green Hosting Model](https://anglesite.dwk.io/sustainability/): How Anglesite uses static hosting to reduce website carbon emissions by up to 90% compared to WordPress, Wix, and Squarespace.
-- [Testimonials — What People Say About Anglesite](https://anglesite.dwk.io/testimonials/): Real comments from people building sites with Anglesite. Honest feedback from owners, developers, and small-business operators.
 - [56 Website Types — Industry-Specific Anglesite Setups](https://anglesite.dwk.io/website-types/): Anglesite has industry-specific guidance for 56 types of websites. Find yours and get a site built for your niche.
 - [Accounting &amp; Tax Prep Websites with Anglesite](https://anglesite.dwk.io/website-types/accounting/): Anglesite builds accounting &#38; tax prep websites with industry-specific pages, design, tools, and compliance — tailored from day one.
 - [Animal Shelter &amp; Rescue Websites with Anglesite](https://anglesite.dwk.io/website-types/animal-shelter/): Anglesite builds animal shelter &#38; rescue websites with industry-specific pages, design, tools, and compliance — tailored from day one.

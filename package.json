@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "tsx scripts/generate-llms-txt.ts",
     "preview": "npm run build && wrangler dev",
     "check": "astro check",
     "ai-setup": "tsx scripts/setup.ts",

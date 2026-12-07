@@ -4,7 +4,8 @@
  * from .site-config and crawls the build output (dist/client/ or dist/)
  * for page metadata.
  *
- * Run via: npx tsx scripts/generate-llms-txt.ts
+ * Runs automatically after `npm run build` (the "postbuild" script).
+ * Run by hand via: npm run ai-llms
  */
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -17,7 +18,12 @@ import { generateLlmsTxt, type AgenticCrawlersPolicy, type PageSeoData } from ".
 const BUILD_DIR = join(process.cwd(), "dist");
 const CLIENT_DIR = join(BUILD_DIR, "client");
 const DIST = existsSync(CLIENT_DIR) ? CLIENT_DIR : BUILD_DIR;
+// Write to public/ (the committed copy, served by the dev server) and to the
+// build output (the copy that is deployed). public/ is copied into the
+// build before this script runs, so without the second write the deployed
+// file would be the stale committed one.
 const OUT = join(process.cwd(), "public", "llms.txt");
+const BUILT_OUT = join(DIST, "llms.txt");
 
 function readConfig(): Record<string, string> {
   const path = join(process.cwd(), ".site-config");
@@ -104,13 +110,17 @@ if (out === null) {
   console.log(
     `AGENTIC_CRAWLERS=${agenticCrawlers} → not writing llms.txt. Removing existing file if present.`,
   );
-  if (existsSync(OUT)) {
-    const { unlinkSync } = await import("node:fs");
-    unlinkSync(OUT);
-    console.log(`Removed ${OUT}`);
+  const { unlinkSync } = await import("node:fs");
+  for (const file of [OUT, BUILT_OUT]) {
+    if (existsSync(file)) {
+      unlinkSync(file);
+      console.log(`Removed ${file}`);
+    }
   }
   process.exit(0);
 }
 
-writeFileSync(OUT, out, "utf8");
-console.log(`Wrote ${OUT} — ${pages.length} pages, ${out.length} bytes.`);
+for (const file of [OUT, BUILT_OUT]) {
+  writeFileSync(file, out, "utf8");
+  console.log(`Wrote ${file} — ${pages.length} pages, ${out.length} bytes.`);
+}
