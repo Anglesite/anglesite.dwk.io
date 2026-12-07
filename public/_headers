@@ -17,3 +17,14 @@
 
 /*/
   Content-Type: text/html; charset=utf-8
+
+# Markdown files and page mirrors (scripts/generate-markdown-mirrors.ts).
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+# Each mirror points search engines back at its HTML page.
+/index.md
+  Link: <https://anglesite.dwk.io/>; rel="canonical"
+
+/*/index.md
+  Link: <https://anglesite.dwk.io/:splat/>; rel="canonical"

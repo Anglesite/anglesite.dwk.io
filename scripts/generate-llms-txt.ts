@@ -83,10 +83,14 @@ const description =
 
 const pages: PageSeoData[] = walkHtml(DIST)
   .filter((f) => !f.includes("/404.html") && !f.includes("/menu/kiosk/"))
-  .map((file) => {
-    const html = readFileSync(file, "utf8");
+  .map((file) => ({ file, html: readFileSync(file, "utf8") }))
+  // Pages marked noindex (form "thanks" pages) are not for agents either.
+  .filter(({ html }) => !/<meta\s+name=["']robots["'][^>]*noindex/i.test(html))
+  .map(({ file, html }) => {
+    // Link to the Markdown mirror (scripts/generate-markdown-mirrors.ts) when there is one.
+    const mirror = file.replace(/index\.html$/, "index.md");
     return {
-      url: urlFor(file),
+      url: mirror !== file && existsSync(mirror) ? urlFor(file) + "index.md" : urlFor(file),
       title: getTitle(html),
       description: getDesc(html),
     };
