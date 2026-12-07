@@ -9,7 +9,7 @@
 - Preview branches: any non-`main` branch creates a preview at `branch.CF_PROJECT_NAME.workers.dev`
 - Build command: `npm run build && npm run predeploy`
 - Build output: `dist` (with `dist/_worker.js/index.js` as the Worker entry, configured in `wrangler.jsonc`)
-- KV namespace `anglesite-dwk-io-session` is bound as `SESSION` (Astro sessions). Its ID is set in `wrangler.jsonc`. Without the ID, Wrangler tries to create the namespace on each upload, and the upload fails with "a namespace with this account ID and title already exists [code: 10014]".
+- No KV binding for Astro sessions: `astro.config.ts` sets `session: { driver: sessionDrivers.lruCache() }` because the site does not use sessions. Without it, `@astrojs/cloudflare` adds a `SESSION` KV binding with no ID, and Wrangler fails on upload with "a namespace with this account ID and title already exists [code: 10014]".
 
 ## Custom domain
 

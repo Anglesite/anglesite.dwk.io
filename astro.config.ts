@@ -9,7 +9,7 @@
  * @module
  */
 
-import { defineConfig } from "astro/config";
+import { defineConfig, sessionDrivers } from "astro/config";
 import react from "@astrojs/react";
 import markdoc from "@astrojs/markdoc";
 import keystatic from "@keystatic/astro";
@@ -137,6 +137,12 @@ export default defineConfig({
   site: siteUrl,
   devToolbar: { enabled: isDev },
   output: isDev ? "server" : "static",
+  // The site never uses Astro sessions. Naming a non-KV driver stops
+  // @astrojs/cloudflare from adding its default `SESSION` KV binding. That
+  // binding has no ID, so Wrangler tries to create the namespace on each
+  // upload and fails with "a namespace with this account ID and title
+  // already exists [code: 10014]". Same setting as the Anglesite template.
+  session: { driver: sessionDrivers.lruCache() },
   integrations: [
     react(),
     markdoc(),
