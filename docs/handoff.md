@@ -41,7 +41,7 @@ The new developer needs to understand:
 
 - **How to run locally:** `npm install && npm run ai-setup && npm run dev` — runs with HTTPS at the hostname configured in `.site-config`. The setup script installs mkcert, generates a locally-trusted certificate, updates the hosts file, and configures port forwarding (443 → 4321). Works on macOS, Linux, and Windows. See `docs/local-https.md`.
 - **How to build:** `npm run build`
-- **How to deploy:** merge `draft` into `main` and `git push origin main` (Cloudflare auto-deploys via Git integration)
+- **How to deploy:** work on a branch, open a pull request, and merge it into `main` (Cloudflare makes a preview deploy for each branch and auto-deploys `main` via Git integration)
 - **How to edit content:** Keystatic at `https://DEV_HOSTNAME/keystatic` while the dev server is running (read `DEV_HOSTNAME` from `.site-config`)
 - **Where the docs are:** `docs/` contains all architecture and reference documentation
 - **Where the commands are:** Commands are provided by the Anglesite plugin (skills like `/anglesite:start`, `/anglesite:deploy`, etc.)

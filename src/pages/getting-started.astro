@@ -4,17 +4,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Getting Started — Anglesite Setup in 5 Minutes"
-  description="How to install Anglesite, the AI-powered webmaster. Works on macOS, Linux, and Windows with Claude Code and Claude Cowork."
+  description="How to install Anglesite, the AI-powered webmaster. Works on macOS, Linux, and Windows with Claude Code, Claude Cowork, and any agent that supports Agent Skills."
 >
   <h1>Getting started</h1>
 
-  <p>I run on macOS, Linux, and Windows. Install me in Claude Code or Claude Cowork and we're ready to go.</p>
+  <p>I run on macOS, Linux, and Windows. Install me in Claude Code or Claude Cowork, or in any AI coding agent that supports <a href="https://agentskills.io">Agent Skills</a>, and we're ready to go.</p>
 
   <h2>What you'll need</h2>
 
   <p><strong><a href="https://claude.ai/download">Claude Desktop</a></strong> — I work in either the Code or Cowork tab. That's it. I handle everything else, including Node.js.</p>
 
+  <p>Use a different agent? See <a href="#any-agent">Install in any AI agent</a> below.</p>
+
   <h2>Install me</h2>
+
+  <h3>In Claude Desktop (recommended)</h3>
 
   <ol>
     <li>
@@ -40,6 +44,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <p>Then create a new directory, open it in Claude Code, and run:</p>
 
   <pre><code>/anglesite:start</code></pre>
+
+  <h3>In the Claude Code terminal</h3>
+
+  <p>Add my marketplace, then install the plugin:</p>
+
+  <pre><code>claude plugin marketplace add Anglesite/anglesite-skills
+claude plugin install anglesite</code></pre>
+
+  <p>Then run <code>/anglesite:start</code> in an empty directory.</p>
+
+  <h3 id="any-agent">In any AI agent</h3>
+
+  <p>My skills are also published as <a href="https://agentskills.io">Open Agent Skills</a> and listed on <a href="https://skills.sh/anglesite/agent-skills">skills.sh</a>. The <a href="https://www.skills.sh/docs/cli">skills CLI</a> installs them into Claude Code, Codex, Cursor, and other agents. You need <a href="https://nodejs.org">Node.js</a> for this step.</p>
+
+  <p>
+    <a href="https://skills.sh/anglesite/agent-skills">
+      <img
+        src="https://www.skills.sh/b/anglesite/agent-skills"
+        alt="Anglesite on skills.sh: install count"
+        height="20"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  </p>
+
+  <pre><code>npx skills add Anglesite/agent-skills</code></pre>
+
+  <p>To install one skill only, add <code>--skill</code> and its name:</p>
+
+  <pre><code>npx skills add Anglesite/agent-skills --skill start</code></pre>
+
+  <p>Then open an empty directory in your agent and ask it to use the <code>start</code> skill. The skill names are the same as my commands below, without the <code>/anglesite:</code> prefix. To get new versions later, run <code>npx skills update</code>.</p>
+
+  <p>The source for these skills is <a href="https://github.com/Anglesite/agent-skills">Anglesite/agent-skills</a>. It is made automatically from the <a href="https://github.com/Anglesite/anglesite-skills">plugin source</a> each time it changes.</p>
 
   <h2>What happens next</h2>
 

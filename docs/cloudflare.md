@@ -71,14 +71,22 @@ If a deploy breaks something:
 This instantly reverts the live site. The broken code is still in git — you'll need to fix it and redeploy.
 
 **Rollback via git:**
-If the issue is in a recent commit, use git revert on `main`, then push to trigger a new deploy:
+If the issue is in a recent commit, revert it on a branch and merge that branch into `main` with a pull request. The merge triggers a new deploy:
+
+```sh
+git switch -c revert/YYYY-MM-DD origin/main
+```
 
 ```sh
 git revert HEAD
 ```
 
 ```sh
-git push origin main
+git push -u origin revert/YYYY-MM-DD
+```
+
+```sh
+gh pr create --fill --base main
 ```
 
 **When to use which:**

@@ -13,7 +13,7 @@ Build, scan, and deploy the site to Cloudflare Workers (Static Assets) via Git i
 
 Cloudflare Workers Builds is connected to the GitHub repository via Git integration. Pushing to `main` triggers a production deploy. Pushing to any other branch creates a preview deploy.
 
-This site commits directly to `main` — there is no `draft` branch.
+Work on a branch and merge it into `main` with a pull request. Do not push to `main` directly. There is no long-lived `draft` branch.
 
 ## Quick deploy
 
@@ -26,6 +26,10 @@ npm run predeploy
 ```
 
 ```sh
+git switch -c publish/YYYY-MM-DD
+```
+
+```sh
 git add -A
 ```
 
@@ -34,8 +38,14 @@ git commit -m "Publish: YYYY-MM-DD HH:MM"
 ```
 
 ```sh
-git push origin main
+git push -u origin publish/YYYY-MM-DD
 ```
+
+```sh
+gh pr create --fill --base main
+```
+
+Merge the pull request after the owner checks the preview. The merge deploys to production.
 
 ## Step-by-step
 
@@ -145,7 +155,11 @@ Confirm that `CF_PROJECT_NAME` in `.site-config` matches the `name` field in `wr
 
 ### 4. Deploy
 
-Commit changes and push to `main` (triggers production deploy):
+Commit changes on a branch, push it, and open a pull request into `main`. Cloudflare makes a preview deploy for the branch. Merging the pull request triggers the production deploy.
+
+```sh
+git switch -c publish/YYYY-MM-DD
+```
 
 ```sh
 git add -A
@@ -156,7 +170,17 @@ git commit -m "Publish: YYYY-MM-DD HH:MM"
 ```
 
 ```sh
-git push origin main
+git push -u origin publish/YYYY-MM-DD
+```
+
+```sh
+gh pr create --fill --base main
+```
+
+When the owner approves the preview:
+
+```sh
+gh pr merge --merge
 ```
 
 ### 5. Custom domain (first deploy)
@@ -182,13 +206,23 @@ Save `SITE_DOMAIN` to `.site-config`.
 
 ## Push rejected
 
-If `git push origin main` is rejected because the remote has commits you don't:
+If a branch push is rejected because the remote branch has commits you don't, merge them in:
 
 ```sh
-git pull --rebase origin main
+git pull --no-rebase
 ```
 
-Resolve any conflicts, then retry the push.
+If the pull request shows a conflict with `main`, merge `main` into your branch:
+
+```sh
+git fetch origin main
+```
+
+```sh
+git merge origin/main
+```
+
+Resolve any conflicts, then push again.
 
 ## Security rules
 

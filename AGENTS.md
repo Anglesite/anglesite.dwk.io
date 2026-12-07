@@ -103,15 +103,21 @@ The owner owns everything (code, domain, content, hosting). They can switch deve
 
 ## Branches
 
-This site commits directly to `main`. There is no `draft` branch — every push to `main` deploys to production via Cloudflare's Git integration.
+Work on a branch. Never commit or push to `main` directly.
 
-- Push to `main` → Cloudflare production deploy (triggered automatically by Git integration)
+1. Make a branch from the latest `main` for each change (for example `content/spring-menu` or `fix/mobile-nav`).
+2. Commit on that branch. Run `npm run build` and `npm run predeploy` before each push.
+3. Push the branch and open a pull request into `main`. Cloudflare Workers Builds makes a preview deploy for each branch, so the owner can look at the change before it goes live.
+4. Merge the pull request when the owner approves. The merge to `main` deploys to production.
 
-Owner preference: skip the `draft` → `main` merge workflow. The pre-deploy gate (`npm run predeploy`) and a clean local `npm run build` are sufficient before pushing.
+- Push to a branch → Cloudflare preview deploy
+- Merge to `main` → Cloudflare production deploy (triggered automatically by Git integration)
+
+There is no long-lived `draft` branch. Each change gets its own short-lived branch.
 
 ## Backup and recovery
 
-Data is backed up to GitHub (private repo) and deployed to Cloudflare. Every deploy pushes `draft` to GitHub. If files are lost, check git history first or clone from GitHub.
+Data is backed up to GitHub (private repo) and deployed to Cloudflare. Every push to GitHub (any branch) backs the site up. If files are lost, check git history first or clone from GitHub.
 
 ## Bug filing
 

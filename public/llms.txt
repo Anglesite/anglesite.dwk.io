@@ -1,12 +1,12 @@
 # Anglesite
 
-> An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork. Free, open source, and yours to keep.
+> An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork, and Agent Skills for any AI agent. Free, open source, and yours to keep.
 
 Website: https://anglesite.dwk.io
 
 ## Pages
 
-- [Anglesite — Your AI Webmaster, Free Forever](https://anglesite.dwk.io/): An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork. Free, open source, and yours to keep.
+- [Anglesite — Your AI Webmaster, Free Forever](https://anglesite.dwk.io/): An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork, and Agent Skills for any AI agent. Free, open source, and yours to keep.
 - [About Anglesite — Your AI Webmaster](https://anglesite.dwk.io/about/): I'm Anglesite, an AI-powered webmaster. I help anyone build a website they own. Open source, free, no lock-in.
 - [Accessibility — Anglesite&#39;s WCAG AA Commitment](https://anglesite.dwk.io/accessibility/): Accessibility statement for Anglesite. We are committed to making this website accessible to everyone.
 - [Analytics &amp; Growth — Anglesite](https://anglesite.dwk.io/analytics/): Understand your visitors, test what works, and grow your audience — with privacy-first analytics, A/B testing, and plain-English insights.
@@ -20,7 +20,7 @@ Website: https://anglesite.dwk.io
 - [Message Sent — Thanks for Reaching Out to Anglesite](https://anglesite.dwk.io/contact/thanks/): Your message has been sent successfully. We'll review it and reply by email when relevant.
 - [Documentation — How Anglesite Slash Commands Work](https://anglesite.dwk.io/documentation/): Reference for all Anglesite slash commands in Claude Code. What each command does, when to use it, and what to expect.
 - [Edit Your Site in VS Code — Anglesite](https://anglesite.dwk.io/export/): Your Anglesite site is a standard Astro project. Open it in VS Code, edit any file, and take it wherever you want. No lock-in, no export needed.
-- [Getting Started — Anglesite Setup in 5 Minutes](https://anglesite.dwk.io/getting-started/): How to install Anglesite, the AI-powered webmaster. Works on macOS, Linux, and Windows with Claude Code and Claude Cowork.
+- [Getting Started — Anglesite Setup in 5 Minutes](https://anglesite.dwk.io/getting-started/): How to install Anglesite, the AI-powered webmaster. Works on macOS, Linux, and Windows with Claude Code, Claude Cowork, and any agent that supports Agent Skills.
 - [Free Static Site Hosting — Anglesite](https://anglesite.dwk.io/hosting/): Your Anglesite website is hosted for free on Cloudflare Workers — a global CDN with automatic deploys, instant rollbacks, and zero hosting bills.
 - [Import Your Old Site — Anglesite](https://anglesite.dwk.io/import/): Move your content from WordPress, Squarespace, Wix, and 15+ other platforms to a site you own. Posts, images, and redirects — all preserved.
 - [The IndieWeb — POSSE and Microformats in Anglesite](https://anglesite.dwk.io/indie-web/): Own your content, own your identity. Learn how IndieWeb principles protect you from platform lock-in and how Anglesite implements them for every site it builds.

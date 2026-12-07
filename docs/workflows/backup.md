@@ -18,7 +18,7 @@ Save all site changes to GitHub for safekeeping, or roll back to a previous snap
 ## What it doesn't do
 
 - Does not publish your site (use `/anglesite:deploy` for that)
-- Does not push to `main` — backups go to the `draft` branch only
+- Does not push to `main` — backups go to your working branch, and `main` changes only when a pull request is merged
 - Does not change any files on your site (unless you ask to restore — see below)
 
 ## Backup history

@@ -7,7 +7,7 @@ const jsonLd = {
   name: "Anglesite",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "macOS, Linux, Windows",
-  description: "An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork.",
+  description: "An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork, also available as Open Agent Skills for other AI agents.",
   url: "https://anglesite.dwk.io",
   offers: {
     "@type": "Offer",
@@ -16,12 +16,13 @@ const jsonLd = {
   },
   license: "https://opensource.org/licenses/ISC",
   codeRepository: "https://github.com/Anglesite/anglesite.dwk.io",
+  installUrl: "https://skills.sh/anglesite/agent-skills",
 };
 ---
 
 <BaseLayout
   title="Anglesite — Your AI Webmaster, Free Forever"
-  description="An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork. Free, open source, and yours to keep."
+  description="An AI-powered webmaster that helps anyone build a website they own. A plugin for Claude Code and Claude Cowork, and Agent Skills for any AI agent. Free, open source, and yours to keep."
   jsonLd={jsonLd}
 >
   <section class="hero">
@@ -252,7 +253,7 @@ const jsonLd = {
   <section class="section">
     <div class="cta-inverted">
       <h2>Ready to build?</h2>
-      <p>Install me as a plugin in Claude Code or Claude Cowork and we'll get started. I work on macOS, Linux, and Windows.</p>
+      <p>Install me as a plugin in Claude Code or Claude Cowork, or add my skills to any AI agent from <a href="https://skills.sh/anglesite/agent-skills" style="color: inherit; text-decoration: underline;">skills.sh</a>, and we'll get started. I work on macOS, Linux, and Windows.</p>
       <a href="/getting-started" class="btn btn-inverted" style="margin-top: var(--space-md);">Setup guide</a>
       <p style="margin-top: var(--space-lg);">Already have a site on WordPress, Squarespace, or Wix? I can bring it with you — just run <code>/anglesite:import</code>.</p>
       <p class="credit">Built by a <a href="https://dwk.io" style="color: inherit; text-decoration: underline;">web engineer</a> with 30 years of experience<br />building static websites for Apple, Nest, Google, and more.<br />Powered by Claude.</p>
