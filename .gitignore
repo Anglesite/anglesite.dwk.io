@@ -30,6 +30,7 @@ annotations.json
 
 # audit reports (regenerable)
 seo-report.md
+/reports/
 
 # playwright MCP scratch (screenshots, console logs, page snapshots)
 .playwright-mcp/
