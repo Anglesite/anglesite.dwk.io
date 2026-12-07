@@ -1,7 +1,8 @@
 /**
  * Generate public/llms.txt from the built site, using generateLlmsTxt
  * from scripts/seo.ts. Reads SITE_NAME / SITE_DOMAIN / AGENTIC_CRAWLERS
- * from .site-config and crawls dist/ for page metadata.
+ * from .site-config and crawls the build output (dist/client/ or dist/)
+ * for page metadata.
  *
  * Run via: npx tsx scripts/generate-llms-txt.ts
  */
@@ -9,7 +10,13 @@ import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "
 import { join, relative } from "node:path";
 import { generateLlmsTxt, type AgenticCrawlersPolicy, type PageSeoData } from "./seo.ts";
 
-const DIST = join(process.cwd(), "dist");
+// The @astrojs/cloudflare adapter (Workers Static Assets) writes the static
+// pages to dist/client/, not dist/. Use dist/client/ when it exists so page
+// URLs have no "/client/" prefix and the homepage description is found.
+// Same rule as resolveDistDir() in the Anglesite template's seo-audit.ts.
+const BUILD_DIR = join(process.cwd(), "dist");
+const CLIENT_DIR = join(BUILD_DIR, "client");
+const DIST = existsSync(CLIENT_DIR) ? CLIENT_DIR : BUILD_DIR;
 const OUT = join(process.cwd(), "public", "llms.txt");
 
 function readConfig(): Record<string, string> {
