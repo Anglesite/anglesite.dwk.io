@@ -12,9 +12,10 @@
  * rel="canonical" Link header that points the mirror back at the HTML page.
  *
  * Runs in "postbuild", before generate-llms-txt.ts (which links to the mirrors).
+ * Writes nothing when .site-config has AGENTIC_CRAWLERS=block (see CLAUDE.md).
  * Agent-readability checks: https://a14y.dev
  */
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { load } from "cheerio";
 import { NodeHtmlMarkdown } from "node-html-markdown";
@@ -25,6 +26,14 @@ const DIST = resolveDistDir("dist");
 const SITE = "https://anglesite.dwk.io";
 const DOC_VERSION: string = JSON.parse(readFileSync("package.json", "utf8")).version;
 const BUILD_TIME = new Date().toISOString();
+
+// Mirrors are an agent surface: the owner turns them off with AGENTIC_CRAWLERS=block.
+// The build empties dist/ first, so no old mirrors remain.
+const siteConfig = existsSync(".site-config") ? readFileSync(".site-config", "utf8") : "";
+if (siteConfig.match(/^AGENTIC_CRAWLERS=(.*)$/m)?.[1]?.trim() === "block") {
+  console.log("AGENTIC_CRAWLERS=block → not writing Markdown mirrors or sitemap.md.");
+  process.exit(0);
+}
 
 /** Main pages listed in each mirror's "## Sitemap" section (same as the site nav). */
 const MAIN_PAGES: [string, string][] = [
