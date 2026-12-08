@@ -48,4 +48,15 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
   {turnstileSiteKey && (
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}
+
+  <section>
+    <h2>What happens to your review</h2>
+    <p>Cloudflare Turnstile checks that you are a person and not a bot, with no puzzle for you to solve. Then your name, rating, and review go to the site owner. A person reads each review before it goes on the site. We may show your review, with the name you give, as a testimonial.</p>
+    <p>Honest reviews help most. Tell other people what you made with Anglesite, what went well, and what was hard. You can use a first name only, or a nickname, if you do not want your full name on the site.</p>
+  </section>
+
+  <section>
+    <h2>About this page</h2>
+    <p>This page is a demo of the review form that Anglesite can add to any site. Owners collect reviews on their own site first, and then decide which ones to show. Read about <a href="/contact-forms/">Anglesite forms</a>, or <a href="/getting-started/">get started</a> to build your own site.</p>
+  </section>
 </BaseLayout>

@@ -477,6 +477,13 @@ header nav a.nav-eyebrow {
   color: var(--color-text);
   vertical-align: baseline;
   flex-shrink: 0;
+  /* Stroke icons. Set here so pages with many icons need not repeat the
+     attributes on each <svg> (smaller HTML; a14y html.text-ratio). */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   /* Nudge down so the icon's visual bottom rests on the heading's baseline */
   transform: translateY(0.15em);
 }

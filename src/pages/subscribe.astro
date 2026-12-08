@@ -25,4 +25,15 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
   </form>
 
   <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
+
+  <section>
+    <h2>How the signup works</h2>
+    <p>This page is a demo of the newsletter signup that Anglesite can add to any site. On a site with a newsletter, a small program on Cloudflare's network sends your email address to the owner's newsletter service. The service API key never appears in the site's code. You get a confirmation email first, and nothing is sent until you confirm.</p>
+    <p>Each email is a blog post from the site, sent after the owner approves it. Every email has an unsubscribe link at the bottom, so you can stop at any time with one click.</p>
+  </section>
+
+  <section>
+    <h2>Other ways to follow</h2>
+    <p>Use the <a href="/rss.xml">RSS feed</a> in any feed reader to get new release notes and posts, with no email address needed. Read <a href="/newsletter/">how Anglesite newsletters work</a> to add one to your own site.</p>
+  </section>
 </BaseLayout>

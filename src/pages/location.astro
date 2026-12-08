@@ -19,6 +19,20 @@ const osmEmbedUrl = config.match(/^OSM_EMBED_URL=(.+)$/m)?.[1]?.trim() ?? "";
 >
   <h1>Location & Hours</h1>
 
+  {!address && (
+    <>
+      <section>
+        <h2>About this page</h2>
+        <p>Anglesite is software, so it has no shop or office to visit. This page is a demo of the location and hours page that Anglesite makes for businesses with a place that people visit.</p>
+        <p>You can talk to Anglesite from anywhere: it runs as a plugin for Claude Code and Claude Cowork on macOS, Linux, and Windows, and as Agent Skills for other AI agents. To send a message to the people who make it, use the <a href="/contact/">contact form</a>.</p>
+      </section>
+      <section>
+        <h2>What a business site shows here</h2>
+        <p>On a business site, this page shows the street address, phone number, and opening hours. It also shows a map from OpenStreetMap, which does not track visitors. The owner gives these details once, and Anglesite keeps them the same on every page. Find your kind of business in <a href="/website-types/">website types</a>, or <a href="/getting-started/">get started</a>.</p>
+      </section>
+    </>
+  )}
+
   {address && (
     <section>
       <h2>Address</h2>
