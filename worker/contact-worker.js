@@ -69,6 +69,34 @@ function corsHeaders(origin, siteDomain) {
   };
 }
 
+/**
+ * Where to send a browser after a form post. Only the site's own origins
+ * are trusted; anything else (a preview host, a missing Origin header)
+ * goes to the production site.
+ */
+function siteOrigin(origin, siteDomain) {
+  return isAllowedOrigin(origin, siteDomain) ? origin : `https://${siteDomain}`;
+}
+
+/**
+ * Error reply. A plain HTML form post gets a 303 redirect to a static
+ * error page (/contact/error/<reason>/), so the visitor sees a normal page,
+ * not JSON. A JSON (fetch) caller gets JSON with the HTTP status.
+ * Reasons: invalid, verification, rate-limit, send.
+ */
+function errorResponse({ isForm, origin, env, status, reason, errors }) {
+  if (isForm) {
+    return Response.redirect(
+      `${siteOrigin(origin, env.SITE_DOMAIN)}/contact/error/${reason}/`,
+      303,
+    );
+  }
+  return new Response(JSON.stringify({ errors }), {
+    status,
+    headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
+  });
+}
+
 async function verifyTurnstile(token, secret, ip) {
   try {
     const response = await fetch(
@@ -246,19 +274,19 @@ export default {
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const contentType = request.headers.get("Content-Type") || "";
+    const isForm = contentType.includes("application/x-www-form-urlencoded");
+    const fail = (status, reason, errors) =>
+      errorResponse({ isForm, origin, env, status, reason, errors });
 
     if (isRateLimited(ip)) {
-      return new Response("Too many requests. Please wait a minute.", {
-        status: 429,
-        headers: corsHeaders(origin, env.SITE_DOMAIN),
-      });
+      return fail(429, "rate-limit", ["Too many requests. Please wait a minute."]);
     }
 
-    const contentType = request.headers.get("Content-Type") || "";
     let name, email, message, turnstileToken;
 
     try {
-      if (contentType.includes("application/x-www-form-urlencoded")) {
+      if (isForm) {
         const formData = await request.formData();
         name = formData.get("name");
         email = formData.get("email");
@@ -277,36 +305,18 @@ export default {
         });
       }
     } catch {
-      return new Response(
-        JSON.stringify({ errors: ["Invalid request body."] }),
-        {
-          status: 400,
-          headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-        },
-      );
+      return fail(400, "invalid", ["Invalid request body."]);
     }
 
     // Validate input
     const errors = validateInput(name, email, message);
     if (errors.length > 0) {
-      return new Response(JSON.stringify({ errors }), {
-        status: 400,
-        headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-      });
+      return fail(400, "invalid", errors);
     }
 
     // Verify Turnstile
     if (!turnstileToken) {
-      return new Response(
-        JSON.stringify({ errors: ["Please complete the verification."] }),
-        {
-          status: 400,
-          headers: {
-            ...corsHeaders(origin, env.SITE_DOMAIN),
-            "Content-Type": "application/json",
-          },
-        },
-      );
+      return fail(400, "verification", ["Please complete the verification."]);
     }
 
     const turnstileValid = await verifyTurnstile(
@@ -315,16 +325,7 @@ export default {
       ip,
     );
     if (!turnstileValid) {
-      return new Response(
-        JSON.stringify({ errors: ["Verification failed. Please try again."] }),
-        {
-          status: 403,
-          headers: {
-            ...corsHeaders(origin, env.SITE_DOMAIN),
-            "Content-Type": "application/json",
-          },
-        },
-      );
+      return fail(403, "verification", ["Verification failed. Please try again."]);
     }
 
     // Persist before sending so an email failure doesn't lose the message.
@@ -335,23 +336,12 @@ export default {
     const sent = await sendEmail(env, name, email, message);
 
     if (!sent) {
-      return new Response(
-        JSON.stringify({
-          errors: ["Failed to send message. Please try again later."],
-        }),
-        {
-          status: 500,
-          headers: {
-            ...corsHeaders(origin, env.SITE_DOMAIN),
-            "Content-Type": "application/json",
-          },
-        },
-      );
+      return fail(500, "send", ["Failed to send message. Please try again later."]);
     }
 
     // For form submissions, redirect to thank you page
-    if (contentType.includes("application/x-www-form-urlencoded") && origin) {
-      return Response.redirect(`${origin}/contact/thanks`, 303);
+    if (isForm) {
+      return Response.redirect(`${siteOrigin(origin, env.SITE_DOMAIN)}/contact/thanks/`, 303);
     }
 
     return new Response(JSON.stringify({ ok: true }), {
@@ -362,6 +352,8 @@ export default {
 };
 
 export {
+  errorResponse,
+  siteOrigin,
   buildContactSubmission,
   newSubmissionId,
   timingSafeEqual,
