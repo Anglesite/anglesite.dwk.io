@@ -13,7 +13,7 @@ Website: https://anglesite.dwk.io
 - [Publish Your First Blog Post — Anglesite](https://anglesite.dwk.io/blog-publishing/index.md): A step-by-step walkthrough for publishing your first blog post with Anglesite. From opening the editor to going live.
 - [Hosted on Cloudflare — Anglesite](https://anglesite.dwk.io/cloudflare/index.md): Anglesite websites run on Cloudflare's global network for free — fast, secure, and reliable without any hosting bills.
 - [Contact Forms — Built into Every Anglesite Site](https://anglesite.dwk.io/contact-forms/index.md): Anglesite includes a contact form that works out of the box. No signups, no monthly fees, no data stored on third-party servers.
-- [Contact Anglesite — Get in Touch](https://anglesite.dwk.io/contact/index.md): Send Anglesite a message about a project, partnership, or general feedback. We read every message and reply when relevant.
+- [Contact Anglesite — Get in Touch](https://anglesite.dwk.io/contact/index.md): Send Anglesite a message about a project, partnership, or general feedback. Report bugs and request features on GitHub.
 - [Message Sent — Thanks for Reaching Out to Anglesite](https://anglesite.dwk.io/contact/thanks/index.md): Your message has been sent successfully. We'll review it and reply by email when relevant.
 - [Contract for the Web — How Anglesite Aligns](https://anglesite.dwk.io/contract-for-the-web/index.md): The Contract for the Web is a global plan to keep the web safe, open, and empowering. Here's how Anglesite puts its principles into practice, by default.
 - [Documentation — How Anglesite Slash Commands Work](https://anglesite.dwk.io/documentation/index.md): Reference for all Anglesite slash commands in Claude Code. What each command does, when to use it, and what to expect.

@@ -3,14 +3,21 @@
  *
  * Validates input, verifies Turnstile, rate-limits by IP, persists the
  * submission to Workers KV (the `SUBMISSIONS` binding) so it can be
- * triaged from the Keystatic inbox, and forwards the message via
- * MailChannels. KV persistence is best-effort — if the binding is
- * absent (older deploys) the Worker still emails the owner.
+ * triaged from the Keystatic inbox, and forwards the message with the
+ * Cloudflare Email Service `send_email` binding (EMAIL). KV persistence
+ * is best-effort — if the binding is absent the Worker still emails the
+ * owner.
+ *
+ * Sending to a verified destination address is free on all Workers plans:
+ * https://developers.cloudflare.com/email-service/platform/pricing/
+ * The From address must be on a domain with Email Routing enabled.
  *
  * Environment variables (set via wrangler secret):
  *   TURNSTILE_SECRET_KEY — Turnstile secret key
  *   CONTACT_EMAIL        — Destination email address
+ *   CONTACT_EMAIL must be a verified Email Routing destination address.
  *   SITE_DOMAIN          — The site domain (used as From address domain)
+ *   SITE_NAME            — Optional display name for the From address
  *   INBOX_SECRET         — Optional bearer token guarding GET /inbox
  *
  * KV bindings (set in wrangler.toml):
@@ -98,28 +105,20 @@ function sanitizeName(name) {
 
 async function sendEmail(env, name, email, message) {
   const safeName = sanitizeName(name);
-  const response = await fetch("https://api.mailchannels.net/tx/v1/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      personalizations: [
-        { to: [{ email: env.CONTACT_EMAIL, name: "Site Owner" }] },
-      ],
-      from: {
-        email: `contact@${env.SITE_DOMAIN}`,
-        name: `${safeName} via contact form`,
-      },
-      reply_to: { email, name: safeName },
+  const safeEmail = String(email).replace(/[\r\n\0]/g, "").trim();
+  try {
+    await env.EMAIL.send({
+      from: { email: `contact@${env.SITE_DOMAIN}`, name: `${env.SITE_NAME || env.SITE_DOMAIN} contact form` },
+      to: env.CONTACT_EMAIL,
+      replyTo: safeName ? { email: safeEmail, name: safeName } : safeEmail,
       subject: `Contact form: ${safeName}`,
-      content: [
-        {
-          type: "text/plain",
-          value: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-        },
-      ],
-    }),
-  });
-  return response.ok;
+      text: `Name: ${safeName}\nEmail: ${safeEmail}\n\n${message}`,
+    });
+    return true;
+  } catch (err) {
+    console.error("Email send failed:", err.code, err.message);
+    return false;
+  }
 }
 
 function newSubmissionId() {
@@ -328,7 +327,7 @@ export default {
       );
     }
 
-    // Persist before sending so MailChannels failure doesn't lose the message.
+    // Persist before sending so an email failure doesn't lose the message.
     const submission = buildContactSubmission({ name, email, message, ip });
     await persistSubmission(env, submission);
 

@@ -114,6 +114,17 @@ Content type: Cloudflare sends `text/html` with no charset. The `/` and `/*/` ru
 
 Markdown: `/*.md` sends `Content-Type: text/markdown; charset=utf-8`. The page mirrors (`/index.md` and `/*/index.md`) also send `Link: <page URL>; rel="canonical"`, so search engines index the HTML page, not the mirror.
 
+CSP `form-action` allows `'self'` and the contact Worker origin (`CONTACT_WORKER_URL`). `script-src` and `frame-src` allow `challenges.cloudflare.com` for Turnstile.
+
+## Contact form
+
+The `/contact/` form posts to a separate Worker, `contact-form` (`worker/`), at `https://contact-form.8k9dgysp29.workers.dev`. See `docs/workflows/contact.md`.
+
+- **Email Routing** is on for the `anglesite.dwk.io` subdomain only. It added MX (`route1/2/3.mx.cloudflare.net`) and SPF TXT records on `anglesite.dwk.io`, and a DKIM TXT record at `cf2024-1._domainkey.dwk.io`. The apex `dwk.io` MX and SPF records (iCloud) are unchanged.
+- **Sending** uses the `send_email` binding, from `contact@anglesite.dwk.io` to a verified destination address. This is free on the Workers Free plan ([pricing](https://developers.cloudflare.com/email-service/platform/pricing/)).
+- **Turnstile** widget "Anglesite contact form" (managed mode), hostname `anglesite.dwk.io`. The site key is in `.site-config`. The secret is a Worker secret only.
+- **Deploy** with `npx wrangler deploy --config worker/wrangler.toml`. Without `--config`, Wrangler uses the site's redirected config and redeploys the site Worker.
+
 ## Troubleshooting
 
 - **Deploy fails:** Check the Cloudflare Workers build log in the dashboard. Common: build command error, missing dependency.
