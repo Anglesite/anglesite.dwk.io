@@ -79,6 +79,12 @@ Posts with `draft: true` are excluded from both pages in production builds.
 - `public/favicon.svg` is the main icon. `public/favicon.ico` (16, 32 and 48 px PNGs in one ICO) is for tools and old browsers that ask for `/favicon.ico`. It was rendered from the SVG; if the SVG changes, render it again. `BaseLayout` links both.
 - `/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) comes from `src/pages/.well-known/security.txt.ts`. Each build sets `Expires` to 360 days ahead, so a deploy renews it. Contacts: the first `PII_EMAIL_ALLOW` address in `.site-config` and the `/contact/` page. `public/_headers` gives it `charset=utf-8`.
 
+## Share images (Open Graph)
+
+- `BaseLayout` sets `og:image` in this order: the page's `image` prop, then `public/images/og/<page>.png` if that file exists, then `public/og-image.png` (the site-wide image).
+- `npm run ai-og` makes the per-page images with [satori](https://github.com/vercel/satori) (`scripts/satori-og.ts`, `scripts/og-templates.ts`). It finds a page only when its title is a plain string, so pages with a computed title (website types, form error pages) use the site-wide image. Run it again when you change a page title, then commit `public/images/og/`.
+- `npm run ai-images` makes `public/og-image.png` and `public/apple-touch-icon.png`.
+
 ## Output
 
 `static` mode in Astro config. All pages pre-rendered at build time. Keystatic integration runs server-side in dev mode only.
