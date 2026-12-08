@@ -32,16 +32,21 @@ export interface RenderOgOptions {
 }
 
 /** Font data — loaded once from @fontsource/inter, cached in memory. */
-let fontCache: Buffer | undefined;
+const fontCache = new Map<number, Buffer>();
 
-/** Load Inter latin-400 woff2 from the @fontsource/inter npm package. */
-export function loadFont(): Buffer {
-  if (fontCache) return fontCache;
+/**
+ * Load an Inter latin woff2 file from the @fontsource/inter npm package.
+ * Weight 400 is the site name; weight 700 is the title.
+ */
+export function loadFont(weight: 400 | 700 = 400): Buffer {
+  const cached = fontCache.get(weight);
+  if (cached) return cached;
   const fontPath = _require.resolve(
-    "@fontsource/inter/files/inter-latin-400-normal.woff2",
+    `@fontsource/inter/files/inter-latin-${weight}-normal.woff2`,
   );
-  fontCache = readFileSync(fontPath);
-  return fontCache;
+  const data = readFileSync(fontPath);
+  fontCache.set(weight, data);
+  return data;
 }
 
 /**
@@ -56,19 +61,17 @@ export async function renderOgImage(options: RenderOgOptions): Promise<Buffer> {
       ? textLogoTemplate(title, siteName, colors, logoSvg ?? "")
       : textOnlyTemplate(title, siteName, colors);
 
-  // Render to SVG via Satori
-  const font = fontData ?? loadFont();
+  // Render to SVG via Satori. A fontData override is used for every weight.
+  const fonts = ([400, 700] as const).map((weight) => ({
+    name: "Inter",
+    data: fontData ?? loadFont(weight),
+    weight,
+    style: "normal" as const,
+  }));
   const svg = await satori(element as never, {
     width: OG_WIDTH,
     height: OG_HEIGHT,
-    fonts: [
-      {
-        name: "Inter",
-        data: font,
-        weight: 400,
-        style: "normal" as const,
-      },
-    ],
+    fonts,
   });
 
   // Rasterize SVG → PNG via resvg

@@ -44,6 +44,7 @@ export function textOnlyTemplate(
         justifyContent: "center",
         alignItems: "center",
         padding: 80,
+        boxSizing: "border-box",
       },
       children: [
         {
@@ -158,6 +159,7 @@ export function textLogoTemplate(
         justifyContent: "center",
         alignItems: "center",
         padding: 80,
+        boxSizing: "border-box",
         position: "relative",
       },
       children,
