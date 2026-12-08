@@ -62,8 +62,13 @@ const pageJsonLd: Record<string, unknown> = jsonLd ?? {
 // (same source as the sitemap lastmod). Added to the page's main entity
 // unless the page already sets it.
 const dateModified = lastModified(Astro.url.pathname);
-// Markdown mirror written by scripts/generate-markdown-mirrors.ts (indexed pages only).
-const markdownMirror = !noindex && Astro.url.pathname.endsWith("/") ? `${Astro.url.pathname}index.md` : undefined;
+// Markdown mirror written by scripts/generate-markdown-mirrors.ts (indexed pages only,
+// and none when AGENTIC_CRAWLERS=block).
+const agenticCrawlers = configContent.match(/^AGENTIC_CRAWLERS=(.*)$/m)?.[1]?.trim() ?? "allow";
+const markdownMirror =
+  !noindex && agenticCrawlers !== "block" && Astro.url.pathname.endsWith("/")
+    ? `${Astro.url.pathname}index.md`
+    : undefined;
 
 // BreadcrumbList from the URL path: Home › Section › Page.
 // The last item uses the page title without a " — subtitle" or " | site" tail.
