@@ -8,38 +8,70 @@ const config = existsSync(configPath) ? readFileSync(configPath, "utf-8") : "";
 const workerUrl = config.match(/^CONTACT_WORKER_URL=(.+)$/m)?.[1]?.trim() ?? "";
 const turnstileSiteKey = config.match(/^TURNSTILE_SITE_KEY=(.+)$/m)?.[1]?.trim() ?? "";
 const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
+const issuesUrl = "https://github.com/Anglesite/anglesite-skills/issues";
 ---
 
 <BaseLayout
   title={`Contact ${siteName} — Get in Touch`}
-  description={`Send ${siteName} a message about a project, partnership, or general feedback. We read every message and reply when relevant.`}
+  description={`Send ${siteName} a message about a project, partnership, or general feedback. Report bugs and request features on GitHub.`}
 >
   <h1>Contact</h1>
-  <p>Send us a message and we'll get back to you.</p>
+  <p>
+    Have a question about {siteName}, an idea for a partnership, or feedback
+    about this website? Send a message with the form below. A person reads
+    every message, and we reply by email when a reply is useful.
+  </p>
 
-  <form method="POST" action={workerUrl} class="contact-form">
-    <div class="form-field">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" required autocomplete="name" />
-    </div>
+  <h2>Before you write</h2>
+  <p>Some questions have a faster answer somewhere else:</p>
+  <ul>
+    <li>
+      <strong>Bug reports and feature requests</strong> go to
+      <a href={issuesUrl}>GitHub issues</a>. There, other {siteName} users can
+      see the problem, add details, and follow the fix.
+    </li>
+    <li>
+      <strong>How-to questions</strong> often have an answer in the
+      <a href="/documentation/">documentation</a> or the <a href="/glossary/">glossary</a>.
+    </li>
+    <li>
+      <strong>New to {siteName}?</strong> The
+      <a href="/getting-started/">getting started guide</a> shows how to install
+      the plugin and make your first site.
+    </li>
+  </ul>
 
-    <div class="form-field">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required autocomplete="email" />
-    </div>
+  <h2>Send a message</h2>
+  {workerUrl ? (
+    <form method="POST" action={workerUrl} class="contact-form">
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required autocomplete="name" />
+      </div>
 
-    <div class="form-field">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="6" required></textarea>
-    </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email" />
+      </div>
 
-    <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+      <div class="form-field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required maxlength="5000"></textarea>
+      </div>
 
-    <button type="submit">Send message</button>
-  </form>
+      {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
 
-  {turnstileSiteKey && (
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <button type="submit">Send message</button>
+    </form>
+  ) : (
+    <p>
+      The contact form is not available at the moment. Please use
+      <a href={issuesUrl}>GitHub issues</a> instead.
+    </p>
+  )}
+
+  {workerUrl && turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}
 
   <section>

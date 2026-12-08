@@ -51,7 +51,7 @@ The templates ship as JSON in the Anglesite plugin (`skills/forms/templates/`); 
 2. For lead-capture forms with hidden UTM fields, a small inline script copies `URLSearchParams` into the matching hidden inputs.
 3. Visitor completes Turnstile (managed mode usually solves silently).
 4. Submission POSTs to `FORMS_WORKER_URL/<slug>`.
-5. Worker re-runs validation, verifies Turnstile, applies the per-form per-IP rate limit (default 60s), and forwards via MailChannels to the form's `destinationEmail`.
+5. Worker re-runs validation, verifies Turnstile, applies the per-form per-IP rate limit (default 60s), and forwards with the Cloudflare `send_email` binding to the form's `destinationEmail` (see `docs/workflows/contact.md`).
 6. Visitor lands on `redirectUrl` if set, otherwise `/forms/<slug>/thanks` showing `successMessage`.
 
 No data is stored unless and until the inbox feature ships (#194).

@@ -20,17 +20,28 @@ These values are saved to `.site-config` during setup:
 
 | Key | Purpose |
 |---|---|
-| `CONTACT_EMAIL` | Where form submissions are sent |
 | `TURNSTILE_SITE_KEY` | Turnstile widget public key |
-| `CONTACT_WORKER_URL` | Deployed Worker endpoint URL |
+| `CONTACT_WORKER_URL` | Deployed Worker endpoint URL (also add it to `form-action` in `public/_headers`) |
 
-Secrets stored in Cloudflare (not in code):
+Plain variables in `worker/wrangler.toml` (`[vars]`):
+
+| Variable | Purpose |
+|---|---|
+| `SITE_DOMAIN` | From address domain and allowed CORS origin |
+| `SITE_NAME` | Display name on the From address |
+
+Secrets stored in Cloudflare (not in code). Set with `npx wrangler secret put <NAME> --config worker/wrangler.toml`:
 
 | Secret | Purpose |
 |---|---|
 | `TURNSTILE_SECRET_KEY` | Server-side Turnstile verification |
-| `CONTACT_EMAIL` | Destination email (Worker env) |
-| `SITE_DOMAIN` | Used as From address domain |
+| `CONTACT_EMAIL` | Destination email. Must be a verified [Email Routing destination address](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses) |
+
+Deploy the Worker with an explicit config path. Without `--config`, Wrangler picks up the site's own redirected config and deploys the site Worker instead:
+
+```bash
+npx wrangler deploy --config worker/wrangler.toml
+```
 
 ## How it works
 
@@ -38,10 +49,16 @@ Secrets stored in Cloudflare (not in code):
 2. Turnstile verifies the visitor is human (no interaction needed most of the time)
 3. Form submits to the Cloudflare Worker
 4. Worker validates input, verifies Turnstile token, checks rate limit
-5. Worker sends email via MailChannels (free for Cloudflare Workers)
+5. Worker sends the email with the Cloudflare Email Service [`send_email` binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/). From is `contact@SITE_DOMAIN`; Reply-To is the visitor
 6. Visitor is redirected to `/contact/thanks`
 
-No data is stored — messages are forwarded and discarded.
+No data is stored unless the optional `SUBMISSIONS` KV binding is set — messages are forwarded and discarded.
+
+### Email sending requirements
+
+- [Email Routing](https://developers.cloudflare.com/email-service/get-started/route-emails/) must be on for the From domain. It adds MX, SPF and DKIM records for that domain. To keep existing mail (for example iCloud on the apex domain), turn it on for the site's subdomain only.
+- Sending to a [verified destination address](https://developers.cloudflare.com/email-service/platform/pricing/) is free on all Workers plans. Sending to other addresses needs Workers Paid.
+- MailChannels no longer gives free sending to Workers (ended 2024-08-31). Do not use it.
 
 ## Customization
 
