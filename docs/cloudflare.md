@@ -126,6 +126,7 @@ The `/contact/` form posts to a separate Worker, `contact-form` (`worker/`), at 
 - **Email Routing** is on for the `anglesite.dwk.io` subdomain only. It added MX (`route1/2/3.mx.cloudflare.net`) and SPF TXT records on `anglesite.dwk.io`, and a DKIM TXT record at `cf2024-1._domainkey.dwk.io`. The apex `dwk.io` MX and SPF records (iCloud) are unchanged.
 - **Sending** uses the `send_email` binding, from `contact@anglesite.dwk.io` to a verified destination address. This is free on the Workers Free plan ([pricing](https://developers.cloudflare.com/email-service/platform/pricing/)).
 - **Turnstile** widget "Anglesite contact form" (managed mode), hostname `anglesite.dwk.io`. The site key is in `.site-config`. The secret is a Worker secret only.
+- **Rate limit** uses the Workers Rate Limiting binding `RATE_LIMITER`, namespace id `2001`: 3 posts a minute from one IP address, approximate and counted per location. Namespace ids are shared across the account, so do not reuse `2001` (the `dwk` Worker uses `1`).
 - **Deploy** with `npx wrangler deploy --config worker/wrangler.toml`. Without `--config`, Wrangler uses the site's redirected config and redeploys the site Worker.
 
 ## Troubleshooting
