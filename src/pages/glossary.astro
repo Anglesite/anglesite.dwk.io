@@ -215,6 +215,13 @@ const terms: Term[] = [
   },
 ];
 
+// One section per first letter, so readers and agents can jump by letter.
+const groups = new Map<string, Term[]>();
+for (const t of terms) {
+  const letter = t.name[0].toUpperCase();
+  groups.set(letter, [...(groups.get(letter) ?? []), t]);
+}
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -248,26 +255,53 @@ const jsonLd = {
   <h1>Glossary</h1>
   <p>These are the web terms I use on this site, in plain English. Each one links to a page with more detail.</p>
 
-  <dl class="glossary">
-    {
-      terms.map((t) => (
-        <div id={t.id}>
-          <dt>{t.name}</dt>
-          <dd>
-            <p>{t.definition}</p>
-            {t.more && (
-              <p>
-                <a href={t.more.href}>{t.more.label}</a>
-              </p>
-            )}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
+  <nav aria-label="Glossary letters">
+    <ul class="glossary-letters">
+      {[...groups.keys()].map((letter) => (
+        <li><a href={`#letter-${letter.toLowerCase()}`}>{letter}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  {
+    [...groups].map(([letter, list]) => (
+      <section aria-labelledby={`letter-${letter.toLowerCase()}`}>
+        <h2 id={`letter-${letter.toLowerCase()}`}>{letter}</h2>
+        <dl class="glossary">
+          {list.map((t) => (
+            <div id={t.id}>
+              <dt>{t.name}</dt>
+              <dd>
+                <p>{t.definition}</p>
+                {t.more && (
+                  <p>
+                    <a href={t.more.href}>{t.more.label}</a>
+                  </p>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
 </BaseLayout>
 
 <style>
+  .glossary-letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding: 0;
+    list-style: none;
+  }
+  .glossary-letters a {
+    display: inline-block;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: var(--space-xs);
+    text-align: center;
+  }
   .glossary > div {
     padding-block: var(--space-md);
     border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);

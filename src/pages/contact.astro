@@ -41,4 +41,16 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
   {turnstileSiteKey && (
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}
+
+  <section>
+    <h2>What happens to your message</h2>
+    <p>Your message goes to a small program on Cloudflare's network. Cloudflare Turnstile checks that you are a person and not a bot, with no puzzle for you to solve. Then the program sends your name, email address, and message to the site owner by email. Nothing is saved in a database, and we never add you to a mailing list.</p>
+    <p>We reply from a normal email address, to the address you give. The <a href="/privacy/">privacy policy</a> has the full details.</p>
+    <p>You can write about a project, a partnership, a bug, or an idea for a new feature. For bugs in the Anglesite plugin, an issue on <a href="https://github.com/Anglesite/anglesite-skills/issues">GitHub</a> is often faster, because other users can see it and help too.</p>
+  </section>
+
+  <section>
+    <h2>Want a form like this?</h2>
+    <p>Every Anglesite site can have this same contact form: spam protection, delivery to your inbox, and no monthly fees. Read <a href="/contact-forms/">how Anglesite contact forms work</a>, or <a href="/getting-started/">get started</a> to build your own site.</p>
+  </section>
 </BaseLayout>
