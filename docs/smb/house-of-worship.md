@@ -49,6 +49,7 @@ Weekly devotionals or reflections, event announcements, sermon summaries or foll
 ## Key dates
 
 Varies by faith tradition. Major observances the agent should surface:
+
 - **Christian**: Advent/Christmas, Lent/Easter, Pentecost
 - **Jewish**: Rosh Hashanah, Yom Kippur, Hanukkah, Passover, Sukkot
 - **Muslim**: Ramadan, Eid al-Fitr, Eid al-Adha
@@ -61,6 +62,7 @@ Post service times, special programming, and community events well in advance.
 ## Structured data
 
 Use `Church` (or `Mosque`, `Synagogue`, `HinduTemple`, `BuddhistTemple`) with:
+
 - name, address, phone
 - `openingHours` for service times
 - `event` for special services

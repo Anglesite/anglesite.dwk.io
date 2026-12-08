@@ -56,6 +56,7 @@ Garment care tips, stain removal guides, "what those laundry symbols mean," seas
 ## Structured data
 
 Use `DryCleaningOrLaundry` (schema.org) with:
+
 - name, address, phone, hours
 - `areaServed` for pickup/delivery zone
 

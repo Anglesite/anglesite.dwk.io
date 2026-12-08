@@ -55,6 +55,7 @@ New products, restocks, sale announcements, how-to guides for products, customer
 ## Structured data
 
 Use `Store` (or `ClothingStore`, `BookStore`, `HobbyShop`, etc.) with:
+
 - name, address, phone, `openingHoursSpecification`
 - `priceRange`
 - `paymentAccepted`

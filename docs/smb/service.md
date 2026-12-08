@@ -55,6 +55,7 @@ Tips related to the service, client success stories, process explanations, avail
 ## Structured data
 
 Use `ProfessionalService` (or `ConsultingService`, `FinancialService`) with:
+
 - name, address (if applicable), phone, `openingHoursSpecification`
 - `areaServed`
 - `knowsAbout` (specialties)

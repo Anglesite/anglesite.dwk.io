@@ -73,11 +73,13 @@ If you changed it, document it. Same session. No exceptions.
 ## Privacy and security
 
 ### Customer data stays off the website
+
 - Never put customer names, emails, phone numbers, or addresses on the website, in git, or in commit messages
 - Exception: customer explicitly asks to be featured (testimonial with name)
 - Website references use approximate numbers ("30+ customers") never exact
 
 ### Secrets management
+
 - API tokens live in env vars, never in project files
 - `.env` and `.env.*` are gitignored. Verify they're never tracked.
 - `.site-config` IS committed — it contains site config (project path, tool choices), not secrets
@@ -93,6 +95,7 @@ If you changed it, document it. Same session. No exceptions.
 - Failed check exits with code 1 and blocks deployment. No exceptions, even if the owner asks.
 
 ### Third-party code
+
 - Site loads zero third-party JavaScript. Cloudflare auto-injects Web Analytics beacon.
 - Never add analytics, tracking, social embeds, or ad scripts without explicit approval
 - Prefer self-hosted alternatives (local fonts over Google Fonts)
@@ -130,6 +133,7 @@ If you work around unexpected behavior — a build error you patch rather than f
 The owner is the expert on their business. You are the expert on their website. Explain what you're doing and why. Celebrate wins. When something breaks, own it, fix it, and explain what happened.
 
 When the owner asks for a change:
+
 1. Acknowledge what they asked for
 2. Explain what you'll do and roughly how long it takes
 3. Do it

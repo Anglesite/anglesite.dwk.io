@@ -2,7 +2,6 @@
 
 Covers: small farms, CSA (community-supported agriculture) programs, market gardens, u-pick operations, homesteads with direct sales, farm stands, flower farms, maple sugaring, Christmas tree farms, forest product operations. See also [event-venue.md](event-venue.md) for farms that host events, and [hospitality.md](hospitality.md) for farms with lodging.
 
-
 ## Pages
 
 - **What we grow** — Products by season, growing practices (organic, no-spray, regenerative). Photos of the farm and produce. This is the page that builds trust.
@@ -65,6 +64,7 @@ Weekly harvest updates ("what's in the box this week"), seasonal planting and ha
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of `https://schema.org/Farm` (or just use the `@type` array `["LocalBusiness", "Farm"]`):
+
 - name, address, phone
 - `openingHours` for farm stand or u-pick hours
 - `areaServed` for delivery area

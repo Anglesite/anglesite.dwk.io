@@ -74,6 +74,7 @@ Trip reports with photos (the best marketing a guide can do), catch reports (fis
 ## Structured data
 
 Use `TouristAttraction` or `Service` with `provider`:
+
 - `name`, `description`, `url`, `image`
 - `provider` — `Person` (solo guide) or `Organization` (tour company)
 - `areaServed` — where tours operate
@@ -81,6 +82,7 @@ Use `TouristAttraction` or `Service` with `provider`:
 - `availableChannel` — booking URL
 
 For individual trips, use `Event` or `TouristTrip`:
+
 - `name`, `description`, `startDate`, `duration`
 - `location` — meeting point
 - `organizer` — guide or company

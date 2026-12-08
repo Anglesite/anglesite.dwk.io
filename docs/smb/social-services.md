@@ -57,6 +57,7 @@ Impact stories (anonymized or with explicit consent — never pressure clients),
 ## Structured data
 
 Use `NGO` with:
+
 - name, address (office, not shelter location), phone
 - `nonprofitStatus` — "Nonprofit501c3"
 - `knowsAbout` for service areas

@@ -54,6 +54,7 @@ New inventory spotlights, vehicle comparison guides, financing tips, "what to lo
 ## Structured data
 
 Use `AutoDealer` (schema.org) with:
+
 - name, address, phone, hours
 - `hasOfferCatalog` for inventory categories
 

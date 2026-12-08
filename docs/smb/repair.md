@@ -60,6 +60,7 @@ Repair tips and maintenance guides ("how to extend your phone battery life," "wh
 ## Structured data
 
 Use `LocalBusiness` with a more specific type if available (`AutoRepair`, `AutoBodyShop`, `ElectronicsRepair` — note: not all repair types have schema.org subtypes):
+
 - name, address, phone, hours
 - `areaServed` if mobile/on-site
 - `hasOfferCatalog` for service categories

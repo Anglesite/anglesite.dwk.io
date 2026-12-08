@@ -62,6 +62,7 @@ Daily/weekly location announcements, menu specials, behind-the-scenes of truck l
 ## Structured data
 
 Use `FoodEstablishment` with:
+
 - name, phone, `areaServed` (instead of a fixed address)
 - `servesCuisine`
 - `priceRange`

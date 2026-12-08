@@ -5,6 +5,7 @@
 ## When to recommend
 
 Recommend Mailchimp only if:
+
 - The owner already uses it and is comfortable
 - The mailing list has 100–500 subscribers (beyond Buttondown's free tier but within Mailchimp's)
 - The owner needs advanced features (audience segmentation, automation, A/B testing)

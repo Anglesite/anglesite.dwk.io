@@ -83,12 +83,14 @@ Behind-the-scenes of video production (filming setup, editing process, gear), "h
 ## Structured data
 
 Use `Person` with:
+
 - `name`, `url`, `image`
 - `sameAs` — all platform URLs (YouTube, Twitch, TikTok, Instagram, Twitter)
 - `jobTitle` — "Video Creator," "YouTuber," "Filmmaker," etc.
 - `knowsAbout` — topics/niches
 
 For individual videos, use `VideoObject`:
+
 - `name`, `description`, `datePublished`, `duration`
 - `thumbnailUrl` — video thumbnail
 - `embedUrl` — YouTube or other embed URL

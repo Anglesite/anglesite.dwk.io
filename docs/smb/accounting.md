@@ -58,6 +58,7 @@ Tax deadline reminders, "documents you need for your tax appointment" checklists
 ## Structured data
 
 Use `AccountingService` (schema.org) with:
+
 - name, address, phone, hours
 - `hasOfferCatalog` for service categories
 

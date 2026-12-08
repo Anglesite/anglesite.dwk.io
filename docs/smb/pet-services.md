@@ -56,6 +56,7 @@ Pet of the month/week, grooming tips by breed, training tips for common behavior
 ## Structured data
 
 Use `LocalBusiness` with:
+
 - name, address, phone, hours
 - `description` mentioning services offered
 

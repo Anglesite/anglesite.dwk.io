@@ -56,6 +56,7 @@ Answers to common client questions, explainers on legal topics (written for non-
 ## Structured data
 
 Use `LegalService` (or `Attorney`, `Notary`) with:
+
 - name, address, phone, `openingHoursSpecification`
 - `areaServed`
 - `knowsAbout` (practice areas)

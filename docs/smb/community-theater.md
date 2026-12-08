@@ -50,6 +50,7 @@ Show announcements with teaser images, director's notes or dramaturg essays, cas
 ## Structured data
 
 Use `PerformingArtsTheater` or `MusicGroup` or `DanceGroup` with:
+
 - name, address, phone
 - `event` for shows and performances with dates, times, ticketing URLs
 

@@ -56,6 +56,7 @@ Packing and organization tips, "what size storage unit do I need?" guides, movin
 ## Structured data
 
 Use `SelfStorage` (schema.org) with:
+
 - name, address, phone, hours
 - `hasOfferCatalog` for unit sizes and pricing
 

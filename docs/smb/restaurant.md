@@ -62,6 +62,7 @@ No single industry awareness day dominates — restaurant hooks are spread throu
 ## Structured data
 
 Use `Restaurant` (or `CafeOrCoffeeShop`, `Bakery`, `BarOrPub`, `FastFoodRestaurant`) with:
+
 - name, address, phone, `openingHoursSpecification`
 - `servesCuisine`
 - `priceRange`

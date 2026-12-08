@@ -62,6 +62,7 @@ Rate change announcements, financial literacy tips (budgeting, credit building, 
 ## Structured data
 
 Use `CreditUnion` with:
+
 - name, address, phone, hours
 - `areaServed` for field of membership geography
 - `memberOf` — link to shared branching network if applicable

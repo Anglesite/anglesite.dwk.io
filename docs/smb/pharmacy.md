@@ -65,6 +65,7 @@ Flu season vaccine reminders, medication safety tips ("how to store medications 
 ## Structured data
 
 Use `Pharmacy` (a schema.org type):
+
 - `name`, `address`, `telephone`, `faxNumber`
 - `openingHours` — include holiday hours
 - `isAcceptingNewPatients` — if applicable

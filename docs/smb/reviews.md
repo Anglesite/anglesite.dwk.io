@@ -9,6 +9,7 @@ For photo and testimonial consent requirements, see `docs/smb/legal-checklist.md
 Reviews are the #1 trust signal for local businesses. Most customers read reviews before calling, visiting, or booking. A business with 20 genuine reviews and a 4.3-star average will get more customers than one with no reviews and a better website.
 
 The website's role is twofold:
+
 1. **Display social proof** — Testimonials, review excerpts, and links to review profiles on the website itself
 2. **Make reviewing easy** — Help customers find where to leave reviews
 
@@ -61,14 +62,16 @@ The best time to ask for a review is right after a positive experience:
 ### Google review link
 
 The direct link to leave a Google review is:
-```
+
+```text
 https://search.google.com/local/writereview?placeid=PLACE_ID
 ```
 
-Find the Place ID at: https://developers.google.com/maps/documentation/places/web-service/place-id
+Find the Place ID at: <https://developers.google.com/maps/documentation/places/web-service/place-id>
 
 During `/anglesite:start`, if the owner has a Google Business Profile, find their Place ID and create a direct review link. Save it in `.site-config`:
-```
+
+```text
 GOOGLE_REVIEW_URL=https://search.google.com/local/writereview?placeid=ChIJ...
 ```
 
@@ -94,6 +97,7 @@ Respond to every positive review. Keep it short, genuine, and specific:
 Negative reviews are inevitable and not catastrophic. A business with only 5-star reviews looks suspicious. How the owner responds matters more than the review itself.
 
 **Do:**
+
 - Respond promptly (within a few days)
 - Be professional and empathetic
 - Acknowledge the problem, even if you disagree
@@ -101,6 +105,7 @@ Negative reviews are inevitable and not catastrophic. A business with only 5-sta
 - Fix the underlying problem if there is one
 
 **Don't:**
+
 - Argue publicly
 - Get defensive or sarcastic
 - Accuse the reviewer of lying
@@ -127,12 +132,14 @@ Don't respond to obviously fake reviews with anger. A calm, factual response ("W
 During `/anglesite:design-interview`, ask: "Do you have positive reviews or customer testimonials you'd like to show on the website?"
 
 Display options:
+
 - **Home page** — 2–3 short, strong quotes with attribution. Builds trust immediately.
 - **Dedicated testimonials page** — If the business has many testimonials (photography, trades, services).
 - **Service-specific** — A testimonial about plumbing on the plumbing page, about electrical on the electrical page.
 
 **Format:**
-```
+
+```text
 "[Quote — keep it brief, one or two sentences, in the customer's own words.]"
 — [Name], [City/Context if relevant]
 ```

@@ -66,6 +66,7 @@ Before-and-after detailing photos (the best content for this business), seasonal
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of `AutoWash`:
+
 - `name`, `address`, `telephone`
 - `openingHours`
 - `priceRange`
@@ -73,6 +74,7 @@ Use `LocalBusiness` with `additionalType` of `AutoWash`:
 - `paymentAccepted`
 
 For membership plans, use `Service` with `offers`:
+
 - `name`, `description`, `price`, `billingPeriod` (monthly)
 
 ## Data tracking

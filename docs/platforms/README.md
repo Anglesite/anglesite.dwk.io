@@ -24,6 +24,7 @@ Each SMB file recommends tools specific to that business type. These files cover
 ### Don't overload the owner
 
 Most businesses need 2–3 platforms at most:
+
 1. A payment/POS tool (Square)
 2. A map listing (Google Business Profile)
 3. One more based on their specific needs (booking, newsletter, reviews)
@@ -33,6 +34,7 @@ Don't recommend 6 platforms during `/anglesite:start`. Start with the essentials
 ### Link, don't embed
 
 Every platform offers embeddable widgets. Resist the temptation. Embedded third-party JavaScript:
+
 - Slows the page
 - Adds tracking (privacy cost)
 - Breaks the CSP (security cost)

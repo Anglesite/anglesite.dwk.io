@@ -19,5 +19,6 @@
 ## Yelp's review filter
 
 Yelp filters reviews aggressively. Legitimate reviews get hidden. This frustrates business owners. Explain:
+
 - "Yelp has an automated filter that hides some reviews. It's not personal — it affects all businesses. You can't control it. Focus on getting a steady stream of reviews over time."
 - Filtered reviews still exist and can be seen by clicking "other reviews that are not currently recommended." They don't affect the star rating.

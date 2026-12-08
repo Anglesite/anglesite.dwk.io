@@ -59,6 +59,7 @@ Grief resources, "what to do when someone dies" guides, pre-planning benefits, v
 ## Structured data
 
 Use `FuneralHome` (schema.org) with:
+
 - name, address, phone, hours
 - `openingHoursSpecification` — note 24/7 availability if applicable
 
