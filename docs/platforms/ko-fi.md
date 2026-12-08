@@ -21,6 +21,7 @@ Recommend Ko-fi when the creator wants a simple, low-friction way for supporters
 ## Alternative: Patreon
 
 Recommend Patreon instead of Ko-fi when:
+
 - The creator has a substantial audience ready to pay monthly
 - The creator offers exclusive content tiers (bonus episodes, early access, behind-the-scenes)
 - The creator's audience already expects Patreon (it's more widely recognized)

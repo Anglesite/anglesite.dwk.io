@@ -62,6 +62,7 @@ Project spotlights with photos (with client permission), material comparisons (v
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of `ProfessionalService`:
+
 - `name`, `address`, `telephone`
 - `openingHours`
 - `areaServed` — delivery/installation area

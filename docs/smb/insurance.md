@@ -58,6 +58,7 @@ Seasonal risk tips (winter driving, hurricane prep, wildfire defense), "do I nee
 ## Structured data
 
 Use `InsuranceAgency` (schema.org) with:
+
 - name, address, phone, hours
 - `areaServed` for service area
 

@@ -17,6 +17,7 @@ Covers: small towns, villages, boroughs, counties, townships, special districts 
 - **Permits / forms** — Building permits, business licenses, zoning applications, utility signup. Link to or embed forms.
 
 For special districts, focus on the district's specific function:
+
 - **Water/sewer district:** rates, service area, water quality reports, outage notifications, connection applications
 - **Fire district:** station locations, fire prevention info, burn permits, board meetings
 - **Library district:** catalog, hours/locations, programs, card registration, meeting rooms
@@ -66,6 +67,7 @@ Meeting summaries in plain language (not just posting raw minutes), road and inf
 ## Structured data
 
 Use `GovernmentOrganization` with:
+
 - name, address, phone
 - `department` for sub-offices
 - `areaServed` for jurisdiction

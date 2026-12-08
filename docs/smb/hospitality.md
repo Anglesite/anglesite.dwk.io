@@ -57,6 +57,7 @@ Seasonal guide to the area ("fall foliage," "summer activities"), local restaura
 ## Structured data
 
 Use `LodgingBusiness` (or `BedAndBreakfast`, `Hotel`, `Hostel`) with:
+
 - name, address, phone, hours (check-in/out)
 - `priceRange`
 - `amenityFeature` for key amenities

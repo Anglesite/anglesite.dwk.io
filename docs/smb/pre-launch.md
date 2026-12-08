@@ -7,6 +7,7 @@ Not every owner who runs `/anglesite:start` has a fully established business. So
 Listen for clues during Step 1 of `/anglesite:start`:
 
 **Not yet started:**
+
 - "I'm still figuring out the name"
 - "I haven't officially started yet"
 - "I'm thinking about starting a..."
@@ -14,6 +15,7 @@ Listen for clues during Step 1 of `/anglesite:start`:
 - No business phone, no address, no hours
 
 **Started but not ready for a full site:**
+
 - "I have the LLC but I'm not open yet"
 - "I'm still setting up the space"
 - "I have some customers but it's mostly word of mouth"
@@ -127,6 +129,7 @@ Land is an asset, but the business depends on the land, the location, the zoning
 ## Revisiting later
 
 Once the business is up and running, the owner can:
+
 - Run `/anglesite:design-interview` to add pages for new services or products
 - Run `/anglesite:deploy` to put the site on the internet
 - Add address, phone, and hours to `.site-config` when they're ready

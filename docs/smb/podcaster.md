@@ -91,12 +91,14 @@ Episode teasers and clips (30–60 second audio or video snippets for social), b
 ## Structured data
 
 Use `PodcastSeries` for the show:
+
 - `name`, `description`, `url`, `image`
 - `author` — `Person` or `Organization`
 - `webFeed` — RSS feed URL
 - `genre` or `about` — show topic/category
 
 Use `PodcastEpisode` for each episode:
+
 - `name`, `datePublished`, `description`, `duration`
 - `url` — episode page on the website
 - `associatedMedia` — `AudioObject` with `contentUrl` pointing to the audio file

@@ -54,6 +54,7 @@ Weekly or monthly class schedule highlights, new class announcements, instructor
 ## Structured data
 
 Use `SportsActivityLocation` or `ExerciseGym` with:
+
 - name, address, phone, hours
 - `event` for regular classes (optional, can be complex)
 

@@ -5,6 +5,7 @@
 ## When to recommend
 
 Cal.com is the scheduling tool for businesses that book time with customers. Recommend it when:
+
 - The owner takes appointments or consultations
 - Customers need to pick a time slot
 - The business doesn't already have scheduling built into their industry platform (salon software, healthcare EHR, etc.)

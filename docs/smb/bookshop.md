@@ -57,6 +57,7 @@ Staff picks with personal reviews, monthly reading lists by theme or mood, event
 ## Structured data
 
 Use `BookStore` with:
+
 - name, address, phone, hours
 - `event` for upcoming author events (optional)
 

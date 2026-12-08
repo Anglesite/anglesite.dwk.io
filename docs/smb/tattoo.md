@@ -57,6 +57,7 @@ Healed tattoo spotlights, style explainers ("what is American Traditional?"), af
 ## Structured data
 
 Use `TattooParlor` (schema.org) with:
+
 - name, address, phone, hours
 - `employee` for individual artists
 

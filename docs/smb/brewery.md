@@ -64,6 +64,7 @@ New release announcements, brewing/winemaking process stories, ingredient spotli
 ## Structured data
 
 Use `Brewery`, `Winery`, or `LocalBusiness` with:
+
 - name, address, phone, hours
 - `servesCuisine` if brewpub
 - `hasMenu` for beer/wine list

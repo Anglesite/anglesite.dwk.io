@@ -62,6 +62,7 @@ Seasonal activity guides, local trail and fishing reports, campground improvemen
 ## Structured data
 
 Use `Campground` (schema.org) with:
+
 - name, address, phone, hours
 - `amenityFeature` for hookups, WiFi, pool, etc.
 - `numberOfRooms` (or sites)

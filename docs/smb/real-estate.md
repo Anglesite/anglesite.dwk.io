@@ -51,6 +51,7 @@ Monthly market reports for the service area, neighborhood spotlight posts, home 
 ## Structured data
 
 Use `RealEstateAgent` with:
+
 - name, address, phone, email
 - `areaServed` for neighborhoods/cities
 - Link to brokerage as `memberOf`

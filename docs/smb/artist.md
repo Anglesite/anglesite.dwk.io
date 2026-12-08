@@ -53,6 +53,7 @@ Many makers sell on Etsy or similar marketplaces. The website and marketplace se
 - **Website** = home base. Repeat customers, custom orders, full portfolio, the maker's story. No fees on sales. Full control over branding and customer data.
 
 How to connect them:
+
 - Link to the Etsy shop from the website's Shop page. Don't duplicate every listing — the website shop page can be a curated selection or "available works" with a prominent "Browse the full shop on Etsy" link.
 - Drive repeat customers to the website. Include the website URL on Etsy packaging, thank-you cards, and order messages: "Next time, order directly at [website] — same products, no marketplace fees."
 - Feature Etsy reviews on the website. Pull standout reviews (manually — copy the text with attribution) into a testimonials section. Social proof from Etsy is powerful.
@@ -90,6 +91,7 @@ New work, process photos, commission availability, exhibition announcements, ins
 ## Structured data
 
 Use `ArtGallery` or `Store` with:
+
 - name, address (if studio/gallery), phone
 - `makesOffer` for available works
 - Use `Product` for individual pieces with `name`, `image`, `price`, `availability`

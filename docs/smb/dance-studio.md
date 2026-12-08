@@ -71,12 +71,14 @@ Class clips and technique demonstrations, recital and competition highlights, st
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of `DanceSchool` or `EducationalOrganization`:
+
 - `name`, `address`, `telephone`
 - `openingHours` — office hours and class hours
 - `hasOfferCatalog` — class types with pricing
 - `event` — recitals, open houses, performances
 
 For classes, use `Course` or `Event`:
+
 - `name` (e.g., "Ballet I — Ages 7–9"), `description`, `schedule`, `instructor`, `offers` (pricing)
 
 ## Data tracking

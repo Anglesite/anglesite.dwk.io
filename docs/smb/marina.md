@@ -64,15 +64,18 @@ Fishing reports (weekly during season — anglers search for these), catch photo
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of a relevant subtype:
+
 - `name`, `address`, `telephone`, `geo` (latitude/longitude — important for marinas)
 - `openingHours` — seasonal hours clearly noted
 - `amenityFeature` — list marina amenities
 - `hasOfferCatalog` for slip rates, rental fleet, services
 
 For boat sales inventory, use `Product` with `Vehicle` properties:
+
 - `name`, `description`, `image`, `offers` (price), `brand`, `model`
 
 For charter fishing, use `TouristAttraction` or `Service`:
+
 - `name`, `description`, `provider`, `areaServed`, `offers`
 
 ## Data tracking

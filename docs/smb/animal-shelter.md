@@ -56,6 +56,7 @@ New animal arrivals, adoption success stories (the #1 engagement driver), volunt
 ## Structured data
 
 Use `NGO` with:
+
 - name, address, phone, hours
 - `nonprofitStatus` — "Nonprofit501c3"
 - `knowsAbout` — "animal welfare", "pet adoption"

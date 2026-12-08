@@ -53,6 +53,7 @@ Impact numbers ("this month we served X families"), food drive announcements and
 ## Structured data
 
 Use `NGO` with:
+
 - name, address, phone
 - `nonprofitStatus` — "Nonprofit501c3"
 - `knowsAbout` — "food assistance", "hunger relief"

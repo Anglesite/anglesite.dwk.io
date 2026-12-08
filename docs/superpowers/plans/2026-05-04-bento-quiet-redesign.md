@@ -19,6 +19,7 @@
 ## Task 1: Install variable fonts
 
 **Files:**
+
 - Modify: `package.json` (devDependencies)
 - Modify: `package-lock.json`
 
@@ -52,6 +53,7 @@ visual signature of that system."
 ## Task 2: Wire fonts into BaseLayout
 
 **Files:**
+
 - Modify: `src/layouts/BaseLayout.astro`
 
 - [ ] **Step 1: Add font CSS imports inside the global style block**
@@ -120,6 +122,7 @@ Critical weight preloaded as woff2 to keep LCP intact."
 ## Task 3: Swap color tokens in global.css
 
 **Files:**
+
 - Modify: `src/styles/global.css` (lines 1–42, the `:root` block)
 
 This task only changes the values of existing CSS custom properties. Nothing that consumes them needs to change yet — the rest of the redesign builds on this foundation.
@@ -205,6 +208,7 @@ updates star-rating filled color to indigo."
 ## Task 4: Swap typography tokens and add eyebrow class
 
 **Files:**
+
 - Modify: `src/styles/global.css` (font-family + font-size vars in `:root`, heading rules around lines 64–74, and a new `.eyebrow` class)
 
 - [ ] **Step 1: Replace font-family vars**
@@ -356,6 +360,7 @@ section labels in mono uppercase."
 ## Task 5: Swap spacing, layout, and radius tokens
 
 **Files:**
+
 - Modify: `src/styles/global.css` (`:root` spacing/layout/radius vars, `body` rule, `header` rule, `.section` rule)
 
 - [ ] **Step 1: Replace spacing scale**
@@ -522,6 +527,7 @@ Shadow tokens set to none — depth comes from hairlines now."
 ## Task 6: Restyle buttons (pill shape, single accent)
 
 **Files:**
+
 - Modify: `src/styles/global.css` (`.btn`, `.btn-primary`, `.btn-secondary` rules around lines 122–137)
 
 - [ ] **Step 1: Replace the button block**
@@ -593,6 +599,7 @@ variant (no callers, replaced by single-accent rule)."
 ## Task 7: Restyle base `.card` class
 
 **Files:**
+
 - Modify: `src/styles/global.css` (`.card` rule around lines 139–145)
 
 - [ ] **Step 1: Replace the card rule**
@@ -650,6 +657,7 @@ comes from size and content, never styling."
 ## Task 8: Update header / nav styles
 
 **Files:**
+
 - Modify: `src/styles/global.css` (header rules around lines 162–205)
 - Modify: `src/layouts/BaseLayout.astro` (GitHub link in nav)
 
@@ -730,6 +738,7 @@ without using color."
 ## Task 9: Update logo SVG stroke colors
 
 **Files:**
+
 - Modify: `src/layouts/BaseLayout.astro` (logo SVG around lines 91–95)
 
 - [ ] **Step 1: Swap stroke colors on the three logo strokes**
@@ -777,6 +786,7 @@ single-accent rule."
 ## Task 10: Update `.card-icon` style (icon above heading, ink stroke)
 
 **Files:**
+
 - Modify: `src/styles/global.css` (`.card-icon` rule around lines 261–267)
 
 This change affects 7 pages that already use `.card-icon` — every one will get the new layout uniformly.
@@ -849,6 +859,7 @@ from accent to ink — accent stays reserved for CTAs."
 ## Task 11: Add bento grid CSS layer
 
 **Files:**
+
 - Modify: `src/styles/global.css` (append a new section near the bottom, before the print/reduced-motion rules around line 605)
 
 - [ ] **Step 1: Find the insertion point**
@@ -1012,6 +1023,7 @@ helpers used by the homepage rebuild."
 ## Task 12: Rewrite homepage hero section
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (lines 27–31, the `.hero` section)
 - Modify: `src/styles/global.css` (`.hero` rules around lines 207–230 — left-align, drop center)
 
@@ -1114,6 +1126,7 @@ Drops the centered treatment — Bento Quiet's hero is asymmetric."
 ## Task 13: Rewrite "How I work" section
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (lines 33–50, the existing `.steps` section)
 - Modify: `src/styles/global.css` (replace `.steps` rules around lines 298–329 with bento-friendly versions)
 
@@ -1291,6 +1304,7 @@ treatment is now opt-in via inline style."
 ## Task 14: Build sub-bento (7 cards)
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (the "What I can do" section's first 6 cards reorganized into a Build sub-bento)
 
 - [ ] **Step 1: Replace the existing `<section class="section">` for "What I can do" with the new Build sub-bento**
@@ -1413,6 +1427,7 @@ flat 18-card feature grid."
 ## Task 15: Grow sub-bento (5 cards)
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (append Grow sub-bento inside the "What I can do" section)
 
 - [ ] **Step 1: Insert the Grow sub-bento**
@@ -1486,6 +1501,7 @@ Integrations (4 each)."
 ## Task 16: Trust sub-bento — absorbs sustainability stats
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (append Trust sub-bento; remove the standalone "Lighter on the planet" section)
 
 - [ ] **Step 1: Insert the Trust sub-bento**
@@ -1585,6 +1601,7 @@ the cookieless / no-tracking / no-third-party-JS pitch."
 ## Task 17: Remove standalone "Lighter on the planet" section
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (remove the now-redundant centered stats section)
 - Modify: `src/styles/global.css` (`.stats` and `.stat` rules — kept for use by `.stat-band` already, but no longer needed standalone)
 
@@ -1667,6 +1684,7 @@ CSS that no longer has callers."
 ## Task 18: Rewrite "Who I'm for" section
 
 **Files:**
+
 - Modify: `src/pages/index.astro` ("Who I'm for" section)
 - Modify: `src/styles/global.css` (drop the now-unused `.feature-grid` block)
 
@@ -1764,6 +1782,7 @@ CSS (no remaining callers — homepage now uses .bento-grid throughout)."
 ## Task 19: Rewrite final CTA as inverted module
 
 **Files:**
+
 - Modify: `src/pages/index.astro` (final CTA section)
 
 - [ ] **Step 1: Replace the CTA markup**
@@ -1879,6 +1898,7 @@ If no changes were needed, skip the commit. Mark the task complete.
 ## Task 21: Update brand and design-system docs
 
 **Files:**
+
 - Modify: `docs/brand.md`
 - Modify: `docs/design-system.md`
 - Modify: `docs/architecture.md`
@@ -1896,6 +1916,7 @@ Note the existing structure of each so the update reads as an evolution, not a r
 - [ ] **Step 2: Update `docs/brand.md`**
 
 Replace any references to:
+
 - Teal `#0d9488` → indigo `#3552d4`
 - Amber `#d97706` → *removed*
 - "Warm, friendly, approachable" → "Calm, focused, single-accent"

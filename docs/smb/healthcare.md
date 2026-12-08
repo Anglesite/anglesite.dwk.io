@@ -55,6 +55,7 @@ Seasonal health tips, "what to expect" guides for common procedures, provider sp
 ## Structured data
 
 Use `MedicalBusiness` (or more specific: `Dentist`, `Optician`, `Physician`, `VeterinaryCare`) with:
+
 - name, address, phone, hours
 - `medicalSpecialty` if applicable
 - `availableService` for key services

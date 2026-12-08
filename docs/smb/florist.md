@@ -57,6 +57,7 @@ Seasonal arrangement spotlights, flower care tips ("how to make your bouquet las
 ## Structured data
 
 Use `Florist` (schema.org) with:
+
 - name, address, phone, hours
 - `areaServed` for delivery zone
 - `hasOfferCatalog` for arrangement categories

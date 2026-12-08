@@ -56,6 +56,7 @@ Project spotlights with before/after photos, seasonal maintenance checklists ("w
 ## Structured data
 
 Use `HomeAndConstructionBusiness` (or more specific: `Plumber`, `Electrician`, `RoofingContractor`, `HousePainter`, `LockSmith`, `GeneralContractor`) with:
+
 - name, address, phone, hours
 - `areaServed` — list of cities or regions
 - `hasOfferCatalog` for services

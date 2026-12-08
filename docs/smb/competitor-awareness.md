@@ -24,6 +24,7 @@ Ask:
 When the owner names competitors, spend a few minutes checking their websites. Note:
 
 ### Content and features
+
 - Do they have online booking, ordering, or scheduling?
 - Do they show prices or require a call for a quote?
 - Do they have a blog or post updates?
@@ -32,12 +33,14 @@ When the owner names competitors, spend a few minutes checking their websites. N
 - Do they have good photos (real vs. stock)?
 
 ### Basics
+
 - Is the site mobile-friendly?
 - Is it fast or slow?
 - Is the contact info easy to find?
 - Does the Google Business Profile have reviews, photos, and current hours?
 
 ### Gaps the owner can fill
+
 - If competitors use stock photos, real photos are a differentiator
 - If competitors don't blog, regular content gives a search advantage
 - If competitors don't show prices, transparency builds trust

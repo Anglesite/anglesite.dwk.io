@@ -57,6 +57,7 @@ Style transformations with before/after photos (with client consent), seasonal t
 ## Structured data
 
 Use `BeautySalon`, `BarberShop`, or `HealthAndBeautyBusiness` with:
+
 - name, address, phone, hours
 - `priceRange` — approximate price range
 

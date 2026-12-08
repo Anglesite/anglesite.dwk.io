@@ -58,6 +58,7 @@ Study tips and learning strategies, subject-specific guides ("how to prepare for
 ## Structured data
 
 Use `EducationalOrganization` or `School` with:
+
 - name, address (or service area), phone
 - `knowsAbout` for subjects taught
 - For individual tutors, `Person` with `hasCredential` may be more appropriate

@@ -31,11 +31,13 @@ Every field matters for search ranking. Don't skip any:
 ## Ongoing maintenance
 
 During monthly `/anglesite:check`:
+
 - "Have you checked your Google reviews this month?" (see `docs/smb/reviews.md`)
 - "Are your hours still accurate?"
 - "Any new photos to add?"
 
 During quarterly review:
+
 - Post a Google update (like a mini blog post on the profile)
 - Verify information is still accurate
 - Check insights: how many people found the business, what they searched for, what actions they took

@@ -61,6 +61,7 @@ Behind-the-scenes of content creation, brand partnership announcements, personal
 ## Structured data
 
 Use `Person` with:
+
 - name, url, `sameAs` (all social platform URLs)
 - `jobTitle` ("Content Creator", "YouTuber", etc.)
 - `knowsAbout` (topics/niches)

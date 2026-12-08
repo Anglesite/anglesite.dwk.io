@@ -61,6 +61,7 @@ Developmental milestones, parenting tips, activity ideas for home, curriculum hi
 ## Structured data
 
 Use `ChildCare` (schema.org) with:
+
 - name, address, phone, hours
 - `openingHours` — especially early drop-off and late pickup
 - `hasOfferCatalog` for programs/age groups

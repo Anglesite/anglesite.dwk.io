@@ -55,6 +55,7 @@ Exhibition previews and reviews, "object of the month" deep dives, curator Q&As,
 ## Structured data
 
 Use `Museum` (or `ArtGallery`, `Zoo`, `Aquarium`) with:
+
 - name, address, phone, hours
 - `event` for exhibitions and programs
 - `isAccessibleForFree` — if admission is free

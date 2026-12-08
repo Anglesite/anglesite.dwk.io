@@ -111,10 +111,12 @@ Hover: `opacity: 0.9`. Focus-visible: `2px outline` in accent color, `2px` offse
 ## Logo update (`BaseLayout.astro`)
 
 Current:
+
 - Outer angle strokes: `--color-primary` (was teal)
 - Middle vertical stroke: `--color-accent` (amber)
 
 New:
+
 - Outer angle strokes: `--color-text` (ink)
 - Middle vertical stroke: `--color-primary` (indigo)
 
@@ -147,15 +149,18 @@ Bento grid: 12 columns, gutters `16–24px`, modules span only **4, 6, 8, or 12 
 The current 18 feature cards regroup into three labeled bentos. Eyebrow labels use the eyebrow type style above.
 
 **Build** (7 cards)
+
 - Row 1: 8-col Real website (Astro) / 4-col Free to run (Cloudflare Pages)
 - Row 2: 4-col Blog publishing / 4-col Indie web / 4-col 56 site types
 - Row 3: 6-col Import old site / 6-col Handle your domain
 
 **Grow** (5 cards)
+
 - Row 1: 8-col Help people find you (SEO / structured data) / 4-col Never miss a lead (contact form)
 - Row 2: 4-col Analytics / 4-col Newsletters / 4-col Integrations
 
 **Trust** (6 cards + sustainability stats absorbed)
+
 - Row 1: 12-col stat band — sustainability numbers (85% / 86% / 90%) inline as mono numerals with labels, plus a `→ READ THE METHODOLOGY` mono eyebrow link
 - Row 2: 4-col Secure / 4-col Maintenance-free / 4-col Ownership
 - Row 3: 6-col Open source / 6-col Ask me anything

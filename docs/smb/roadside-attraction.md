@@ -66,6 +66,7 @@ See `seasonal-calendar/` for broader tourism hooks tagged `types: hospitality`.
 ## Structured data
 
 Use `TouristAttraction` with:
+
 - name, address, phone
 - `openingHoursSpecification`
 - `isAccessibleForFree` (or `offers` with pricing)

@@ -70,6 +70,7 @@ Event and league announcements, party highlights (with permission), holiday hour
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of `AmusementPark`, `BowlingAlley`, `EntertainmentBusiness`, or the most specific type available:
+
 - `name`, `address`, `telephone`
 - `openingHours` — note complex schedules
 - `priceRange`
@@ -77,6 +78,7 @@ Use `LocalBusiness` with `additionalType` of `AmusementPark`, `BowlingAlley`, `E
 - `event` — for upcoming events and leagues
 
 For specific activities, use `Product` or `Service`:
+
 - `name`, `description`, `offers` (pricing)
 
 ## Data tracking

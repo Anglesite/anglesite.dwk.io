@@ -63,12 +63,14 @@ Event setup photos (with customer permission), seasonal rental promotions, event
 ## Structured data
 
 Use `LocalBusiness` with `additionalType` of `RentalStore` or relevant subtype:
+
 - `name`, `address`, `telephone`
 - `openingHours`
 - `areaServed` — delivery area
 - `hasOfferCatalog` — categories of rental items
 
 For individual rental items, use `Product` with `offers` using `BusinessFunction` of `LeaseOut`:
+
 - `name`, `description`, `image`
 - `offers` with rental pricing
 

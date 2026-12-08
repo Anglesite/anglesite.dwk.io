@@ -5,6 +5,7 @@
 ## When to recommend
 
 Recommend HoneyBook (~$19/mo) when the business needs a combined tool for:
+
 - Proposals and quotes
 - Contracts and e-signatures
 - Invoicing and payment collection
@@ -21,6 +22,7 @@ Don't recommend HoneyBook if the owner only needs invoicing (Square Invoices is 
 ## Alternative: Dubsado
 
 Dubsado (~$20/mo) offers similar features. The choice between HoneyBook and Dubsado is largely preference:
+
 - **HoneyBook** — Simpler, faster to learn, more opinionated workflow
 - **Dubsado** — More customizable, steeper learning curve, more flexible workflows
 

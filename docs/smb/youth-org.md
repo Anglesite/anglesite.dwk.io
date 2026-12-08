@@ -61,6 +61,7 @@ Season recaps and highlights, player/participant spotlights (with parental conse
 ## Structured data
 
 Use `SportsOrganization` or `NGO` with:
+
 - name, address (or service area), phone
 - `sport` if applicable
 - `nonprofitStatus`

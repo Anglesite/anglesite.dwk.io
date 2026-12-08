@@ -68,6 +68,7 @@ Tour diaries, studio session photos and videos, new release announcements, behin
 ## Structured data
 
 Use `MusicGroup` (for bands) or `Person` (for solo artists) with:
+
 - `name`, `url`, `image`, `genre`
 - `sameAs` — all platform URLs (Spotify, Apple Music, Bandcamp, SoundCloud, Instagram, YouTube)
 - `album` — `MusicAlbum` with `name`, `datePublished`, `url` (link to streaming/purchase)

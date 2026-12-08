@@ -53,6 +53,7 @@ Seasonal project guides ("winterize your home," "spring garden prep"), how-to ar
 ## Structured data
 
 Use `HardwareStore` with:
+
 - name, address, phone, hours
 - `hasOfferCatalog` for key departments/services
 

@@ -53,6 +53,7 @@ Full session or wedding features (with client permission), "what to wear" guides
 ## Structured data
 
 Use `ProfessionalService` with:
+
 - name, address (or service area), phone
 - `knowsAbout` for specialties (wedding, portrait, etc.)
 

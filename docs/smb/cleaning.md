@@ -57,6 +57,7 @@ Cleaning tips and hacks, seasonal deep-clean reminders, product recommendations,
 ## Structured data
 
 Use `HousekeepingService` or `ProfessionalService` with:
+
 - name, address, phone, hours
 - `areaServed` for service zone
 - `hasOfferCatalog` for service tiers

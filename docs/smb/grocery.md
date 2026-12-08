@@ -56,6 +56,7 @@ Weekly specials and seasonal highlights, recipes using products from the shop, l
 ## Structured data
 
 Use `GroceryStore` with:
+
 - name, address, phone, hours
 - `paymentAccepted` — mention EBT/SNAP if applicable
 

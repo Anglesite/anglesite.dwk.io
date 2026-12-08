@@ -66,6 +66,7 @@ Real wedding and event features (with permission), seasonal venue photos (the pr
 ## Structured data
 
 Use `EventVenue` with:
+
 - name, address, phone
 - `maximumAttendeeCapacity`
 - `amenityFeature` for key amenities
