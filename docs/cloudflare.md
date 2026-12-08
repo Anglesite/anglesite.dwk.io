@@ -106,6 +106,7 @@ gh pr create --fill --base main
 Defined in `public/_headers`. Applied to all routes:
 
 - `Content-Security-Policy` — only self + Cloudflare Insights
+- `Strict-Transport-Security: max-age=31536000` — browsers use HTTPS only for this host for 1 year. Set here, not with the zone's HSTS setting, because the zone setting also applies to `dwk.io` and every other subdomain. No `includeSubDomains` and no `preload`: preload is hard to undo ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security)).
 - `X-Frame-Options: DENY`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`

@@ -347,7 +347,7 @@ Four established models exist for estimating website carbon emissions. We select
 | Model | Approach | System scope | Role in this paper |
 |---|---|---|---|
 | **[SWDM v4](https://sustainablewebdesign.org/estimating-digital-emissions/)** ✓ | Data transfer proxy | Full: datacenter + network + device + embodied hardware | **Primary — GWF standard, peer-reviewed, most cited** |
-| [OneByte](https://theshiftproject.org/en/lean-ict-our-new-report/) | Data transfer proxy | Narrow: datacenter + network only | Cross-validation (see below) |
+| [OneByte](https://theshiftproject.org/en/article/lean-ict-our-new-report/) | Data transfer proxy | Narrow: datacenter + network only | Cross-validation (see below) |
 | [GreenFrame](https://greenframe.io/) | Actual CPU/memory/network measurement | Partial: client + network; server optional | Not applicable — requires scripted test environment per site |
 | [DIMPACT](https://dimpact.org/) | Organization-level annual inputs | Full | Not applicable — requires operational data, not per-page |
 
@@ -355,7 +355,7 @@ Four established models exist for estimating website carbon emissions. We select
 
 #### Cross-validation: OneByte model
 
-As a secondary check, we ran all calculations through the OneByte model ([The Shift Project / Lean ICT](https://theshiftproject.org/en/lean-ict-our-new-report/)), which applies narrower system boundaries (datacenter and network only) and does not model green hosting. Because it excludes user devices and embodied hardware — which represent 71% of SWDM's total system energy — its absolute per-visit figures are roughly 75% lower. However, because those segments scale proportionally with page weight in both models, the *relative* savings are almost identical:
+As a secondary check, we ran all calculations through the OneByte model ([The Shift Project / Lean ICT](https://theshiftproject.org/en/article/lean-ict-our-new-report/)), which applies narrower system boundaries (datacenter and network only) and does not model green hosting. Because it excludes user devices and embodied hardware — which represent 71% of SWDM's total system energy — its absolute per-visit figures are roughly 75% lower. However, because those segments scale proportionally with page weight in both models, the *relative* savings are almost identical:
 
 <div class="table-scroll" role="region" aria-label="Cross-validation: OneByte model" tabindex="0">
 
@@ -432,6 +432,6 @@ The frequently cited claim that "⅔ of websites run on WordPress" refers to Wor
 7. [**W3Techs: WordPress Market Share**](https://w3techs.com/technologies/details/cm-wordpress) — w3techs.com
 8. [**Ember: Global Electricity Review**](https://ember-energy.org/latest-insights/global-electricity-review-2024/) — ember-energy.org
 9. [**Website Carbon Calculator (SWDM v4 implementation)**](https://www.websitecarbon.com/how-does-it-work/) — websitecarbon.com
-10. [**The Shift Project: Lean ICT Report (OneByte model source)**](https://theshiftproject.org/en/lean-ict-our-new-report/) — theshiftproject.org
+10. [**The Shift Project: Lean ICT Report (OneByte model source)**](https://theshiftproject.org/en/article/lean-ict-our-new-report/) — theshiftproject.org
 11. [**BuiltWith: CMS Usage Statistics**](https://trends.builtwith.com/cms) — trends.builtwith.com
 12. [**Green Web Foundation: Green Web Check**](https://www.thegreenwebfoundation.org/green-web-check/) — thegreenwebfoundation.org
