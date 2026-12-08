@@ -50,7 +50,18 @@ npx wrangler deploy --config worker/wrangler.toml
 3. Form submits to the Cloudflare Worker
 4. Worker validates input, verifies Turnstile token, checks rate limit
 5. Worker sends the email with the Cloudflare Email Service [`send_email` binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/). From is `contact@SITE_DOMAIN`; Reply-To is the visitor
-6. Visitor is redirected to `/contact/thanks`
+6. Visitor is redirected (303) to `/contact/thanks/`
+
+If something fails, a plain HTML form post is redirected (303) to an error page, not shown raw JSON. A JSON (`fetch`) caller still gets JSON with the HTTP status.
+
+| Failure | HTTP status (JSON) | Page |
+|---|---|---|
+| Missing or bad name, email or message | 400 | `/contact/error/invalid/` |
+| Turnstile token missing or rejected | 400 / 403 | `/contact/error/verification/` |
+| More than one post a minute from one IP | 429 | `/contact/error/rate-limit/` |
+| Email send failed | 500 | `/contact/error/send/` |
+
+The Worker redirects only to the site's own origin (`https://SITE_DOMAIN` or `https://www.SITE_DOMAIN`). A post from any other origin, such as a preview host, goes to the production site.
 
 No data is stored unless the optional `SUBMISSIONS` KV binding is set — messages are forwarded and discarded.
 
@@ -64,4 +75,5 @@ No data is stored unless the optional `SUBMISSIONS` KV binding is set — messag
 
 - Edit `src/pages/contact.astro` to change the form fields or layout
 - Edit `src/pages/contact/thanks.astro` to customize the confirmation message
+- Edit `src/pages/contact/error/[reason].astro` to change the error pages
 - The Worker source is in `worker/contact-worker.js` if you need to modify the backend logic

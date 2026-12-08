@@ -43,6 +43,7 @@ See `docs/design-system.md` for the full type/spacing/radius/bento grid referenc
 - `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes generated from the CHANGELOG
 - `/glossary` — Plain-English definitions of web terms used on the site. One `terms` array in `src/pages/glossary.astro` drives the list and the `DefinedTermSet` JSON-LD. The footer links to it on every page (a14y check `html.glossary-link`). When a page adds a new technical term, add it here.
+- `/contact` — Contact form. It posts to the contact Worker (`worker/contact-worker.js`), which redirects to `/contact/thanks/` on success, or to `/contact/error/<reason>/` on failure (`invalid`, `verification`, `rate-limit`, `send`). The error pages come from `src/pages/contact/error/[reason].astro` and are `noindex`. See `docs/workflows/contact.md`.
 - `/website-types` — All 56 industry-specific site types with brief descriptions; each links to `/website-types/[slug]` subpages rendering the full SMB guide from `docs/smb/`
 - GitHub (external link) — Source code, issues, contributions
 

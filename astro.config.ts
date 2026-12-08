@@ -96,7 +96,11 @@ export default defineConfig({
     react(),
     markdoc(),
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
-    sitemap({ serialize: makeLastmodSerializer() }),
+    sitemap({
+      serialize: makeLastmodSerializer(),
+      // Contact error pages are noindex: keep them out of the sitemap.
+      filter: (page) => !page.includes("/contact/error/"),
+    }),
   ],
   vite: {
     server: { https: getHttpsConfig() },
