@@ -126,8 +126,16 @@ The `/contact/` form posts to a separate Worker, `contact-form` (`worker/`), at 
 - **Email Routing** is on for the `anglesite.dwk.io` subdomain only. It added MX (`route1/2/3.mx.cloudflare.net`) and SPF TXT records on `anglesite.dwk.io`, and a DKIM TXT record at `cf2024-1._domainkey.dwk.io`. The apex `dwk.io` MX and SPF records (iCloud) are unchanged.
 - **Sending** uses the `send_email` binding, from `contact@anglesite.dwk.io` to a verified destination address. This is free on the Workers Free plan ([pricing](https://developers.cloudflare.com/email-service/platform/pricing/)).
 - **Turnstile** widget "Anglesite contact form" (managed mode), hostname `anglesite.dwk.io`. The site key is in `.site-config`. The secret is a Worker secret only.
-- **Rate limit** uses the Workers Rate Limiting binding `RATE_LIMITER`, namespace id `2001`: 3 posts a minute from one IP address, approximate and counted per location. Namespace ids are shared across the account, so do not reuse `2001` (the `dwk` Worker uses `1`).
+- **Rate limit** uses the Workers Rate Limiting binding `RATE_LIMITER`, namespace id `2001`: 3 posts a minute from one IP address, approximate and counted per location. Namespace ids are shared across the account, so do not reuse `2001` (the `dwk` Worker uses `1`, and `review-form` uses `2002`).
 - **Deploy** with `npx wrangler deploy --config worker/wrangler.toml`. Without `--config`, Wrangler uses the site's redirected config and redeploys the site Worker.
+
+## Review form
+
+The `/review/` form posts to the `review-form` Worker (`worker/review-worker.js`, `worker/review-wrangler.toml`) at `https://review-form.8k9dgysp29.workers.dev`. It uses the same Turnstile widget and Email Routing setup as the contact form, sends from `reviews@anglesite.dwk.io`, and uses rate-limit namespace `2002`. See `docs/workflows/testimonials.md`.
+
+## Newsletter
+
+There is no newsletter service. `/subscribe/` is a follow page (release Atom feed and site RSS) with no form; `/subscribe/thanks/` redirects to it (`public/_redirects`). `worker/subscribe-worker.js` and `worker/subscribe-wrangler.toml` are unused template files, kept for `/anglesite:newsletter`.
 
 ## Troubleshooting
 

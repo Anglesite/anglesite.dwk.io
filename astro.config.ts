@@ -98,8 +98,8 @@ export default defineConfig({
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
     sitemap({
       serialize: makeLastmodSerializer(),
-      // Contact error pages are noindex: keep them out of the sitemap.
-      filter: (page) => !page.includes("/contact/error/"),
+      // Form error pages are noindex: keep them out of the sitemap.
+      filter: (page) => !/\/(contact|review)\/error\//.test(page),
     }),
   ],
   vite: {

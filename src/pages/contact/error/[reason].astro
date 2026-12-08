@@ -5,15 +5,9 @@
  * visitor sees a normal page, not raw JSON. One static page per reason:
  * /contact/error/invalid/, /verification/, /rate-limit/, /send/.
  */
-import BaseLayout from "../../../layouts/BaseLayout.astro";
+import FormErrorPage, { type FormErrorReason } from "../../../components/FormErrorPage.astro";
 
-interface Reason {
-  heading: string;
-  summary: string;
-  fix: string[];
-}
-
-const reasons: Record<string, Reason> = {
+const reasons: Record<string, FormErrorReason> = {
   invalid: {
     heading: "Some details are missing",
     summary:
@@ -64,34 +58,12 @@ export function getStaticPaths() {
 
 const { reason } = Astro.params;
 const info = reasons[reason as string];
-const issuesUrl = "https://github.com/Anglesite/anglesite-skills/issues";
 ---
 
-<BaseLayout
-  title={`${info.heading} — Contact Anglesite`}
-  description={info.summary}
-  noindex
->
-  <h1>{info.heading}</h1>
-  <p>{info.summary}</p>
-
-  <h2>What to do</h2>
-  <ol>
-    {info.fix.map((step) => <li>{step}</li>)}
-  </ol>
-  <p><a href="/contact/">Back to the contact form</a></p>
-
-  <h2>Other ways to get help</h2>
-  <p>
-    For a bug in the Anglesite plugin or a request for a new feature, open an
-    issue on <a href={issuesUrl}>GitHub</a>. Other people who use the plugin can
-    see it and help too. For how-to questions, the
-    <a href="/documentation/">documentation</a> and the
-    <a href="/glossary/">glossary</a> often have the answer.
-  </p>
-  <p>
-    We did not keep a copy of a message that failed. The
-    <a href="/privacy/">privacy policy</a> explains what the form does with your
-    details.
-  </p>
-</BaseLayout>
+<FormErrorPage
+  info={info}
+  titleSuffix="Contact Anglesite"
+  formHref="/contact/"
+  formLabel="Back to the contact form"
+  itemName="a message"
+/>
