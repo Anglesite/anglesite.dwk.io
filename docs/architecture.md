@@ -74,6 +74,11 @@ Posts with `draft: true` are excluded from both pages in production builds.
   - A Worker with `assets.run_worker_first: ["/", "/*/"]` (chosen). Page views count as Worker requests (free plan: 100,000 a day, then 429 errors on pages). `_headers` rules still apply to responses from `env.ASSETS.fetch()`. `scripts/add-worker-entry.ts` adds `main` back to `dist/client/wrangler.json`.
 - `public/AGENTS.md` is written by hand. It tells AI agents how to install, configure and use Anglesite (a14y checks `agents-md.exists` and `agents-md.has-min-sections`). Keep its `## Installation`, `## Configuration` and `## Usage` headings. When the install steps or the command list change, update it with `getting-started.astro`.
 
+## Icons and security.txt
+
+- `public/favicon.svg` is the main icon. `public/favicon.ico` (16, 32 and 48 px PNGs in one ICO) is for tools and old browsers that ask for `/favicon.ico`. It was rendered from the SVG; if the SVG changes, render it again. `BaseLayout` links both.
+- `/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) comes from `src/pages/.well-known/security.txt.ts`. Each build sets `Expires` to 360 days ahead, so a deploy renews it. Contacts: the first `PII_EMAIL_ALLOW` address in `.site-config` and the `/contact/` page. `public/_headers` gives it `charset=utf-8`.
+
 ## Output
 
 `static` mode in Astro config. All pages pre-rendered at build time. Keystatic integration runs server-side in dev mode only.
