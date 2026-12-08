@@ -10,6 +10,8 @@ import FormErrorPage, { type FormErrorReason } from "../../../components/FormErr
 const reasons: Record<string, FormErrorReason> = {
   invalid: {
     heading: "Some details are missing",
+    description:
+      "The contact form needs your name, a valid email address and a message. Find out which detail to correct, then send your message again.",
     summary:
       "The form needs your name, a valid email address, and a message of 5,000 characters or fewer. One of these was empty or not in the correct format.",
     fix: [
@@ -20,6 +22,8 @@ const reasons: Record<string, FormErrorReason> = {
   },
   verification: {
     heading: "We could not check that you are a person",
+    description:
+      "The contact form could not check that you are a person. Find out how to complete the Cloudflare Turnstile check and send your message again.",
     summary:
       "The form uses Cloudflare Turnstile to stop spam. The check did not finish, or it expired before you sent the form.",
     fix: [
@@ -30,6 +34,8 @@ const reasons: Record<string, FormErrorReason> = {
   },
   "rate-limit": {
     heading: "Please wait a minute",
+    description:
+      "The contact form accepts three tries each minute from one network. Wait one minute, then send your message again.",
     summary:
       "To stop spam, the form accepts three tries each minute from the same network. You reached that number in the last minute. Failed tries also count, so wait the full minute before you send the form again.",
     fix: [
@@ -40,6 +46,8 @@ const reasons: Record<string, FormErrorReason> = {
   },
   send: {
     heading: "Your message was not sent",
+    description:
+      "Your message to Anglesite was not sent, because the email service did not accept it. Find out how to try again or get help on GitHub.",
     summary:
       "The form received your message, but the email service did not accept it. This is a problem on our side, not yours.",
     fix: [
