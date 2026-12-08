@@ -11,7 +11,7 @@ const releasesFeed = "https://github.com/Anglesite/anglesite-skills/releases.ato
 
 <BaseLayout
   title={`Follow ${siteName} — Release Feeds Without Email`}
-  description={`Follow ${siteName} with a feed reader. Get each new plugin release without an email address and without tracking.`}
+  description={`Follow ${siteName} with RSS. Get the release notes for each new version in any feed reader, without an email address and without tracking.`}
 >
   <h1>Follow {siteName}</h1>
   <p>
@@ -24,19 +24,20 @@ const releasesFeed = "https://github.com/Anglesite/anglesite-skills/releases.ato
     <h2>Feeds you can follow</h2>
     <ul>
       <li>
-        <strong><a href={releasesFeed}>Plugin releases (Atom)</a></strong> —
-        each new version of the Anglesite plugin, from GitHub. This is the best
-        way to hear about new features and fixes. The same changes are
-        explained in plain English on the <a href="/releases/">release notes</a>
-        page.
+        <strong><a href="/rss.xml">Site feed (RSS)</a></strong> — every new
+        version of Anglesite, with the full <a href="/releases/">release notes</a>
+        in plain English, and blog posts from this site when there are some.
+        This is the best way to hear about new features and fixes.
       </li>
       <li>
-        <strong><a href="/rss.xml">Site blog (RSS)</a></strong> — blog posts from
-        this site. There are no posts yet, so this feed is empty for now.
+        <strong><a href={releasesFeed}>Plugin releases on GitHub (Atom)</a></strong>
+        — the technical release entries for the Anglesite plugin, straight from
+        its code repository.
       </li>
     </ul>
     <p>
-      To use a feed, copy its link and paste it into your feed reader.
+      To use a feed, copy its link and paste it into your feed reader. Most
+      readers also find the site feed if you paste the address of this site.
     </p>
   </section>
 
