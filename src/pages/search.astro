@@ -15,6 +15,16 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "this site";
   <h1>Search</h1>
   <div id="search" data-pagefind-ignore></div>
 
+
+  <section>
+    <h2>How search works</h2>
+    <p>Search uses <a href="https://pagefind.app">Pagefind</a>. When the site is built, Pagefind makes an index of every page. Your browser downloads only the small parts of the index that it needs, and finds the results itself. Your search words are not sent to a search server, and nothing tracks what you look for.</p>
+  </section>
+
+  <section>
+    <h2>Other ways to find a page</h2>
+    <p>Look up a command in the <a href="/documentation/">documentation</a>, a word in the <a href="/glossary/">glossary</a>, or your kind of business in <a href="/website-types/">website types</a>. The <a href="/releases/">release notes</a> list every change.</p>
+  </section>
   <noscript>
     <p>Search requires JavaScript. You can browse the site using the navigation above, or try searching on <a href={`https://www.google.com/search?q=site:${Astro.site?.hostname ?? ''}`}>Google</a>.</p>
   </noscript>

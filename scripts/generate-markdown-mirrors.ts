@@ -154,6 +154,21 @@ for (const [key, list] of groups) {
   }
   sitemapLines.push("");
 }
+// Site files that are not pages. a14y (discovery.indexed) fails a URL that
+// no index (sitemap.xml, llms.txt, sitemap.md) lists. llms.txt may link only
+// to .md files, so these go here. List only files the build wrote.
+const SITE_FILES: [path: string, name: string, about: string][] = [
+  ["/llms.txt", "llms.txt", "a short guide to this site for AI agents"],
+  ["/AGENTS.md", "AGENTS.md", "how AI agents install and use Anglesite"],
+  ["/rss.xml", "RSS feed", "new release notes and posts"],
+  ["/sitemap-index.xml", "XML sitemap", "every page, for search engines"],
+];
+const siteFiles = SITE_FILES.filter(([path]) => existsSync(join(DIST, path)));
+if (siteFiles.length) {
+  sitemapLines.push("## Site files", "");
+  for (const [path, name, about] of siteFiles) sitemapLines.push(`- [${name}](${SITE}${path}): ${about}`);
+  sitemapLines.push("");
+}
 writeFileSync(join(DIST, "sitemap.md"), sitemapLines.join("\n"), "utf8");
 
 console.log(`Wrote ${mirrors.length} Markdown mirrors and sitemap.md to ${DIST}.`);

@@ -43,13 +43,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <p>Then create a new directory, open it in Claude Code, and run:</p>
 
-  <pre><code>/anglesite:start</code></pre>
+  <pre><code class="language-text">/anglesite:start</code></pre>
 
   <h3>In the Claude Code terminal</h3>
 
   <p>Add my marketplace, then install the plugin:</p>
 
-  <pre><code>claude plugin marketplace add Anglesite/anglesite-skills
+  <pre><code class="language-shell">claude plugin marketplace add Anglesite/anglesite-skills
 claude plugin install anglesite</code></pre>
 
   <p>Then run <code>/anglesite:start</code> in an empty directory.</p>
@@ -70,11 +70,11 @@ claude plugin install anglesite</code></pre>
     </a>
   </p>
 
-  <pre><code>npx skills add Anglesite/agent-skills</code></pre>
+  <pre><code class="language-shell">npx skills add Anglesite/agent-skills</code></pre>
 
   <p>To install one skill only, add <code>--skill</code> and its name:</p>
 
-  <pre><code>npx skills add Anglesite/agent-skills --skill start</code></pre>
+  <pre><code class="language-shell">npx skills add Anglesite/agent-skills --skill start</code></pre>
 
   <p>Then open an empty directory in your agent and ask it to use the <code>start</code> skill. The skill names are the same as my commands below, without the <code>/anglesite:</code> prefix. To get new versions later, run <code>npx skills update</code>.</p>
 
