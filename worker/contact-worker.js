@@ -20,11 +20,17 @@
  *   SITE_NAME            — Optional display name for the From address
  *   INBOX_SECRET         — Optional bearer token guarding GET /inbox
  *
+ * Rate limiting (set in wrangler.toml):
+ *   RATE_LIMITER — Workers Rate Limiting binding, keyed by visitor IP
+ *
  * KV bindings (set in wrangler.toml):
  *   SUBMISSIONS — namespace for persisted submissions, key prefix
  *                 `submission:contact:<id>`
  */
 
+// Fallback limit, used only when the RATE_LIMITER binding is missing
+// (for example an older deploy). It is kept in the memory of one Worker
+// instance, so Cloudflare's other instances do not share it.
 const RATE_LIMIT_SECONDS = 60;
 const recentSubmissions = new Map();
 
@@ -52,6 +58,27 @@ function isRateLimited(ip) {
     }
   }
   return false;
+}
+
+/**
+ * Rate limit by IP address. Uses the Workers Rate Limiting binding
+ * (RATE_LIMITER, set in wrangler.toml) when present: its counter is shared
+ * by all Worker instances in a Cloudflare location. The limit is
+ * approximate and counted per location.
+ * https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+ */
+async function checkRateLimit(env, ip) {
+  if (env.RATE_LIMITER) {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key: `contact:${ip}` });
+      return !success;
+    } catch (err) {
+      // Fail open: Turnstile still blocks bots if the limiter is down.
+      console.error("Rate limiter failed:", err);
+      return false;
+    }
+  }
+  return isRateLimited(ip);
 }
 
 function isAllowedOrigin(origin, siteDomain) {
@@ -279,7 +306,7 @@ export default {
     const fail = (status, reason, errors) =>
       errorResponse({ isForm, origin, env, status, reason, errors });
 
-    if (isRateLimited(ip)) {
+    if (await checkRateLimit(env, ip)) {
       return fail(429, "rate-limit", ["Too many requests. Please wait a minute."]);
     }
 
@@ -352,6 +379,7 @@ export default {
 };
 
 export {
+  checkRateLimit,
   errorResponse,
   siteOrigin,
   buildContactSubmission,

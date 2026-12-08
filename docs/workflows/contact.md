@@ -58,8 +58,10 @@ If something fails, a plain HTML form post is redirected (303) to an error page,
 |---|---|---|
 | Missing or bad name, email or message | 400 | `/contact/error/invalid/` |
 | Turnstile token missing or rejected | 400 / 403 | `/contact/error/verification/` |
-| More than one post a minute from one IP | 429 | `/contact/error/rate-limit/` |
+| More than 3 posts a minute from one IP | 429 | `/contact/error/rate-limit/` |
 | Email send failed | 500 | `/contact/error/send/` |
+
+The rate limit uses the [Workers Rate Limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) (`RATE_LIMITER` in `worker/wrangler.toml`, namespace `2001`). Its count is shared by all Worker instances in one Cloudflare location, but it is approximate and counted per location. If the binding is missing, the Worker falls back to a per-instance in-memory limit of 1 post a minute. If the limiter fails, the Worker lets the post through and Turnstile still checks it.
 
 The Worker redirects only to the site's own origin (`https://SITE_DOMAIN` or `https://www.SITE_DOMAIN`). A post from any other origin, such as a preview host, goes to the production site.
 

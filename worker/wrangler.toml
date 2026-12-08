@@ -23,6 +23,19 @@ SITE_NAME = "Anglesite"
 name = "EMAIL"
 allowed_sender_addresses = ["contact@anglesite.dwk.io"]
 
+# Workers Rate Limiting: 3 posts a minute from one IP address, so a
+# visitor can retry after a failed Turnstile check. The count is
+# approximate and per Cloudflare location. namespace_id must be unique in
+# the account (the dwk Worker uses "1").
+# https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "2001"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
 [observability]
 enabled = true
 

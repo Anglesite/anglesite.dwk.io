@@ -37,7 +37,7 @@ const reasons: Record<string, Reason> = {
   "rate-limit": {
     heading: "Please wait a minute",
     summary:
-      "To stop spam, the form accepts one message each minute from the same network. You sent a message, or tried to, less than a minute ago. A failed try also counts, so wait the full minute before you send the form again.",
+      "To stop spam, the form accepts three tries each minute from the same network. You reached that number in the last minute. Failed tries also count, so wait the full minute before you send the form again.",
     fix: [
       "Wait one minute.",
       "Go back to the form. Most browsers keep the text you typed.",
