@@ -1,0 +1,69 @@
+---
+/**
+ * Review form error pages. The review Worker (worker/review-worker.js)
+ * sends a browser here with a 303 redirect when a form post fails, so the
+ * visitor sees a normal page, not raw JSON. One static page per reason:
+ * /review/error/invalid/, /verification/, /rate-limit/, /send/.
+ */
+import FormErrorPage, { type FormErrorReason } from "../../../components/FormErrorPage.astro";
+
+const reasons: Record<string, FormErrorReason> = {
+  invalid: {
+    heading: "Some details are missing",
+    summary:
+      "The form needs your name, a rating from one to five stars, and a review of 2,000 characters or fewer. One of these was empty or not in the correct format.",
+    fix: [
+      "Go back to the form. Most browsers keep the text you typed.",
+      "Choose a rating from the list. The first item, \"Choose a rating\", is not a rating.",
+      "Make the review shorter if it is very long, then send it again.",
+    ],
+  },
+  verification: {
+    heading: "We could not check that you are a person",
+    summary:
+      "The form uses Cloudflare Turnstile to stop spam. The check did not finish, or it expired before you sent the form.",
+    fix: [
+      "Go back to the form and wait until the check box shows a tick.",
+      "If the check does not load, turn off any extension that blocks scripts from challenges.cloudflare.com for this page.",
+      "Wait one minute, then send the form again.",
+    ],
+  },
+  "rate-limit": {
+    heading: "Please wait a minute",
+    summary:
+      "To stop spam, the form accepts three tries each minute from the same network. You reached that number in the last minute. Failed tries also count, so wait the full minute before you send the form again.",
+    fix: [
+      "Wait one minute.",
+      "Go back to the form. Most browsers keep the text you typed.",
+      "Send the form again.",
+    ],
+  },
+  send: {
+    heading: "Your review was not sent",
+    summary:
+      "The form received your review, but the email service did not accept it. This is a problem on our side, not yours.",
+    fix: [
+      "Go back to the form and copy your review, so that you do not lose it.",
+      "Try again in a few minutes.",
+      "If it fails again, open an issue on GitHub instead.",
+    ],
+  },
+};
+
+export function getStaticPaths() {
+  return ["invalid", "verification", "rate-limit", "send"].map((reason) => ({
+    params: { reason },
+  }));
+}
+
+const { reason } = Astro.params;
+const info = reasons[reason as string];
+---
+
+<FormErrorPage
+  info={info}
+  titleSuffix="Anglesite Reviews"
+  formHref="/review/"
+  formLabel="Back to the review form"
+  itemName="a review"
+/>

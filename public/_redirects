@@ -6,3 +6,7 @@
 #   /blog/old-slug /blog/new-slug 301
 #
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+
+# The newsletter signup was removed (no newsletter service). /subscribe/ is now a follow page.
+/subscribe/thanks /subscribe/ 301
+/subscribe/thanks/ /subscribe/ 301

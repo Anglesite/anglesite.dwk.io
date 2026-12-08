@@ -1,17 +1,30 @@
 /**
  * Cloudflare Worker — Review/testimonial submission handler.
  *
- * Validates input, verifies Turnstile, rate-limits by IP,
- * and emails the review to the owner for moderation via MailChannels.
- * No data is stored — the owner adds approved reviews as Keystatic entries.
+ * Validates input, verifies Turnstile, rate-limits by IP, and emails the
+ * review to the owner for moderation with the Cloudflare Email Service
+ * `send_email` binding (EMAIL). No data is stored — the owner adds
+ * approved reviews as Keystatic entries.
  *
- * Environment variables (set via wrangler secret):
- *   TURNSTILE_SECRET_KEY — Turnstile secret key
- *   CONTACT_EMAIL        — Owner's email for moderation
- *   SITE_DOMAIN          — Site domain (used as From address domain)
+ * Sending to a verified destination address is free on all Workers plans:
+ * https://developers.cloudflare.com/email-service/platform/pricing/
+ * The From address must be on a domain with Email Routing enabled.
+ *
+ * Environment variables:
+ *   TURNSTILE_SECRET_KEY — Turnstile secret key (secret)
+ *   CONTACT_EMAIL        — Owner's email for moderation (secret). Must be a
+ *                          verified Email Routing destination address.
+ *   SITE_DOMAIN          — Site domain: From address domain, CORS origin
+ *   SITE_NAME            — Optional display name for the From address
+ *
+ * Bindings (set in review-wrangler.toml):
+ *   EMAIL        — send_email binding
+ *   RATE_LIMITER — Workers Rate Limiting binding, keyed by visitor IP
  */
 
-const RATE_LIMIT_SECONDS = 300; // 5 minutes between submissions
+// Fallback limit, used only when the RATE_LIMITER binding is missing.
+// It is kept in the memory of one Worker instance.
+const RATE_LIMIT_SECONDS = 60;
 const recentSubmissions = new Map();
 
 function isRateLimited(ip) {
@@ -29,6 +42,25 @@ function isRateLimited(ip) {
   return false;
 }
 
+/**
+ * Rate limit by IP with the Workers Rate Limiting binding. Approximate and
+ * counted per Cloudflare location.
+ * https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+ */
+async function checkRateLimit(env, ip) {
+  if (env.RATE_LIMITER) {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key: `review:${ip}` });
+      return !success;
+    } catch (err) {
+      // Fail open: Turnstile still blocks bots if the limiter is down.
+      console.error("Rate limiter failed:", err);
+      return false;
+    }
+  }
+  return isRateLimited(ip);
+}
+
 function isAllowedOrigin(origin, siteDomain) {
   if (!origin || !siteDomain) return false;
   const allowed = `https://${siteDomain}`;
@@ -42,6 +74,32 @@ function corsHeaders(origin, siteDomain) {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
+}
+
+/**
+ * Where to send a browser after a form post. Only the site's own origins
+ * are trusted; anything else goes to the production site.
+ */
+function siteOrigin(origin, siteDomain) {
+  return isAllowedOrigin(origin, siteDomain) ? origin : `https://${siteDomain}`;
+}
+
+/**
+ * Error reply. A plain HTML form post gets a 303 redirect to a static
+ * error page (/review/error/<reason>/). A JSON caller gets JSON.
+ * Reasons: invalid, verification, rate-limit, send.
+ */
+function errorResponse({ isForm, origin, env, status, reason, errors }) {
+  if (isForm) {
+    return Response.redirect(
+      `${siteOrigin(origin, env.SITE_DOMAIN)}/review/error/${reason}/`,
+      303,
+    );
+  }
+  return new Response(JSON.stringify({ errors }), {
+    status,
+    headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
+  });
 }
 
 async function verifyTurnstile(token, secret, ip) {
@@ -85,37 +143,31 @@ function sanitizeName(name) {
 async function emailReview(env, name, rating, text) {
   const safeName = sanitizeName(name);
   const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
-  const response = await fetch("https://api.mailchannels.net/tx/v1/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      personalizations: [
-        { to: [{ email: env.CONTACT_EMAIL, name: "Site Owner" }] },
-      ],
+  try {
+    await env.EMAIL.send({
       from: {
         email: `reviews@${env.SITE_DOMAIN}`,
-        name: "Review submission",
+        name: `${env.SITE_NAME || env.SITE_DOMAIN} reviews`,
       },
+      to: env.CONTACT_EMAIL,
       subject: `New review: ${stars} from ${safeName}`,
-      content: [
-        {
-          type: "text/plain",
-          value: [
-            `New review submission for moderation:`,
-            ``,
-            `Name: ${name}`,
-            `Rating: ${stars} (${rating}/5)`,
-            ``,
-            `${text}`,
-            ``,
-            `---`,
-            `To approve, add this as a testimonial in Keystatic.`,
-          ].join("\n"),
-        },
-      ],
-    }),
-  });
-  return response.ok;
+      text: [
+        `New review submission for moderation:`,
+        ``,
+        `Name: ${safeName}`,
+        `Rating: ${stars} (${rating}/5)`,
+        ``,
+        `${text}`,
+        ``,
+        `---`,
+        `To approve, add this as a testimonial in Keystatic.`,
+      ].join("\n"),
+    });
+    return true;
+  } catch (err) {
+    console.error("Email send failed:", err.code, err.message);
+    return false;
+  }
 }
 
 export default {
@@ -134,19 +186,19 @@ export default {
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const contentType = request.headers.get("Content-Type") || "";
+    const isForm = contentType.includes("application/x-www-form-urlencoded");
+    const fail = (status, reason, errors) =>
+      errorResponse({ isForm, origin, env, status, reason, errors });
 
-    if (isRateLimited(ip)) {
-      return new Response("Too many submissions. Please wait a few minutes.", {
-        status: 429,
-        headers: corsHeaders(origin, env.SITE_DOMAIN),
-      });
+    if (await checkRateLimit(env, ip)) {
+      return fail(429, "rate-limit", ["Too many submissions. Please wait a minute."]);
     }
 
-    const contentType = request.headers.get("Content-Type") || "";
     let name, rating, text, turnstileToken;
 
     try {
-      if (contentType.includes("application/x-www-form-urlencoded")) {
+      if (isForm) {
         const formData = await request.formData();
         name = formData.get("name");
         rating = Number(formData.get("rating"));
@@ -165,31 +217,16 @@ export default {
         });
       }
     } catch {
-      return new Response(
-        JSON.stringify({ errors: ["Invalid request body."] }),
-        {
-          status: 400,
-          headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-        },
-      );
+      return fail(400, "invalid", ["Invalid request body."]);
     }
 
     const errors = validateInput(name, rating, text);
     if (errors.length > 0) {
-      return new Response(JSON.stringify({ errors }), {
-        status: 400,
-        headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-      });
+      return fail(400, "invalid", errors);
     }
 
     if (!turnstileToken) {
-      return new Response(
-        JSON.stringify({ errors: ["Please complete the verification."] }),
-        {
-          status: 400,
-          headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-        },
-      );
+      return fail(400, "verification", ["Please complete the verification."]);
     }
 
     const turnstileValid = await verifyTurnstile(
@@ -198,29 +235,16 @@ export default {
       ip,
     );
     if (!turnstileValid) {
-      return new Response(
-        JSON.stringify({ errors: ["Verification failed. Please try again."] }),
-        {
-          status: 403,
-          headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-        },
-      );
+      return fail(403, "verification", ["Verification failed. Please try again."]);
     }
 
     const sent = await emailReview(env, name, rating, text);
-
     if (!sent) {
-      return new Response(
-        JSON.stringify({ errors: ["Failed to submit review. Please try again later."] }),
-        {
-          status: 500,
-          headers: { ...corsHeaders(origin, env.SITE_DOMAIN), "Content-Type": "application/json" },
-        },
-      );
+      return fail(500, "send", ["Failed to submit review. Please try again later."]);
     }
 
-    if (contentType.includes("application/x-www-form-urlencoded") && origin) {
-      return Response.redirect(`${origin}/review/thanks`, 303);
+    if (isForm) {
+      return Response.redirect(`${siteOrigin(origin, env.SITE_DOMAIN)}/review/thanks/`, 303);
     }
 
     return new Response(JSON.stringify({ ok: true }), {
@@ -229,3 +253,5 @@ export default {
     });
   },
 };
+
+export { checkRateLimit, errorResponse, siteOrigin, validateInput };

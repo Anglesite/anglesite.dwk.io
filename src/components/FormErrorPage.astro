@@ -1,0 +1,53 @@
+---
+/**
+ * Shared layout for form error pages (contact, review). A form Worker sends
+ * a browser to /<form>/error/<reason>/ with a 303 redirect when a post
+ * fails, so the visitor sees a normal page, not raw JSON. Error pages are
+ * noindex and kept out of the sitemap (astro.config.ts).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export interface FormErrorReason {
+  heading: string;
+  summary: string;
+  fix: string[];
+}
+
+interface Props {
+  info: FormErrorReason;
+  /** End of the page title, e.g. "Contact Anglesite". */
+  titleSuffix: string;
+  formHref: string;
+  formLabel: string;
+  /** What was not kept, e.g. "a message" or "a review". */
+  itemName: string;
+}
+
+const { info, titleSuffix, formHref, formLabel, itemName } = Astro.props;
+const issuesUrl = "https://github.com/Anglesite/anglesite-skills/issues";
+---
+
+<BaseLayout title={`${info.heading} — ${titleSuffix}`} description={info.summary} noindex>
+  <h1>{info.heading}</h1>
+  <p>{info.summary}</p>
+
+  <h2>What to do</h2>
+  <ol>
+    {info.fix.map((step) => <li>{step}</li>)}
+  </ol>
+  <p><a href={formHref}>{formLabel}</a></p>
+
+  <h2>Other ways to get help</h2>
+  <p>
+    For a bug in the Anglesite plugin or a request for a new feature, open an
+    issue on <a href={issuesUrl}>GitHub</a>. Other people who use the plugin can
+    see it and help too. For how-to questions, the
+    <a href="/documentation/">documentation</a> and the
+    <a href="/glossary/">glossary</a> often have the answer.
+  </p>
+  <p>
+    We did not keep a copy of {itemName} that failed. The
+    <a href="/privacy/">privacy policy</a> explains what the form does with your
+    details.
+  </p>
+</BaseLayout>

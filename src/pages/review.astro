@@ -12,11 +12,12 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
 
 <BaseLayout
   title={`Leave a Review — Share Your Experience with ${siteName}`}
-  description={`Share your experience with ${siteName}. Reviews help other visitors decide and help us improve. Demo of Anglesite's review collection.`}
+  description={`Share your experience with ${siteName}. Reviews help other visitors decide and help us improve. Every review is read before it goes on the site.`}
 >
   <h1>Leave a Review</h1>
   <p>We'd love to hear about your experience.</p>
 
+  {workerUrl ? (
   <form method="POST" action={workerUrl} class="review-form">
     <div class="form-field">
       <label for="name">Your name</label>
@@ -37,15 +38,21 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
 
     <div class="form-field">
       <label for="text">Your review</label>
-      <textarea id="text" name="text" rows="5" required></textarea>
+      <textarea id="text" name="text" rows="5" required maxlength="2000"></textarea>
     </div>
 
-    <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+    {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
 
     <button type="submit">Submit review</button>
   </form>
+  ) : (
+    <p>
+      The review form is not available at the moment. Please use the
+      <a href="/contact/">contact form</a> to send your review instead.
+    </p>
+  )}
 
-  {turnstileSiteKey && (
+  {workerUrl && turnstileSiteKey && (
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}
 
@@ -57,6 +64,6 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "us";
 
   <section>
     <h2>About this page</h2>
-    <p>This page is a demo of the review form that Anglesite can add to any site. Owners collect reviews on their own site first, and then decide which ones to show. Read about <a href="/contact-forms/">Anglesite forms</a>, or <a href="/getting-started/">get started</a> to build your own site.</p>
+    <p>This is the same review form that Anglesite can add to any site. Owners collect reviews on their own site first, and then decide which ones to show. Read about <a href="/contact-forms/">Anglesite forms</a>, or <a href="/getting-started/">get started</a> to build your own site.</p>
   </section>
 </BaseLayout>
