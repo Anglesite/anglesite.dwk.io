@@ -46,6 +46,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><a href="#newsletter"><code>/anglesite:newsletter</code></a> — I set up an email newsletter</li>
       <li><a href="#consent"><code>/anglesite:consent</code></a> — I add a cookie / privacy consent banner</li>
       <li><a href="#photography"><code>/anglesite:photography</code></a> — I generate a photography shot list</li>
+      <li><a href="#tracking"><code>/anglesite:tracking</code></a> — I add ad conversion pixels</li>
+      <li><a href="#share"><code>/anglesite:share</code></a> — I add a share button</li>
+      <li><a href="#pwa"><code>/anglesite:pwa</code></a> — I make your site installable, with offline pages</li>
+      <li><a href="#indieweb"><code>/anglesite:indieweb</code></a> — I set up sign-in, mentions, and posting on your own domain</li>
     </ul>
 
     <h3>Sell, host, and grow</h3>
@@ -377,6 +381,64 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </ul>
     <h4>Prerequisites</h4>
     <p>A site with at least the basics filled in (business type, services, location).</p>
+  </section>
+
+  <section id="tracking">
+    <h3><code>/anglesite:tracking</code></h3>
+    <p><strong>I add ad conversion pixels, behind cookie consent.</strong></p>
+    <p>For sites that run ads. I support Meta, Google Ads, Google Analytics 4, LinkedIn, TikTok, Pinterest, and X. These pixels run in a web worker through <a href="https://partytown.builder.io/">Partytown</a>, not on the main thread. You don't need this for ordinary traffic stats. <a href="#stats"><code>/anglesite:stats</code></a> covers those without cookies.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I ask which ad platforms you use, and add only those pixels</li>
+      <li>I set up a consent banner first if visitors from the EU, UK, or California may see your site</li>
+      <li>I update your privacy policy to match</li>
+      <li>Microsoft Clarity heatmaps and session recording, only if you ask for them. Clarity runs on the main thread.</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>An account and a pixel or tag ID for each platform.</p>
+  </section>
+
+  <section id="share">
+    <h3><code>/anglesite:share</code></h3>
+    <p><strong>I add a share button to your pages or posts.</strong></p>
+    <p>The button uses the share sheet that is built into the visitor's device. In browsers without one, it copies the link instead. No third-party share widgets and no tracking.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I ask where the button goes: blog posts, all pages, or pages you choose</li>
+      <li>On a phone, visitors can share by message, email, or any app they have installed</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>None. Works on any Anglesite site.</p>
+  </section>
+
+  <section id="pwa">
+    <h3><code>/anglesite:pwa</code></h3>
+    <p><strong>I make your site installable, like an app.</strong></p>
+    <p>Visitors can add your site to their home screen, with no app store. Pages you choose, such as your hours and contact details, stay available without an internet connection.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>I ask which pages to keep available offline</li>
+      <li>I add app icons, an offline page, and a small service worker with no third-party code</li>
+      <li>An optional "Add to Home Screen" prompt that visitors can dismiss</li>
+      <li>Push notifications are not included</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>A site that builds without errors.</p>
+  </section>
+
+  <section id="indieweb">
+    <h3><code>/anglesite:indieweb</code></h3>
+    <p><strong>I set up IndieWeb endpoints on your own domain.</strong></p>
+    <p>Sign in to other sites with your domain (IndieAuth), send and receive replies and mentions (Webmention), and post from other apps (Micropub). Everything runs in your own Cloudflare account. New to this? Read <a href="/indie-web/">what the IndieWeb is</a>.</p>
+    <h4>What to expect</h4>
+    <ul>
+      <li>You choose which of the three to turn on. Micropub needs IndieAuth.</li>
+      <li>Mentions from other sites show up on your posts</li>
+      <li>Posts sent with Micropub go live after your site rebuilds, in about 1 to 2 minutes</li>
+      <li>Some older Micropub apps won't work, because I require a more secure sign-in method (DPoP)</li>
+    </ul>
+    <h4>Prerequisites</h4>
+    <p>A deployed site on a custom domain, and a GitHub backup from <a href="#backup"><code>/anglesite:backup</code></a>. Works on the free Cloudflare plan.</p>
   </section>
 
   <h2>Sell, host, and grow</h2>
