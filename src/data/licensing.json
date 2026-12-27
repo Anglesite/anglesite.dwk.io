@@ -1,0 +1,9 @@
+{
+  "default": null,
+  "collections": {},
+  "usage": {
+    "search": "yes",
+    "aiInput": "no",
+    "aiTrain": "no"
+  }
+}

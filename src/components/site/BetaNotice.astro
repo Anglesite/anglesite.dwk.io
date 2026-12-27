@@ -1,0 +1,11 @@
+---
+// One line at the top of each page. It says what this copy is, and links to the main site.
+import { MAIN_SITE, mainSiteURL } from "../../site/shared-pages.ts";
+const mainURL = mainSiteURL(Astro.url.pathname) ?? `${MAIN_SITE}/`;
+---
+
+<p class="beta-notice" data-pagefind-ignore>
+  A pre-release version of the Anglesite Mac app made this copy of the site.
+  <a href="/mac-app-demo/">See what is different here</a>, or
+  <a href={mainURL}>go to the main site</a>.
+</p>

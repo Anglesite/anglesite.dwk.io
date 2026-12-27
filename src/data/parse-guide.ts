@@ -14,6 +14,7 @@ export interface ListItem {
 /** Convert limited inline markdown to HTML and fix internal links. */
 export function md(text: string): string {
   return text
+    .replace(/&(?!#?\w+;)/g, "&amp;")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/(?<!\*)\*([^*]+?)\*(?!\*)/g, "<em>$1</em>")
     .replace(/`(.+?)`/g, "<code>$1</code>")

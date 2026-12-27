@@ -4,7 +4,9 @@
  * Runs WCAG 2.1 AA checks against the built site in `dist/`:
  *
  * 1. Heuristic checks (always run, no install required) — uses `html-validate`
- *    via `scripts/a11y-validate.ts` for heading hierarchy, link text, alt text.
+ *    via `scripts/a11y-validate.ts` for heading hierarchy, link text, alt text,
+ *    plus a contrast check of the design-token pairs in each page's stylesheets
+ *    (#2022) — superseded per page by tiers 2–3's browser-computed contrast.
  * 2. pa11y-ci or pa11y (when installed) — full WCAG 2.1 AA scan including
  *    contrast, ARIA, labels, landmarks. Requires `npm install -D pa11y` or
  *    `pa11y-ci`.
@@ -29,9 +31,8 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
-import { validateHtml, type A11yIssue } from "./a11y-validate.js";
-import { readConfig } from "./config.js";
-import { resolveDistDir } from "./dist-dir.js";
+import { validateContrast, validateHtml, type A11yIssue } from "./a11y-validate";
+import { readConfig } from "./config";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -84,7 +85,7 @@ const SUGGESTIONS: Record<string, string> = {
   "WCAG2AA.Principle1.Guideline1_1.1_1_1.H37": "Add an alt attribute to every img. Decorative images get alt=\"\".",
   "WCAG2AA.Principle1.Guideline1_3.1_3_1.H42": "Use heading tags (h1–h6) in document order so the page outline is clear.",
   "WCAG2AA.Principle1.Guideline1_3.1_3_1.F68": "Associate each form input with a <label for=\"id\"> or wrap it in a label.",
-  "WCAG2AA.Principle1.Guideline1_4.1_4_3": "Increase color contrast to at least 4.5:1 for body text or 3:1 for large text. Use scripts/contrast.ts to find a passing shade.",
+  "WCAG2AA.Principle1.Guideline1_4.1_4_3": "Increase color contrast to at least 4.5:1 for body text or 3:1 for large text.",
   "WCAG2AA.Principle2.Guideline2_4.2_4_1.H64.1": "Provide a unique title attribute on iframes, or use aria-label, so screen readers announce them.",
   "WCAG2AA.Principle2.Guideline2_4.2_4_4.H77,H78,H79,H80,H81": "Make link text describe the destination on its own — no 'click here' or 'read more'.",
   "WCAG2AA.Principle3.Guideline3_1.3_1_1.H57": "Set the lang attribute on the <html> element.",
@@ -186,13 +187,35 @@ export function walkHtml(dir: string): string[] {
 // Heuristic scan (always available)
 // ---------------------------------------------------------------------------
 
+/**
+ * All the CSS a built page loads: its inline `<style>` blocks plus every local
+ * `<link rel="stylesheet">` it references (resolved within `distDir`; remote and missing sheets
+ * are skipped). Feeds the token-contrast check, which needs the page's rules as well as its
+ * `:root` blocks.
+ */
+export function pageCss(html: string, file: string, distDir: string, cache = new Map<string, string>()): string {
+  const parts: string[] = [];
+  for (const [, css] of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) parts.push(css);
+  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+    if (!/\brel\s*=\s*["']?stylesheet\b/i.test(tag)) continue;
+    const href = tag.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const path = (href?.[1] ?? href?.[2] ?? href?.[3])?.split(/[?#]/)[0];
+    if (!path || /^[a-z][\w+.-]*:|^\/\//i.test(path)) continue;
+    const sheet = path.startsWith("/") ? join(distDir, path) : join(dirname(file), path);
+    if (!cache.has(sheet)) cache.set(sheet, existsSync(sheet) ? readFileSync(sheet, "utf-8") : "");
+    parts.push(cache.get(sheet)!);
+  }
+  return parts.join("\n");
+}
+
 export function runHeuristicScan(distDir: string): A11yAuditIssue[] {
   if (!existsSync(distDir)) return [];
   const issues: A11yAuditIssue[] = [];
+  const sheets = new Map<string, string>();
   for (const file of walkHtml(distDir)) {
     const html = readFileSync(file, "utf-8");
     const rel = relative(distDir, file) || file;
-    for (const issue of validateHtml(html)) {
+    for (const issue of [...validateHtml(html), ...validateContrast(pageCss(html, file, distDir, sheets))]) {
       issues.push({
         page: rel,
         rule: issue.rule,
@@ -329,8 +352,15 @@ type Pa11yFn = (target: string, opts?: Record<string, unknown>) => Promise<{ iss
 export async function runPa11yScan(htmlFiles: string[], distDir: string): Promise<A11yAuditIssue[]> {
   let pa11y: Pa11yFn | null = null;
   try {
-    const mod = await import("pa11y" /* @vite-ignore */);
-    pa11y = (mod as { default?: Pa11yFn }).default ?? (mod as Pa11yFn);
+    // A non-literal specifier: `pa11y` isn't a dependency, so a literal `import("pa11y")` fails
+    // `tsc --noEmit` with "Cannot find module" even though the failure is caught at runtime.
+    // Routing through a `const` keeps the specifier optional without a `@ts-expect-error`.
+    const pa11yModuleName = "pa11y";
+    const mod = await import(pa11yModuleName /* @vite-ignore */);
+    // Named `Pa11yFn`, not `typeof pa11y`: a self-referential type query at the assignment site
+    // picks up `pa11y`'s flow-narrowed type (`null`, since this is the first assignment) instead
+    // of its declared union type, which silently collapses everything below to `never`.
+    pa11y = (mod as { default: Pa11yFn }).default ?? (mod as unknown as Pa11yFn);
   } catch {
     return [];
   }
@@ -396,9 +426,7 @@ interface AxeViolation {
   nodes: AxeNode[];
 }
 
-interface ChromiumLauncher {
-  launch: () => Promise<unknown>;
-}
+type ChromiumLauncher = { launch: () => Promise<unknown> };
 type AxeBuilderCtor = new (opts: { page: unknown }) => {
   withTags: (tags: string[]) => { analyze: () => Promise<{ violations: AxeViolation[] }> };
 };
@@ -407,10 +435,17 @@ export async function runAxeScan(htmlFiles: string[], distDir: string): Promise<
   let chromium: ChromiumLauncher | null = null;
   let AxeBuilder: AxeBuilderCtor | null = null;
   try {
-    const playwright = await import("playwright" /* @vite-ignore */);
+    // Non-literal specifiers — see the identical note in `runPa11yScan` above. Neither
+    // `playwright` nor `@axe-core/playwright` is a dependency of this template. Named type
+    // aliases (`ChromiumLauncher`/`AxeBuilderCtor`), not `typeof chromium`/`typeof AxeBuilder` —
+    // see the identical note in `runPa11yScan` about self-referential type queries collapsing to
+    // `never`.
+    const playwrightModuleName = "playwright";
+    const axeCoreModuleName = "@axe-core/playwright";
+    const playwright = await import(playwrightModuleName /* @vite-ignore */);
     chromium = (playwright as { chromium: ChromiumLauncher }).chromium;
-    const axeMod = await import("@axe-core/playwright" /* @vite-ignore */);
-    AxeBuilder = (axeMod as { default?: AxeBuilderCtor }).default ?? (axeMod as AxeBuilderCtor);
+    const axeMod = await import(axeCoreModuleName /* @vite-ignore */);
+    AxeBuilder = (axeMod as { default: AxeBuilderCtor }).default ?? (axeMod as unknown as AxeBuilderCtor);
   } catch {
     return [];
   }
@@ -436,7 +471,7 @@ export async function runAxeScan(htmlFiles: string[], distDir: string): Promise<
               rule: v.id,
               severity: classifyAxeSeverity(v.impact),
               message: v.help,
-              wcag: (v.tags ?? []).filter((t) => t.startsWith("wcag")),
+              wcag: (v.tags ?? []).filter((t: string) => t.startsWith("wcag")),
               selector: node.target?.join(" ") ?? undefined,
               context: node.html,
               suggestion: suggestFix(v.id, v.help),
@@ -464,11 +499,32 @@ export async function runAxeScan(htmlFiles: string[], distDir: string): Promise<
 }
 
 // ---------------------------------------------------------------------------
+// Tier dedup
+// ---------------------------------------------------------------------------
+
+/** Whether a tier-2/3 finding is a contrast failure: axe's `color-contrast`, or a pa11y code for
+ * WCAG SC 1.4.3 (`…Guideline1_4.1_4_3…`). */
+function isBrowserContrast(issue: A11yAuditIssue): boolean {
+  return issue.tool !== "heuristic" && (issue.rule === "color-contrast" || issue.rule.includes("1_4_3"));
+}
+
+/**
+ * Drops the heuristic token-contrast findings (#2022) for every page where pa11y or axe-core
+ * reported contrast themselves: their browser-computed result sees the real cascade, so it wins.
+ * Pages those tools didn't flag keep the heuristic findings.
+ */
+export function dedupContrast(issues: A11yAuditIssue[]): A11yAuditIssue[] {
+  const browserChecked = new Set(issues.filter(isBrowserContrast).map((issue) => issue.page));
+  return issues.filter(
+    (issue) => !(issue.tool === "heuristic" && issue.rule === "color-contrast" && browserChecked.has(issue.page)),
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Main entry point
 // ---------------------------------------------------------------------------
 
-export async function runAudit(baseDir = "dist"): Promise<A11yAuditReport> {
-  const distDir = resolveDistDir(baseDir);
+export async function runAudit(distDir = "dist"): Promise<A11yAuditReport> {
   const toolsRun: Array<"heuristic" | "pa11y" | "axe-core"> = [];
   const issues: A11yAuditIssue[] = [];
 
@@ -491,7 +547,7 @@ export async function runAudit(baseDir = "dist"): Promise<A11yAuditReport> {
     issues.push(...axeIssues);
   }
 
-  return aggregateReport(issues, toolsRun);
+  return aggregateReport(dedupContrast(issues), toolsRun);
 }
 
 async function isPackageAvailable(name: string): Promise<boolean> {

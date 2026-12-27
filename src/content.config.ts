@@ -1,238 +1,216 @@
-/**
- * Astro content collection schemas.
- *
- * Validates frontmatter at build time for all Markdoc files in
- * `src/content/`. The Zod schema here must stay in sync with the
- * Keystatic field definitions in `keystatic.config.ts`.
- *
- * @see https://docs.astro.build/en/guides/content-collections/
- * @module
- */
-
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { existsSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
-
-const CONTENT_PATTERN = ["**/*.{md,mdoc}", "!**/_*", "!**/_*/**"];
-
-/**
- * Recursively check whether a directory contains any non-underscored
- * `.md` / `.mdoc` files.
- */
-function hasContentFiles(base: string): boolean {
-  if (!existsSync(base)) return false;
-  for (const entry of readdirSync(base, { withFileTypes: true })) {
-    if (entry.name.startsWith("_") || entry.name.startsWith(".")) continue;
-    const childPath = join(base, entry.name);
-    if (entry.isDirectory()) {
-      if (hasContentFiles(childPath)) return true;
-    } else if (/\.(md|mdoc)$/.test(entry.name)) {
-      return true;
-    }
-  }
-  return false;
-}
+import { z } from "astro/zod";
+import { readConfig } from "../scripts/config.ts";
+import { createContentAPILoader } from "./lib/content-loader";
+import { socialFields, notesSchema, articlesSchema } from "./lib/content-schemas.ts";
 
 /**
- * Wrap Astro's glob loader so empty content directories don't emit
- * `[glob-loader] No files found matching ...` warnings during dev. When the
- * directory has no matching files yet, fall back to a no-op loader that
- * registers an empty collection.
+ * Picks the CMS content-API loader when `.site-config`'s `CMS_CONTENT_API_URL` is set (CMS mode,
+ * slice 4), otherwise the existing `glob()` loader (today's behavior, unchanged for every
+ * un-provisioned site). Same zod schema validates entries from either loader (#799 §C.4).
  */
-function safeGlob(opts: { base: string }) {
-  const absolute = resolve(process.cwd(), opts.base);
-  if (hasContentFiles(absolute)) {
-    return glob({ pattern: CONTENT_PATTERN, base: opts.base });
-  }
-  return {
-    name: "empty-content-loader",
-    load: async () => {
-      // Intentionally empty: the directory has no entries yet.
-    },
-  };
+function collectionLoader(name: string) {
+  const apiURL = readConfig("CMS_CONTENT_API_URL");
+  return apiURL ? createContentAPILoader(name, { apiURL }) : glob({ pattern: "**/*.md", base: `./src/content/${name}` });
 }
 
-const posts = defineCollection({
-  loader: safeGlob({ base: "./src/content/posts" }),
+// Blog posts live as Markdown in src/content/blog/. The glob loader derives each
+// entry's `id` from its filename (e.g. welcome-to-your-blog.md -> "welcome-to-your-blog"),
+// which becomes the /blog/<id>/ URL.
+const blog = defineCollection({
+  loader: collectionLoader("blog"),
   schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    // #2557: `typography: false` shows this post exactly as written (scripts/typography.ts). The
+    // registry-backed collections below carry the same field from ContentTypeRegistry (#2566).
+    typography: z.boolean().optional(),
     title: z.string(),
-    description: z.string(),
-    publishDate: z.string().transform((str) => new Date(str)),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    tags: z.array(z.string()).default([]),
+    pubDate: z.coerce.date(),
+    // #1995: when the owner last changed the post for readers. Same name as in `articles`.
+    updated: z.coerce.date().optional(),
+    description: z.string().optional(),
     draft: z.boolean().default(false),
-    sendNewsletter: z.boolean().default(false),
-    comments: z.boolean().default(true),
-    syndication: z.array(z.string().url()).default([]),
-    tier: z.enum(["public", "premium"]).default("public"),
-    publicPreview: z.number().int().min(0).default(2),
-  }),
+  }).strict(),
 });
 
-const services = defineCollection({
-  loader: safeGlob({ base: "./src/content/services" }),
-  schema: z.object({
-    name: z.string(),
-    description: z.string(),
-    price: z.string().optional(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    order: z.number().default(0),
-  }),
+const notes = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+  schema: notesSchema,
 });
 
-const team = defineCollection({
-  loader: safeGlob({ base: "./src/content/team" }),
-  schema: z.object({
-    name: z.string(),
-    role: z.string().optional(),
-    bio: z.string().optional(),
-    photo: z.string().optional(),
-    photoAlt: z.string().optional(),
-    order: z.number().default(0),
-  }),
+const articles = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
+  schema: articlesSchema,
 });
 
-const testimonials = defineCollection({
-  loader: safeGlob({ base: "./src/content/testimonials" }),
+const photos = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/photos" }),
   schema: z.object({
-    author: z.string(),
-    quote: z.string(),
-    attribution: z.string().optional(),
-    date: z.string().transform((str) => new Date(str)).optional(),
-    rating: z.number().min(1).max(5).optional(),
-  }),
-});
-
-const gallery = defineCollection({
-  loader: safeGlob({ base: "./src/content/gallery" }),
-  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
     image: z.string(),
-    alt: z.string(),
     caption: z.string().optional(),
-    category: z.string().optional(),
-    order: z.number().default(0),
-  }),
+    publishDate: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const albums = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/albums" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    title: z.string(),
+    images: z.array(z.string()),
+    publishDate: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const bookmarks = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/bookmarks" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    bookmarkOf: z.string().url(),
+    title: z.string().optional(),
+    // Root-relative path to the bookmarked page's Open Graph card image, downloaded into
+    // `public/images/` by quick capture (#1451) — same convention as `photos`' own `image`, and
+    // rendered by `Hentry.astro`/`IndexEntry.astro`'s existing `u-photo` handling. Optional: a
+    // page with no `og:image`, or one that couldn't be fetched, still makes a valid link post.
+    image: z.string().optional(),
+    publishDate: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const replies = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/replies" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    inReplyTo: z.string().url(),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const likes = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/likes" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    likeOf: z.string().url(),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const rsvps = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/rsvps" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    inReplyTo: z.string().url(),
+    rsvp: z.enum(["yes", "no", "maybe", "interested"]),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const checkins = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/checkins" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    location: z.string(),
+    venueUrl: z.string().url().optional(),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const reposts = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/reposts" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    repostOf: z.string().url(),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+    draft: z.boolean().default(false),
+  }).strict(),
+});
+
+const announcements = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/announcements" }),
+  schema: z.object({
+    ...socialFields,
+    lang: z.string().optional(),
+    title: z.string(),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+  }).strict(),
 });
 
 const events = defineCollection({
-  loader: safeGlob({ base: "./src/content/events" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/events" }),
   schema: z.object({
-    title: z.string(),
-    date: z.string().transform((str) => new Date(str)),
-    time: z.string().optional(),
-    endTime: z.string().optional(),
+    ...socialFields,
+    lang: z.string().optional(),
+    name: z.string(),
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),
     location: z.string().optional(),
-    description: z.string(),
-    recurring: z.string().optional(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-  }),
+    typography: z.boolean().optional(),
+  }).strict(),
 });
 
-const faq = defineCollection({
-  loader: safeGlob({ base: "./src/content/faq" }),
+const reviews = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/reviews" }),
   schema: z.object({
-    question: z.string(),
-    answer: z.string(),
-    category: z.string().optional(),
-    order: z.number().default(0),
-  }),
+    ...socialFields,
+    lang: z.string().optional(),
+    itemReviewed: z.string(),
+    rating: z.number(),
+    publishDate: z.coerce.date(),
+    typography: z.boolean().optional(),
+  }).strict(),
 });
 
-const menus = defineCollection({
-  loader: safeGlob({ base: "./src/content/menus" }),
+const members = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/members" }),
   schema: z.object({
+    ...socialFields,
     name: z.string(),
-    description: z.string().optional(),
-    order: z.number().default(0),
-    layout: z.enum(["scroll", "tabs", "pages"]).optional(),
-    menuType: z
-      .enum([
-        "standard",
-        "daily-specials",
-        "seasonal",
-        "kids",
-        "catering",
-        "wine-cocktails",
-      ])
-      .default("standard"),
-  }),
+    role: z.string().optional(),
+    joinedDate: z.coerce.date(),
+    photo: z.string().optional(),
+    links: z.array(z.string()).optional(),
+  }).strict(),
 });
 
-const menuSections = defineCollection({
-  loader: safeGlob({ base: "./src/content/menuSections" }),
+const blogroll = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blogroll" }),
   schema: z.object({
+    ...socialFields,
     name: z.string(),
-    menu: z.string().optional(),
-    description: z.string().optional(),
-    order: z.number().default(0),
-  }),
+    url: z.string().url(),
+    feedURL: z.string().url().optional(),
+    addedDate: z.coerce.date(),
+  }).strict(),
 });
 
-const menuItems = defineCollection({
-  loader: safeGlob({ base: "./src/content/menuItems" }),
-  schema: z.object({
-    name: z.string(),
-    section: z.string().optional(),
-    description: z.string().optional(),
-    price: z.string().optional(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    dietary: z.array(z.string()).default([]),
-    customTags: z
-      .array(
-        z.object({
-          label: z.string(),
-          icon: z.string().optional(),
-          color: z.string().optional(),
-        }),
-      )
-      .default([]),
-    available: z.boolean().default(true),
-    order: z.number().default(0),
-  }),
-});
-
-const products = defineCollection({
-  loader: safeGlob({ base: "./src/content/products" }),
-  schema: z.object({
-    name: z.string(),
-    description: z.string(),
-    price: z.number(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    weight: z.number().optional(),
-    order: z.number().default(0),
-  }),
-});
-
-const experiments = defineCollection({
-  loader: safeGlob({ base: "./src/content/experiments" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.string().transform((str) => new Date(str)),
-    tags: z.array(z.string()).default([]),
-    library: z.string().optional(),
-    thumbnail: z.string().optional(),
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = {
-  posts,
-  services,
-  team,
-  testimonials,
-  gallery,
-  events,
-  menus,
-  menuSections,
-  menuItems,
-  faq,
-  products,
-  experiments,
-};
+export const collections = { blog, notes, articles, photos, albums, bookmarks, replies, likes, rsvps, checkins, reposts, announcements, events, reviews, members, blogroll };

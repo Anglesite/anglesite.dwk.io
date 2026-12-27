@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DraftBadge from "../../components/DraftBadge.astro";
+import { typeset } from "../../../scripts/typography.ts";
+
+const posts = (
+  await getCollection("blog", ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Blog" description="Read the latest posts and updates.">
+  <h1>Blog</h1>
+  <p><a href="/blog/rss.xml">Subscribe (RSS)</a> · <a href="/search/">Search the archive</a></p>
+  {
+    posts.length === 0 ? (
+      <p>No posts yet. Add a Markdown file in <code>src/content/blog/</code> to get started.</p>
+    ) : (
+      <ul>
+        {posts.map((post) => (
+          <li>
+            <DraftBadge draft={post.data.draft} />
+            <a href={`/blog/${post.id}/`}>{typeset(post.data.title, post.data)}</a>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+            </time>
+            {post.data.description && <p>{typeset(post.data.description, post.data)}</p>}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

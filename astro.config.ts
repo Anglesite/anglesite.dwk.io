@@ -1,120 +1,106 @@
-/**
- * Astro configuration for an Anglesite-managed website.
- *
- * Reads site identity from `.site-config` (written by `/anglesite:start`).
- * In dev mode, enables Keystatic CMS, local HTTPS via mkcert, and server
- * output. In production, builds static HTML with no client JavaScript.
- *
- * @see https://docs.astro.build/en/reference/configuration-reference/
- * @module
- */
-
-import { defineConfig, sessionDrivers } from "astro/config";
-import react from "@astrojs/react";
-import markdoc from "@astrojs/markdoc";
+import { existsSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 import keystatic from "@keystatic/astro";
-import sitemap from "@astrojs/sitemap";
-import anglesiteToolbar from "./src/integrations/anglesite-toolbar";
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { lastModified } from "./src/lib/last-modified";
+import react from "@astrojs/react";
+import { readConfig } from "./scripts/config.ts";
+import { readAnglesiteConfig } from "./scripts/anglesite-config.ts";
+import anglesiteHarness from "./scripts/anglesite-harness.ts";
+import redirects from "./scripts/redirects.ts";
+import remarkEmbeds from "./scripts/remark-embeds.ts";
+import remarkTypography from "./scripts/remark-typography.ts";
+import co2Badge from "./scripts/co2-badge.ts";
+import { isKeystaticDev } from "./scripts/keystatic-gate.ts";
 
-import cloudflare from "@astrojs/cloudflare";
+// The deploy step writes the real domain into `.site-config` (SITE_URL=…) before build.
+// Absent that, feeds carry a placeholder host — fine for a not-yet-deployed scaffold.
+const site = readConfig("SITE_URL") ?? "https://example.com";
 
-/** True when running `astro dev`, false during `astro build`. */
-const isDev =
-  process.argv[1]?.includes("astro") && process.argv.includes("dev");
+// Keystatic's /keystatic admin UI is dev-only (see scripts/keystatic-gate.ts, unit-tested):
+// gated on the `astro dev` CLI subcommand via process.argv (Astro's own defineConfig doesn't
+// support a function-form config in this version — see git history for why that approach was
+// tried and reverted). This keeps production builds pure static output with no server adapter:
+// `react()`/`keystatic()` are never registered outside `astro dev`, so `astro build` (with any
+// --mode) never sees their routes at all.
+const isDev = isKeystaticDev(process.argv);
+
+// #1279: mirrors BaseLayout.astro's own read of the same flag — needed here too because
+// webmcpChunkPrune (below) has to decide, at the end of every real build, whether to delete the
+// webmcp tool script's compiled chunk.
+const webmcpEnabled = readAnglesiteConfig(process.cwd()).experimental?.webmcp === true;
 
 /**
- * Read a value from `.site-config` (KEY=value format, one per line).
- *
- * @param key - The config key to look up (e.g. `"SITE_DOMAIN"`)
- * @returns The trimmed value, or `undefined` if the file or key is missing
+ * #1279: Astro bundles every <script> it finds in a component's template regardless of a
+ * surrounding runtime conditional — it can't know `webmcpEnabled`'s value at its own compile
+ * step, so the webmcp tool script still gets written to dist/_astro/ even when no page's HTML
+ * ever references it. This integration deletes that orphan chunk after the build when the
+ * feature is off, so an opted-out site ships nothing at all, not just an unlinked file.
  */
-function readConfig(key: string): string | undefined {
-  const configPath = resolve(process.cwd(), ".site-config");
-  if (!existsSync(configPath)) return undefined;
-  const content = readFileSync(configPath, "utf-8");
-  const match = content.match(new RegExp(`^${key}=(.+)$`, "m"));
-  return match?.[1]?.trim();
+function webmcpChunkPrune(enabled: boolean) {
+  return {
+    name: "webmcp-chunk-prune",
+    hooks: {
+      "astro:build:done": async ({ dir }: { dir: URL }) => {
+        if (enabled) return;
+        // Scoped to dist/_astro/ — where Astro actually places hoisted script chunks — rather
+        // than the whole dist/ tree, so this can never touch an unrelated .js file an owner
+        // placed under public/ that happens to contain the marker string.
+        const astroDir = join(fileURLToPath(dir), "_astro");
+        if (existsSync(astroDir)) pruneMarkedFiles(astroDir, "anglesite_search_posts");
+      },
+    },
+  };
 }
 
-/**
- * Load mkcert TLS certificates for local HTTPS.
- *
- * Looks for `cert.pem` and `key.pem` in the `.certs/` directory
- * (created by `scripts/setup.sh`). Returns `undefined` if either
- * file is missing, which disables HTTPS in the dev server.
- *
- * @returns Vite HTTPS config object, or `undefined`
- */
-function getHttpsConfig() {
-  const dir = resolve(process.cwd(), ".certs");
-  const cert = resolve(dir, "cert.pem");
-  const key = resolve(dir, "key.pem");
-  if (existsSync(cert) && existsSync(key)) {
-    return { cert: readFileSync(cert), key: readFileSync(key) };
+function pruneMarkedFiles(dirPath: string, marker: string): void {
+  for (const entry of readdirSync(dirPath, { withFileTypes: true })) {
+    const full = join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      pruneMarkedFiles(full, marker);
+    } else if (entry.isFile() && full.endsWith(".js")) {
+      const content = readFileSync(full, "utf-8");
+      if (content.includes(marker)) unlinkSync(full);
+    }
   }
-  return undefined;
 }
-
-/**
- * Stamp each sitemap entry with its page's last git commit time (see
- * src/lib/last-modified.ts, also used for JSON-LD `dateModified`). Falls back
- * to build time when git knows none of the page's files. Existing `lastmod`
- * values on the item (e.g. set by another integration) are preserved.
- */
-function makeLastmodSerializer() {
-  const buildTime = new Date().toISOString();
-  return (item: { url: string; lastmod?: string }) =>
-    item.lastmod ? item : { ...item, lastmod: lastModified(item.url) ?? buildTime };
-}
-
-const siteDomain = readConfig("SITE_DOMAIN");
-const devHostname = readConfig("DEV_HOSTNAME") ?? "localhost";
-const siteUrl = siteDomain
-  ? `https://${siteDomain}`
-  : isDev
-    ? `https://${devHostname}`
-    : "http://localhost:4321"; // fallback for build without domain
 
 export default defineConfig({
-  site: siteUrl,
-  devToolbar: { enabled: isDev },
-  // Astro 7 changed the default to "jsx", which drops whitespace between
-  // inline elements ("<strong>a</strong> <em>b</em>" → "ab"). Keep the
-  // Astro 6 behavior so existing copy renders the same.
-  compressHTML: true,
-  output: isDev ? "server" : "static",
-  // The site never uses Astro sessions. Naming a non-KV driver stops
-  // @astrojs/cloudflare from adding its default `SESSION` KV binding. That
-  // binding has no ID, so Wrangler tries to create the namespace on each
-  // upload and fails with "a namespace with this account ID and title
-  // already exists [code: 10014]". Same setting as the Anglesite template.
-  session: { driver: sessionDrivers.lruCache() },
+  site,
   integrations: [
-    react(),
-    markdoc(),
-    ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
-    sitemap({
-      serialize: makeLastmodSerializer(),
-      // Form error pages are noindex: keep them out of the sitemap.
-      filter: (page) => !/\/(contact|review)\/error\//.test(page),
-    }),
+    anglesiteHarness(),
+    redirects(),
+    co2Badge(),
+    webmcpChunkPrune(webmcpEnabled),
+    ...(isDev ? [react(), keystatic()] : []),
   ],
+  // Astro 7's default markdown processor (Sätteri) no longer carries remark itself, so custom
+  // remark plugins go through `unified()` from `@astrojs/markdown-remark`, an explicit
+  // dependency (#682) — the top-level `markdown.remarkPlugins` shorthand is deprecated (#1079).
+  // #2557: typography is polytypo's, by each page's language (scripts/remark-typography.ts), so
+  // Astro's English-only SmartyPants is off. remarkTypography reads the page's source, so it runs
+  // before remarkEmbeds changes the tree.
+  markdown: {
+    processor: unified({ smartypants: false, remarkPlugins: [remarkTypography, remarkEmbeds] }),
+  },
   vite: {
-    server: { https: getHttpsConfig() },
     build: {
-      // Never inline scripts or fonts: public/_headers sets a strict CSP
-      // (script-src 'self'; font-src 'self'), which blocks inline <script>
-      // and data: font URIs. Emitting them as /_astro/* files keeps them
-      // same-origin. Other assets keep the default 4 KB inline threshold.
-      assetsInlineLimit: (filePath: string) =>
-        /\.(js|woff2?)$/.test(filePath) ? false : undefined,
+      // #1279: keep hoisted <script> chunks (Astro names them after their originating .astro
+      // file, not the script's own filename — e.g. `BaseLayout.astro_astro_type_script_…js` for
+      // the webmcp tool-registration script referenced from every page via BaseLayout) as
+      // external, browser-cacheable files rather than letting Astro's default < 4KB inlining
+      // duplicate their compiled output into every page's HTML. This isn't just a caching/
+      // duplication nicety: the webmcp script chunk (~3.1KB) is *under* Astro's 4KB default
+      // inline threshold, and this template's generated CSP (`script-src 'self'`, no
+      // `'unsafe-inline'`, no hashes — see scripts/csp.ts) would silently block an inlined
+      // `<script>` at runtime, with no build error and no test failure to catch it. Don't revert
+      // this override as a stray perf tweak — it's load-bearing for CSP compliance. Matches on
+      // the `_astro_type_script_` token Astro/Vite give every such chunk, so this doesn't regress
+      // (or need updating) if a script's compiled size later drifts across the 4KB threshold, or
+      // a future script is added elsewhere. Other small assets (images, etc.) keep Vite's
+      // default inlining — this returns `undefined` for anything that isn't a script chunk.
+      assetsInlineLimit: (filePath) => (filePath.includes("_astro_type_script_") ? false : undefined),
     },
   },
-  // prerenderEnvironment: "node" keeps the prerender step in Node so the
-  // adapter doesn't spin up a workerd-based preview server that conflicts
-  // with the custom worker entry in worker/site-entry.js.
-  adapter: cloudflare({ prerenderEnvironment: "node" }),
 });

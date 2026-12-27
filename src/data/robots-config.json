@@ -1,0 +1,64 @@
+{
+  "noindex": [
+    {
+      "path": "/resume/",
+      "source": {
+        "kind": "page",
+        "file": "src/pages/resume.astro"
+      }
+    },
+    {
+      "path": "/community/about/",
+      "source": {
+        "kind": "page",
+        "file": "src/pages/community/about.md"
+      }
+    },
+    {
+      "path": "/community/members/",
+      "source": {
+        "kind": "page",
+        "file": "src/pages/community/members.astro"
+      }
+    },
+    {
+      "path": "/community/timeline/",
+      "source": {
+        "kind": "page",
+        "file": "src/pages/community/timeline.astro"
+      }
+    },
+    {
+      "path": "/contact/",
+      "source": {
+        "kind": "page",
+        "file": "src/pages/contact.astro"
+      }
+    },
+    {
+      "path": "/review/",
+      "source": {
+        "kind": "page",
+        "file": "src/pages/review.astro"
+      }
+    },
+    {
+      "path": "/events/sample-event/",
+      "source": {
+        "kind": "collection",
+        "collection": "events",
+        "id": "sample-event"
+      }
+    },
+    {
+      "path": "/reviews/sample-review/",
+      "source": {
+        "kind": "collection",
+        "collection": "reviews",
+        "id": "sample-review"
+      }
+    }
+  ],
+  "disallow": [],
+  "extra": []
+}

@@ -1,0 +1,144 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Schema } from "astro-seo-schema";
+import type { HentryCollection } from "../lib/collections.ts";
+import { entrySchema, type HentryData } from "../lib/schema.ts";
+import { ownerName } from "../lib/profile.ts";
+import { licenseFor } from "../lib/licensing-data.ts";
+import { shareImageIn } from "../lib/share-image.ts";
+import { tagSlug } from "../lib/tags.ts";
+import BaseLayout from "./BaseLayout.astro";
+import SyndicationLinks from "../components/SyndicationLinks.astro";
+import DraftBadge from "../components/DraftBadge.astro";
+import LicenseLink from "../components/LicenseLink.astro";
+import EmbedCard from "../components/EmbedCard.astro";
+import { snapshotKey } from "../../scripts/embeds/adapters";
+import { loadAllSnapshots } from "../../scripts/embeds/store";
+import { readConfig } from "../../scripts/config.ts";
+import { typeset } from "../../scripts/typography.ts";
+import Interactions from "../components/Interactions.astro";
+
+interface Props {
+  entry: CollectionEntry<HentryCollection>;
+}
+
+// Flattened view of the eleven-collection h-entry union — all fields optional; `entry` stays strictly typed above.
+interface HentryFields {
+  title?: string;
+  summary?: string;
+  caption?: string;
+  publishDate?: Date;
+  updated?: Date;
+  image?: string;
+  images?: string[];
+  tags?: string[];
+  bookmarkOf?: string;
+  inReplyTo?: string;
+  likeOf?: string;
+  rsvp?: string;
+  location?: string;
+  venueUrl?: string;
+  repostOf?: string;
+  syndication?: string[];
+  draft?: boolean;
+  lang?: string;
+  // `false` shows this entry exactly as written; missing means on (#2557, #2566).
+  typography?: boolean;
+}
+
+const { entry } = Astro.props;
+const d: HentryFields = entry.data;
+// #2557: typeset by the entry's language; the entry's source keeps what the owner typed.
+const title = typeset(d.title, d);
+const iso = d.publishDate ? d.publishDate.toISOString() : undefined;
+const human = d.publishDate
+  ? d.publishDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  : undefined;
+// Only articles are long-form pages with an `updated` date, so only they carry Open Graph's
+// `article:` tags; every other collection stays a plain "website" page (#1995).
+const isArticle = entry.collection === "articles";
+const images: string[] = Array.isArray(d.images) ? d.images : [];
+const tags: string[] = Array.isArray(d.tags) ? d.tags : [];
+
+// schema.org JSON-LD twin of the mf2 markup (V-1.8). `entry.collection` discriminates which
+// h-entry vocabulary this is; `entrySchema` returns null for likes (no rich-result type).
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const license = licenseFor(entry.collection);
+const jsonLd = entrySchema(entry.collection, entry.data as HentryData, {
+  url: canonical,
+  site: Astro.site,
+  authorName: ownerName(),
+  license: license?.url,
+});
+
+// Reply context (#682). Snapshots are read from src/embeds/ — committed, never fetched. With no
+// snapshot for a cited URL these fall through to the bare links this layout has always rendered.
+const snapshots = loadAllSnapshots(process.cwd());
+const inlineVideo = (readConfig("EMBED_VIDEO_INLINE") ?? "").trim().toLowerCase() === "true";
+// `snapshotKey` on both sides of the lookup, exactly as the remark plugin does it — a cited URL
+// pasted with tracking parameters, in a short form, or with a stray trailing slash must resolve
+// to the same snapshot as its canonical spelling.
+const cited = (url: string | undefined) => (url ? (snapshots.get(snapshotKey(url)) ?? null) : null);
+const bookmarkCite = cited(d.bookmarkOf);
+const replyCite = cited(d.inReplyTo);
+const likeCite = cited(d.likeOf);
+const repostCite = cited(d.repostOf);
+---
+
+<BaseLayout
+  title={title ?? "Post"}
+  description={d.summary}
+  license={license}
+  lang={d.lang || undefined}
+  typography={d.typography}
+  documentPath={Astro.url.pathname}
+  documentDate={d.publishDate}
+  image={d.image ?? images[0] ?? shareImageIn(entry.body)}
+  ogType={isArticle ? "article" : undefined}
+  publishedTime={isArticle ? d.publishDate : undefined}
+  modifiedTime={isArticle ? d.updated : undefined}
+>
+  {jsonLd && <Schema slot="head" item={jsonLd} />}
+  <article class="h-entry">
+    <DraftBadge draft={d.draft} />
+    {title && <h1 class="p-name">{title}</h1>}
+    {d.image && <img class="u-photo" src={d.image} alt={d.caption ?? ""} />}
+    {images.map((src) => <img class="u-photo" src={src} alt="" />)}
+    {d.bookmarkOf && (bookmarkCite
+      ? <EmbedCard snapshot={bookmarkCite} citeClass="u-bookmark-of" inlineVideo={inlineVideo} />
+      : <a class="u-bookmark-of" href={d.bookmarkOf}>{d.bookmarkOf}</a>)}
+    {d.inReplyTo && (replyCite
+      ? <EmbedCard snapshot={replyCite} citeClass="u-in-reply-to" inlineVideo={inlineVideo} />
+      : <a class="u-in-reply-to" href={d.inReplyTo}>In reply to</a>)}
+    {d.likeOf && (likeCite
+      ? <EmbedCard snapshot={likeCite} citeClass="u-like-of" inlineVideo={inlineVideo} />
+      : <a class="u-like-of" href={d.likeOf}>Liked this</a>)}
+    {d.repostOf && (repostCite
+      ? <EmbedCard snapshot={repostCite} citeClass="u-repost-of" inlineVideo={inlineVideo} />
+      : <a class="u-repost-of" href={d.repostOf}>Reposted this</a>)}
+    {d.rsvp && <data class="p-rsvp" value={d.rsvp}>RSVP: {d.rsvp.charAt(0).toUpperCase() + d.rsvp.slice(1)}</data>}
+    {d.location && <span class="p-location h-card">{d.location}</span>}
+    {d.venueUrl && <a class="u-in-reply-to" href={d.venueUrl}>{d.venueUrl}</a>}
+    {(d.summary ?? d.caption) && <p class="p-summary">{d.summary ?? d.caption}</p>}
+    <div class="e-content"><slot /></div>
+    {/* The permalink (u-url) is unconditional — every entry has one regardless of whether
+        it carries a visible date; the dt-published time renders inside it when present. */}
+    <a class="u-url" href={Astro.url.pathname}>
+      {iso && <time class="dt-published" datetime={iso}>{human}</time>}
+    </a>
+    {tags.length > 0 && (
+      <ul class="tags">
+        {/* href uses `tagSlug`, not the verbatim tag — must match `tags/[tag]/index.astro`'s
+            `getStaticPaths` params exactly (see `tags.ts`'s `tagSlug` for why: a raw "/" or "#"
+            in the tag text either crashes the build or 404s). The link TEXT stays the verbatim
+            tag — it's the mf2 `p-category` value and must remain human-readable. The trailing
+            slash matches this site's directory-style build output (see `blog/index.astro`'s
+            `/blog/${post.id}/` links). */}
+        {tags.map((t) => <li><a class="p-category" href={`/tags/${tagSlug(t)}/`}>{t}</a></li>)}
+      </ul>
+    )}
+    <LicenseLink license={license} />
+    <SyndicationLinks urls={d.syndication} />
+    <Interactions canonical={canonical} />
+  </article>
+</BaseLayout>

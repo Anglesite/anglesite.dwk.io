@@ -1,237 +1,253 @@
 ---
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { lastModified } from "../lib/last-modified";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Hcard from "../components/Hcard.astro";
+import Rights from "../components/Rights.astro";
+import { readConfig, siteLang } from "../../scripts/config";
+import { readAnglesiteConfig, pickRunningExperiment } from "../../scripts/anglesite-config";
+import { GOAL_BEACON_SCRIPT_PATH } from "../../scripts/experiments-paths.ts";
+import { licensingPolicy, siteLicense } from "../lib/licensing-data.ts";
+import { headLicense, type LicenseRef } from "../lib/licensing.ts";
+import { rslPublished } from "../lib/rsl.ts";
+import { readRobotsConfig, isNoindexed } from "../lib/robots-config.ts";
+import { pageShareImage } from "../lib/share-image.ts";
+import { standardSiteDocumentURI, standardSitePublicationURI } from "../../scripts/standard-site.ts";
+import { typeset } from "../../scripts/typography.ts";
+import { relMeLinks } from "../lib/profile-links.ts";
+import BetaNotice from "../components/site/BetaNotice.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import { cardImage } from "../site/card-image.ts";
+import { mainSiteURL } from "../site/shared-pages.ts";
+import { pageGraph } from "../site/page-graph.ts";
+// anglesite:imports — integration component imports are injected here on setup
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
+  /**
+   * The license this page advertises in <head>. Omit the prop to inherit the site default
+   * (ordinary pages); pass null to advertise nothing (an entry in a non-asserting collection);
+   * pass a ref to override (an entry with its own license).
+   */
+  license?: LicenseRef | null;
+  /**
+   * The language this page declares via <html lang>. Omit to inherit the site default
+   * (siteLang()); pass an explicit BCP-47 tag to override it. An empty string is treated the
+   * same as omitted — per-page frontmatter can hold an explicit "" meaning "inherit," and that
+   * must not render <html lang="">, so this uses `||`, never `??`.
+   */
+  lang?: string;
+  /**
+   * `false` when the page or entry opted out of automatic typography (#2557) with
+   * `typography: false` in its frontmatter: its title and description are then shown as written.
+   */
+  typography?: boolean;
+  /**
+   * The current page's canonical URL path (e.g. `/blog/hello-world/`), when this page has a
+   * `site.standard.document` record (#1231's post-deploy pass publishes one per eligible post).
+   * Omit for pages with no document — the index, tag pages, admin-ish routes, etc.
+   */
+  documentPath?: string;
+  /** The date of the entry on this page, as its record's key needs it (#2819). Omit it for an
+   * entry that has no publish date, such as an event. */
+  documentDate?: Date;
+  /** Root-relative path to this page's social preview image (e.g. `/images/photo.jpg`) — renders
+   * `og:image`. Omit it to share the first large picture written in the page's own file (#1995);
+   * a page with neither has no `og:image`. */
   image?: string;
+  /** The `og:type` this page advertises. Defaults to "website"; blog posts and articles
+   * pass "article". */
+  ogType?: string;
+  /** When this page was first published — renders `article:published_time`. Blog posts and
+   * articles pass their own date; omit for every other page, which then carries no `article:`
+   * tag at all. */
+  publishedTime?: Date;
+  /** When this page was last changed in a way readers should know about — renders
+   * `article:modified_time` (#1995). Comes from the entry's optional `updated` date, or
+   * on an EmDash site from the article's last save; omit when there is none. */
+  modifiedTime?: Date;
+  /**
+   * Overrides the canonical URL this page advertises, as a root-relative path (e.g. `/pricing`).
+   * Omit for ordinary pages, which canonicalize to their own URL. Set by a scaffolded A/B-test
+   * variant page (#1270 slice 5) to point back at the control page it was duplicated from — a
+   * variant must never rank in search as a distinct page from its control.
+   */
+  canonicalPath?: string;
+  /** The page's own schema.org data. A page without it gets a basic WebPage entry. */
   jsonLd?: Record<string, unknown>;
-  /** Ask search engines not to index this page (for example, the 404 page). */
+  /** Asks search engines not to index this page. The 404 page uses it. To hide any other page, use
+   * src/data/robots-config.json, because that also takes the page out of the sitemap. */
   noindex?: boolean;
 }
 
-const { title, description, image, jsonLd, noindex = false } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-// Auto-resolve OG image: custom image > per-page generated > site-wide default
-function resolveOgImage(pathname: string, customImage?: string): string {
-  if (customImage) return customImage;
-  const slug = pathname.replace(/^\/+|\/+$/g, "") || "index";
-  // Per-page OG image generated by npm run ai-og
-  const perPage = `/images/og/${slug}.png`;
-  if (existsSync(resolve("public", `.${perPage}`))) return perPage;
-  // Fall back to site-wide default from npm run ai-images
-  return "/og-image.png";
-}
-const ogImagePath = resolveOgImage(Astro.url.pathname, image);
-const ogImage = new URL(ogImagePath, Astro.site).toString();
-
-// Build generator string: Anglesite 1.0.2 (Claude Opus 4.7, Astro v6.3.1)
-// Version comes from .site-config (ANGLESITE_VERSION), not package.json — the
-// site-config value is the operator-facing version of record and may legitimately
-// trail or lead package.json (e.g. while a beta is on its way to stable).
-const configPath = resolve(process.cwd(), ".site-config");
-const configContent = existsSync(configPath)
-  ? readFileSync(configPath, "utf-8")
-  : "";
-const version =
-  configContent.match(/^ANGLESITE_VERSION=(.+)$/m)?.[1]?.trim() ?? "0.0.0";
-const aiModel =
-  configContent.match(/^AI_MODEL=(.+)$/m)?.[1]?.trim() ?? "Claude";
-const siteName =
-  configContent.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "My Website";
-const generator = `Anglesite ${version} (${aiModel}, ${Astro.generator})`;
-
-const currentPath = Astro.url.pathname;
-const GITHUB_URL = "https://github.com/Anglesite/anglesite-skills";
-
-// Pages that don't pass a custom jsonLd still get a basic WebPage entry
-// so search engines and AI crawlers see a structured-data baseline.
-const pageJsonLd: Record<string, unknown> = jsonLd ?? {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: title,
-  description,
-  url: canonicalURL.toString(),
-};
-
-// dateModified: newest git commit touching this page's source files
-// (same source as the sitemap lastmod). Added to the page's main entity
-// unless the page already sets it.
-const dateModified = lastModified(Astro.url.pathname);
-// Markdown mirror written by scripts/generate-markdown-mirrors.ts (indexed pages only,
-// and none when AGENTIC_CRAWLERS=block).
-const agenticCrawlers = configContent.match(/^AGENTIC_CRAWLERS=(.*)$/m)?.[1]?.trim() ?? "allow";
-const markdownMirror =
-  !noindex && agenticCrawlers !== "block" && Astro.url.pathname.endsWith("/")
-    ? `${Astro.url.pathname}index.md`
-    : undefined;
-
-// BreadcrumbList from the URL path: Home › Section › Page.
-// The last item uses the page title without a " — subtitle" or " | site" tail.
-const segments = Astro.url.pathname.split("/").filter(Boolean);
-const crumbName = (seg: string) =>
-  seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-const breadcrumb = {
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { name: siteName, path: "/" },
-    ...segments.map((seg, i) => ({
-      name: i === segments.length - 1 ? title.split(/ [—|–] /)[0] : crumbName(seg),
-      path: `/${segments.slice(0, i + 1).join("/")}/`,
-    })),
-  ].map((c, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: c.name,
-    item: new URL(c.path, Astro.site).toString(),
-  })),
-};
-
-// One JSON-LD block: the page's own entities plus the breadcrumb, in a @graph.
-// dateModified goes on the first (main) entity unless the page set one.
-const { "@context": _ctx, "@graph": pageGraph, ...single } = pageJsonLd;
-const entities = (Array.isArray(pageGraph) ? [...pageGraph] : [single]) as Record<string, unknown>[];
-if (dateModified && entities[0] && !("dateModified" in entities[0])) {
-  entities[0] = { ...entities[0], dateModified };
-}
-const resolvedJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [...entities, breadcrumb],
-};
-
-const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
+const { title, description, lang, documentPath, documentDate, image, ogType = "website", publishedTime, modifiedTime } = Astro.props;
+// Standard.site (Atmosphere) verification links (#1232, increment 2 of #1230): both at-URIs are
+// computable at build time with no network call — see standard-site.ts's doc comment. Gated on
+// both `.site-config` keys `StandardSitePublishCommand` persists on first successful publish
+// (#1231); a site that has never connected a Bluesky/Atmosphere account has neither, so this
+// renders nothing and the page is byte-identical to a build before this feature existed.
+const atprotoDID = readConfig("ATPROTO_DID");
+const atprotoSiteID = readConfig("ATPROTO_SITE_ID");
+const standardSiteIdentity = atprotoDID && atprotoSiteID ? { did: atprotoDID, siteID: atprotoSiteID } : undefined;
+// Astro's built-in Markdown `layout:` frontmatter mechanism (a plain .md page under
+// src/pages/ that selects this layout via `layout: ../layouts/BaseLayout.astro`) passes
+// the page's frontmatter as a nested Astro.props.frontmatter object rather than spreading
+// it at the top level — so `title`/`description`/`lang` set in such a page's frontmatter
+// never reach the top-level props destructured above (an empty <title> is invalid HTML5,
+// caught by scripts/validate-html.ts). Fall back to it here so those pages' values still
+// apply. Blog posts and typed content-collection entries pass these as explicit top-level
+// props and are unaffected by this fallback.
+const frontmatter = (
+  Astro.props as { frontmatter?: { title?: string; description?: string; lang?: string; typography?: boolean } }
+).frontmatter;
+const effectiveLang = lang || frontmatter?.lang || siteLang();
+// #2557: the title and description get the same typography as the page body, by the page's
+// language (scripts/typography.ts). Rendering only — the source keeps what the owner typed.
+const typography = { lang: effectiveLang, typography: Astro.props.typography ?? frontmatter?.typography };
+const effectiveTitle = typeset(title || frontmatter?.title || "", typography);
+const effectiveDescription = typeset(description || frontmatter?.description, typography);
+const license = headLicense(Astro.props.license, siteLicense());
+// Read directly by route rather than threaded as a prop (#1093) — every page renders through
+// this one layout, so the check lives in exactly one place instead of every call site.
+const noindex = Astro.props.noindex === true || isNoindexed(Astro.url.pathname, readRobotsConfig(process.cwd()));
+// #992: rslPublished (not bare rslActive) also checks the policy actually has content to
+// declare, matching whether `scripts/edge-artifacts.ts` actually wrote rsl.xml — the same
+// stronger gate `scripts/csp.ts` (the Link: header) uses, so this <link> never appears pointing
+// at an rsl.xml that wasn't actually generated (PR #1290 review).
+const rsl = rslPublished(licensingPolicy(), readConfig("SITE_URL"));
+// #1279: experimental.webmcp — off by default, so an un-opted-in site's build stays byte-
+// identical (no <script> anywhere) to a build before this feature existed. The <script> tag
+// below deliberately omits `type="module"`: with that attribute present, Astro treats a local
+// `src` as an already-resolved external reference and emits it byte-for-byte unprocessed
+// (`src="../scripts/webmcp.ts"`, unresolvable at runtime); omitting it lets Astro hoist, bundle,
+// and (per astro.config.ts's `vite.build.assetsInlineLimit`) externalize the script into a
+// single cached chunk shared by every page, re-adding `type="module"` itself in the output.
+const webmcpEnabled = readAnglesiteConfig(process.cwd()).experimental?.webmcp === true;
+// Client-side goal beacon injection (#1270 slice 2): a running experiment's own page and variant
+// page carry the beacon <script> only when its goal is "scroll"/"visible" — a pageview/route goal
+// is entirely edge-observed and needs no client script. Every other page (including a *concluded*
+// experiment's former pages, once anglesite.json no longer marks it "running") stays byte-
+// identical to a build before this feature existed. Reads `anglesite.json` directly (like
+// `webmcpEnabled` above) rather than importing the gitignored, generated `worker/experiments.json`
+// artifact — `pickRunningExperiment` is the single derivation both share, so they never disagree,
+// without this layout depending on the Worker's own prebuild step having already run first.
+const runningExperiment = pickRunningExperiment(readAnglesiteConfig(process.cwd()));
+const beaconExperiment =
+  runningExperiment && (runningExperiment.goal.kind === "scroll" || runningExperiment.goal.kind === "visible")
+    && (Astro.url.pathname === runningExperiment.page || Astro.url.pathname === runningExperiment.variant.page)
+    ? runningExperiment
+    : null;
+// Same computation BlogPost.astro/Hentry.astro use for their own JSON-LD `url` — duplicated
+// rather than threaded as a prop because every page (including ones with no per-collection
+// layout) needs a canonical link, and Astro.url/Astro.site are already in scope here.
+const { canonicalPath } = Astro.props;
+// A page that the main site also has names the main site's copy, so search engines show that one.
+const canonical = mainSiteURL(Astro.url.pathname) ?? (canonicalPath
+  ? new URL(canonicalPath, Astro.site ?? Astro.url).href
+  : new URL(Astro.url.pathname, Astro.site ?? Astro.url).href);
+const shareImage = image ?? cardImage(Astro.url.pathname) ?? pageShareImage(Astro.url.pathname) ?? "/og-image.png";
+const graph = pageGraph({
+  jsonLd: Astro.props.jsonLd,
+  title: effectiveTitle,
+  description: effectiveDescription,
+  canonical,
+  siteName: readConfig("SITE_NAME") ?? "Anglesite",
+});
+const ogImage = shareImage ? new URL(shareImage, Astro.site ?? Astro.url).href : undefined;
+// PWA_THEME_COLOR is only written to .site-config by the PWA integration (derived from the
+// site's own --color-primary) — a site without it simply renders no theme-color meta.
+const themeColor = readConfig("PWA_THEME_COLOR");
+// #2003: og:site_name only when the owner set SITE_NAME — never the "Home" literal the theme
+// pack headers fall back to, which would publish wrong metadata rather than none.
+const siteName = readConfig("SITE_NAME");
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={effectiveLang}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex ? (
-      <meta name="robots" content="noindex" />
-    ) : (
-      <link rel="canonical" href={canonicalURL} />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light dark" />
+    {themeColor && <meta name="theme-color" content={themeColor} />}
+    {effectiveDescription && <meta name="description" content={effectiveDescription} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{effectiveTitle}</title>
+    {/* Same filenames/rels as WebsiteIconAsset.headLinks (#1525) — a site owner who later
+        installs a custom icon (Settings ▸ Website Icon) overwrites these exact files in place,
+        so the swap needs no layout patch. Deliberately no SVG favicon here: WebsiteIconInstaller
+        only ever produces raster icons from an arbitrary uploaded image, and evergreen browsers
+        prefer a declared SVG icon over ICO/PNG — a static SVG default would keep shadowing a
+        site owner's custom icon in the tab forever. */}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {effectiveTitle && <meta property="og:title" content={effectiveTitle} />}
+    {effectiveDescription && <meta property="og:description" content={effectiveDescription} />}
+    {siteName && <meta property="og:site_name" content={siteName} />}
+    {effectiveLang && <meta property="og:locale" content={effectiveLang} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    {effectiveTitle && <meta name="twitter:title" content={effectiveTitle} />}
+    {effectiveDescription && <meta name="twitter:description" content={effectiveDescription} />}
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/atom+xml" title="Atom" href="/atom.xml" />
+    <link rel="alternate" type="application/feed+json" title="JSON Feed" href="/feed.json" />
+    <link rel="indieauth-metadata" href="/.well-known/oauth-authorization-server" />
+    {license && <link rel="license" href={license.url} title={license.name} />}
+    {rsl && <link rel="license" type="application/rsl+xml" href="/rsl.xml" />}
+    {readConfig("WEBMENTION_RECEIVE_ENABLED") === "true" && (
+      <link rel="webmention" href="/webmention" />
     )}
-    {hasFavicon && <link rel="icon" href="/favicon.ico" sizes="32x32" />}
-    {hasFavicon && <link rel="icon" type="image/svg+xml" href="/favicon.svg" />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-
-    <!-- Feed -->
-    <link rel="alternate" type="application/rss+xml" title="Anglesite release notes and posts" href="/rss.xml" />
-    {markdownMirror && <link rel="alternate" type="text/markdown" title="Markdown" href={markdownMirror} />}
-
-    <!-- PWA -->
-    <!-- apple-touch-icon: generated by /anglesite:design-interview -->
-    <link rel="manifest" href="/manifest.webmanifest" />
-
-    <!-- Structured data -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(resolvedJsonLd)} />
-
-
-    <style is:global>
-      @import "../styles/global.css";
-    </style>
+    {readConfig("MICROPUB_ENABLED") === "true" && (
+      <link rel="micropub" href="/micropub" />
+    )}
+    {standardSiteIdentity && (
+      <link
+        rel="site.standard.publication"
+        href={standardSitePublicationURI(standardSiteIdentity.did, standardSiteIdentity.siteID)}
+      />
+    )}
+    {standardSiteIdentity && documentPath && (
+      <link
+        rel="site.standard.document"
+        href={standardSiteDocumentURI(standardSiteIdentity.did, standardSiteIdentity.siteID, documentPath, documentDate)}
+      />
+    )}
+    {relMeLinks(Astro.url.pathname).map((href) => <link rel="me" href={href} />)}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <slot name="head" />
+    <!-- anglesite:head-end -->
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
-
-    <header class="h-card" data-pagefind-ignore>
-      <a href="/" class="site-name p-name u-url">
-        <svg class="logo" aria-hidden="true" viewBox="0 0 32 32" width="28" height="28">
-          <path d="M12 6L4 16l8 10" fill="none" stroke="var(--color-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="18" y1="6" x2="14" y2="26" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M20 6l8 10-8 10" fill="none" stroke="var(--color-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Anglesite
-      </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Menu"
-      >
-        <svg class="nav-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
-          <line class="nav-toggle-line" x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <line class="nav-toggle-line" x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <line class="nav-toggle-line" x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <nav id="primary-nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="/about/" aria-current={currentPath === "/about/" || currentPath === "/about" ? "page" : undefined}>About</a></li>
-          <li><a href="/getting-started/" aria-current={currentPath === "/getting-started/" || currentPath === "/getting-started" ? "page" : undefined}>Getting Started</a></li>
-          <li><a href="/documentation/" aria-current={currentPath === "/documentation/" || currentPath === "/documentation" ? "page" : undefined}>Documentation</a></li>
-          <li><a href="/releases/" aria-current={currentPath === "/releases/" || currentPath === "/releases" ? "page" : undefined}>Releases</a></li>
-          <li><a href={GITHUB_URL} class="nav-eyebrow">GitHub ↗</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <script>
-      const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
-      const nav = document.getElementById("primary-nav");
-      if (toggle && nav) {
-        toggle.addEventListener("click", () => {
-          const open = toggle.getAttribute("aria-expanded") === "true";
-          toggle.setAttribute("aria-expanded", String(!open));
-          nav.classList.toggle("is-open", !open);
-        });
-        nav.querySelectorAll("a").forEach((a) => {
-          a.addEventListener("click", () => {
-            toggle.setAttribute("aria-expanded", "false");
-            nav.classList.remove("is-open");
-          });
-        });
-      }
-    </script>
-
-    <main id="main" data-pagefind-body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <BetaNotice />
+    <SiteHeader />
+    <!-- anglesite:nav -->
+    <main id="main" tabindex="-1" data-pagefind-body>
       <slot />
     </main>
-
-    <footer data-pagefind-ignore>
-      <p>
-        &copy; {new Date().getFullYear()} <a href="https://dwk.io" rel="me">David W. Keith</a> &middot;
-        <a href="/privacy/">Privacy</a> &middot;
-        <a href="/accessibility/">Accessibility</a> &middot;
-        <a href="/glossary/">Glossary</a> &middot;
-        <a href={GITHUB_URL}>Source</a> &middot;
-        <a href={`${GITHUB_URL}/issues`}>Report a bug</a>
-      </p>
-      <p>
-        <a href="https://www.thegreenwebfoundation.org/green-web-check/?url=anglesite.dwk.io">
-          <img
-            src="https://app.greenweb.org/api/v3/greencheckimage/anglesite.dwk.io?nocache=true"
-            alt="This website runs on green hosting - verified by thegreenwebfoundation.org"
-            width="200"
-            height="95"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-      </p>
-    </footer>
+    <SiteFooter />
+    <Hcard />
+    <Rights license={license} />
+    {webmcpEnabled && <script src="../scripts/webmcp.ts"></script>}
+    {beaconExperiment && (
+      <script
+        src={GOAL_BEACON_SCRIPT_PATH}
+        defer
+        data-experiment={beaconExperiment.id}
+        data-kind={beaconExperiment.goal.kind}
+        data-depth={beaconExperiment.goal.kind === "scroll" ? beaconExperiment.goal.depth : undefined}
+        data-selector={beaconExperiment.goal.kind === "visible" ? beaconExperiment.goal.selector : undefined}
+      ></script>
+    )}
+    <!-- anglesite:body-end -->
   </body>
 </html>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { MAIN_SITE } from "../site/shared-pages.ts";
+---
+
+<BaseLayout
+  title="What the Anglesite Mac App Adds — A Live Demo"
+  description="This copy of the Anglesite website is made for the Mac app, which is not released yet. See the features that the main site does not have."
+>
+  <h1>What the Mac app adds</h1>
+  <p>
+    This copy of my site is made for the Anglesite Mac app. The app is not released yet. The
+    <a href={`${MAIN_SITE}/`}>main site</a> is made with the plugin that you can use today. Both
+    have the same pages, so you can compare them.
+  </p>
+
+  <section>
+    <h2>Try it here</h2>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><a href="/timeline/">Timeline</a></h3>
+        <p>All posts in one list, newest first. Each type of post also has its own page and feed.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/notes/">Notes</a></h3>
+        <p>Short posts without a title. Open one and look at its microformats markup.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/blog/">Blog</a></h3>
+        <p>Longer posts, written in Markdown.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/subscribe/">Feeds</a></h3>
+        <p>
+          The same posts and release notes as <a href="/rss.xml">RSS</a>,
+          <a href="/atom.xml">Atom</a>, and <a href="/feed.json">JSON Feed</a>.
+        </p>
+      </div>
+      <div class="card">
+        <h3><a href="/search/">Search</a></h3>
+        <p>A search that runs in your browser, with no search service.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/indiemark/">IndieMark report</a></h3>
+        <p>The site measures itself against the IndieWeb community's guide.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is not here yet</h2>
+    <p>
+      You cannot follow this site from Mastodon yet, and its contact form is on the
+      <a href={`${MAIN_SITE}/contact/`}>main site</a>. The app can make both, and I will turn them
+      on after the first tests.
+    </p>
+  </section>
+
+  <section>
+    <h2>Look at the code</h2>
+    <p>
+      The app, and the template that this copy starts from, are
+      <a href="https://github.com/Anglesite/Anglesite">open source on GitHub</a>.
+    </p>
+  </section>
+</BaseLayout>

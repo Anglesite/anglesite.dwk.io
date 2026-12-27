@@ -1,0 +1,103 @@
+---
+/**
+ * Content block (#2219): a grid of `GalleryImage` pictures — a project, a menu, a room.
+ *
+ * Without JavaScript each thumbnail is a link to its full-size picture. With it, a click opens the
+ * picture in a larger view on the same page: a native `<dialog>`, so focus is kept inside it while
+ * it is open, Escape closes it, and focus goes back to the thumbnail. Previous and next buttons
+ * (and Left/Right, flipped when the gallery reads right to left) step through the gallery. A click with a
+ * modifier key (open in a new tab, and so on) is left to the browser.
+ *
+ * The script (`src/lib/gallery-enhance.ts`) is an Astro-processed `<script>`, which the build
+ * ships as a file the site's CSP (`script-src 'self'`) runs.
+ */
+interface Props {
+  /** What the gallery shows, read to screen readers ("Kitchen remodel"). Optional. */
+  label?: string;
+}
+
+const { label } = Astro.props;
+const name = label?.trim() || undefined;
+---
+<div class="gallery" data-gallery role={name ? "group" : undefined} aria-label={name}>
+  <slot />
+</div>
+
+<script>
+  import { enhanceGalleries } from "../lib/gallery-enhance";
+
+  enhanceGalleries(document);
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+    gap: calc(var(--spacing-unit) * 4);
+    margin-block: calc(var(--spacing-unit) * 6);
+  }
+
+  :global(.gallery-dialog) {
+    /* The template's global reset zeroes every margin, which takes away the auto margins a modal
+       <dialog> is centred with. */
+    margin: auto;
+    /* A definite width (not just a maximum), so a picture's reserved space has something to be a
+       percentage of before the picture itself has loaded. */
+    inline-size: min(64rem, 95vw);
+    max-block-size: 95vh;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  :global(.gallery-dialog-body) {
+    padding: calc(var(--spacing-unit) * 4);
+  }
+
+  :global(.gallery-dialog::backdrop) {
+    background: rgb(0 0 0 / 0.75);
+  }
+
+  :global(.gallery-dialog figure) {
+    margin: 0;
+  }
+
+  :global(.gallery-dialog-image) {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 75vh;
+    block-size: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  :global(.gallery-dialog-caption) {
+    margin-block-start: calc(var(--spacing-unit) * 2);
+    text-align: center;
+  }
+
+  :global(.gallery-dialog-controls) {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--spacing-unit) * 2);
+    margin-block-start: calc(var(--spacing-unit) * 3);
+  }
+
+  :global(.gallery-dialog-controls button) {
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+    border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  @media print {
+    :global(.gallery-dialog) {
+      display: none;
+    }
+  }
+</style>

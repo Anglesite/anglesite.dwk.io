@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "anglesite-block-manifest/1",
+  "modules": [
+    {
+      "path": "src/components/effects/BlobMorph.astro",
+      "export": "BlobMorph",
+      "kind": "astro",
+      "name": "Blob Morph",
+      "description": "An organic blob shape that morphs between rounded shapes as visitors scroll.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/MeshGradient.astro",
+      "export": "MeshGradient",
+      "kind": "astro",
+      "name": "Mesh Gradient",
+      "description": "Soft blurred color blobs that drift as visitors scroll, creating an organic gradient mesh.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/DotGridPulse.astro",
+      "export": "DotGridPulse",
+      "kind": "astro",
+      "name": "Dot Grid Pulse",
+      "description": "A grid of dots with a wave that runs through it as visitors scroll.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/ParticleField.astro",
+      "export": "ParticleField",
+      "kind": "astro",
+      "name": "Particle Field",
+      "description": "Drifting dots connected by faint lines when close.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/AuroraGradient.astro",
+      "export": "AuroraGradient",
+      "kind": "astro",
+      "name": "Aurora Gradient",
+      "description": "Slow blurred color-blob blending.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/GrainOverlay.astro",
+      "export": "GrainOverlay",
+      "kind": "astro",
+      "name": "Grain Overlay",
+      "description": "Subtle animated film-grain texture.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/MagneticButton.astro",
+      "export": "MagneticButton",
+      "kind": "astro",
+      "name": "Magnetic Button",
+      "description": "A button that eases toward the pointer as it gets close, then springs back.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/CursorGlow.astro",
+      "export": "CursorGlow",
+      "kind": "astro",
+      "name": "Cursor Glow",
+      "description": "A soft glow that follows the pointer around the page.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/TiltCard.astro",
+      "export": "TiltCard",
+      "kind": "astro",
+      "name": "Tilt Card",
+      "description": "A card that tilts in 3D as the pointer moves over it.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/ParallaxLayers.astro",
+      "export": "ParallaxLayers",
+      "kind": "astro",
+      "name": "Parallax Layers",
+      "description": "A two-layer decorative block where the back layer drifts slower than the page scroll.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/RevealMask.astro",
+      "export": "RevealMask",
+      "kind": "astro",
+      "name": "Reveal Mask",
+      "description": "Content that reveals with a clip-path wipe the first time it scrolls into view.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/ScrollProgressTrace.astro",
+      "export": "ScrollProgressTrace",
+      "kind": "astro",
+      "name": "Scroll Progress Trace",
+      "description": "A slim reading-progress line along the viewport edge that fills as the page scrolls.",
+      "icon": null,
+      "propEditors": [],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/effects/RaisedSign.astro",
+      "export": "RaisedSign",
+      "kind": "astro",
+      "name": "Raised Sign",
+      "description": "Your business name as raised letters on a wall, with light and shadow that follow the scroll.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "text",
+          "editor": "text"
+        },
+        {
+          "prop": "wall",
+          "editor": "select",
+          "options": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text"
+          ]
+        },
+        {
+          "prop": "letters",
+          "editor": "select",
+          "options": [
+            "primary",
+            "accent",
+            "background",
+            "surface",
+            "text"
+          ]
+        },
+        {
+          "prop": "depth",
+          "editor": "select",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Callout.astro",
+      "export": "Callout",
+      "kind": "astro",
+      "name": "Callout",
+      "description": "A highlighted note set apart from the text: a note, tip, warning or danger.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "variant",
+          "editor": "select",
+          "options": [
+            "note",
+            "tip",
+            "warning",
+            "danger"
+          ]
+        },
+        {
+          "prop": "title",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Accordion.astro",
+      "export": "Accordion",
+      "kind": "astro",
+      "name": "Accordion",
+      "description": "A section that opens and closes, for FAQs and fine print.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "summary",
+          "editor": "text"
+        },
+        {
+          "prop": "open",
+          "editor": "boolean"
+        },
+        {
+          "prop": "group",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Steps.astro",
+      "export": "Steps",
+      "kind": "astro",
+      "name": "Steps",
+      "description": "Numbered steps for a how-to, one list item per step.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "start",
+          "editor": "number"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Tabs.astro",
+      "export": "Tabs",
+      "kind": "astro",
+      "name": "Tabs",
+      "description": "A set of panels shown one at a time, picked from a row of tabs. Put Tab blocks inside.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "label",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Tab.astro",
+      "export": "Tab",
+      "kind": "astro",
+      "name": "Tab",
+      "description": "One panel of a Tabs set, with the label shown on its tab.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "label",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Gallery.astro",
+      "export": "Gallery",
+      "kind": "astro",
+      "name": "Gallery",
+      "description": "A grid of pictures that open larger when clicked. Put Gallery Image blocks inside.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "label",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/GalleryImage.astro",
+      "export": "GalleryImage",
+      "kind": "astro",
+      "name": "Gallery Image",
+      "description": "One picture in a Gallery, cropped to 4:3 in the grid and shown whole when opened, with its description and an optional caption.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "src",
+          "editor": "image"
+        },
+        {
+          "prop": "alt",
+          "editor": "text"
+        },
+        {
+          "prop": "caption",
+          "editor": "text"
+        },
+        {
+          "prop": "width",
+          "editor": "number"
+        },
+        {
+          "prop": "height",
+          "editor": "number"
+        }
+      ],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/MermaidDiagram.astro",
+      "export": "MermaidDiagram",
+      "kind": "astro",
+      "name": "Diagram",
+      "description": "A flowchart, sequence, state, class, ER or XY chart diagram written in Mermaid, drawn into the page when the site is built.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "code",
+          "editor": "text"
+        },
+        {
+          "prop": "description",
+          "editor": "text"
+        },
+        {
+          "prop": "caption",
+          "editor": "text"
+        }
+      ],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/AudioPlayer.astro",
+      "export": "AudioPlayer",
+      "kind": "astro",
+      "name": "Audio Player",
+      "description": "A sound file that visitors can play, such as a podcast episode. Choose the file, then write a transcript inside it.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "src",
+          "editor": "audio"
+        },
+        {
+          "prop": "title",
+          "editor": "text"
+        },
+        {
+          "prop": "download",
+          "editor": "boolean"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/VideoPlayer.astro",
+      "export": "VideoPlayer",
+      "kind": "astro",
+      "name": "Video Player",
+      "description": "A video that visitors can play. It never plays by itself. Choose the video and its captions, then write a transcript inside it.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "src",
+          "editor": "video"
+        },
+        {
+          "prop": "title",
+          "editor": "text"
+        },
+        {
+          "prop": "poster",
+          "editor": "image"
+        },
+        {
+          "prop": "captions",
+          "editor": "captions"
+        },
+        {
+          "prop": "captionsLanguage",
+          "editor": "text"
+        },
+        {
+          "prop": "width",
+          "editor": "number"
+        },
+        {
+          "prop": "height",
+          "editor": "number"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/CardGrid.astro",
+      "export": "CardGrid",
+      "kind": "astro",
+      "name": "Card Grid",
+      "description": "Cards side by side, as many to a row as fit. Put Card blocks inside.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "label",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Card.astro",
+      "export": "Card",
+      "kind": "astro",
+      "name": "Card",
+      "description": "A short item in a box, such as a service or a product, with an optional picture and link. Put several in a Card Grid.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "title",
+          "editor": "text"
+        },
+        {
+          "prop": "href",
+          "editor": "text"
+        },
+        {
+          "prop": "image",
+          "editor": "image"
+        },
+        {
+          "prop": "imageAlt",
+          "editor": "text"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/Badge.astro",
+      "export": "Badge",
+      "kind": "astro",
+      "name": "Badge",
+      "description": "A small label in a line of text, such as New or Sold out. Write the label inside it; the colour only marks it.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "variant",
+          "editor": "select",
+          "options": [
+            "neutral",
+            "success",
+            "warning",
+            "danger"
+          ]
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "placement": {
+        "allowedParents": null
+      }
+    },
+    {
+      "path": "src/components/FileTree.astro",
+      "export": "FileTree",
+      "kind": "astro",
+      "name": "File Tree",
+      "description": "Files and folders drawn as a tree. Write one per line, indent to put it inside the folder above, end a folder with /, and add a note after #.",
+      "icon": null,
+      "propEditors": [
+        {
+          "prop": "tree",
+          "editor": "text"
+        },
+        {
+          "prop": "caption",
+          "editor": "text"
+        }
+      ],
+      "slots": [],
+      "placement": {
+        "allowedParents": null
+      }
+    }
+  ]
+}

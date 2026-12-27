@@ -1,50 +1,32 @@
-# Your Website
+# beta.anglesite.dwk.io
 
-This site was built with [Astro](https://astro.build) and [Keystatic](https://keystatic.com), scaffolded by the [Anglesite](https://anglesite.dwk.io) plugin for Claude Code. It deploys to [Cloudflare Workers](https://workers.cloudflare.com) (Static Assets).
+This is the Anglesite Mac app's copy of the [Anglesite website](https://anglesite.dwk.io/). It shows what the app adds. The [main site](https://github.com/Anglesite/anglesite.dwk.io) is made with the Anglesite plugin, and it does not change when this copy changes.
 
-You own everything — code, content, domain, hosting. If you ever want to move on from Anglesite, any [Astro-compatible agency](https://astro.build/agencies/) can pick up where it left off.
+## Where things are
 
-## Project structure
+- `src/pages/`: the pages. Most of them are the same as on the main site.
+- `src/site/` and `src/components/site/`: this site's own code. The app does not replace it.
+- `scripts/`, `src/lib/` and `worker/`: the app's files. Do not edit them, because the app replaces them.
+- `src/site/shared-pages.ts`: the list of pages that both sites have. These pages name the main site as the original, so search engines show that one.
+- `docs/smb/`: the text of the website type guides.
 
-```text
-├── src/
-│   ├── pages/          Astro pages (.astro)
-│   ├── layouts/        Page layouts
-│   ├── components/     Reusable components
-│   ├── content/        Blog posts and collections (.mdoc)
-│   └── styles/         Global CSS (custom properties for theming)
-├── public/             Static assets (images, fonts, _headers, robots.txt)
-├── docs/               Reference documentation
-├── scripts/            Setup and maintenance scripts
-├── astro.config.ts     Astro configuration
-├── keystatic.config.ts Content schema
-└── package.json        Dependencies
+## Bring over a text change from the main site
+
+This repository starts from the history of the main site, so Git can merge the text:
+
+```shell
+git fetch https://github.com/Anglesite/anglesite.dwk.io.git main
+git merge FETCH_HEAD
 ```
 
-## Development
+If Git reports a conflict in a file that this copy does not have, such as a plugin script, keep it deleted with `git rm`.
 
-```sh
-npm run dev       # Start dev server at https://DEV_HOSTNAME (see .site-config)
-npm run build     # Production build to dist/
-npm run preview   # Preview production build locally
+These shared files have a small difference on purpose: `getting-started.astro`, `glossary.astro`, `location.astro`, `releases.astro`, `search.astro`, `sustainability.astro` and `src/data/parse-guide.ts`. The `contact.astro` and `review.astro` pages only link to the main site.
+
+## Build and check
+
+```shell
+npm install
+npm run build
+npm run check
 ```
-
-Astro produces static HTML with zero client JavaScript by default. Pages in `src/pages/` map directly to URL routes.
-
-## Content editing
-
-Blog posts and other content live in `src/content/` as `.mdoc` files. You can edit them directly or use the Keystatic visual editor at `https://DEV_HOSTNAME/keystatic` while the dev server is running.
-
-Content schemas are defined in `keystatic.config.ts`. Frontmatter fields (title, description, publishDate, etc.) are validated at build time.
-
-## Styling
-
-The site uses vanilla CSS with custom properties defined in `src/styles/global.css`. No CSS frameworks. Colors, fonts, and spacing are controlled through custom properties so the design can be updated in one place.
-
-## Deployment
-
-The site deploys to Cloudflare Workers Static Assets via Git integration — work happens on branches (each gets a preview deploy), and merging a pull request into `main` triggers the production deploy. DNS records are managed through the Cloudflare dashboard or `/anglesite:domain`.
-
-## More information
-
-For plugin documentation, skills reference, and support: [anglesite.dwk.io](https://anglesite.dwk.io)

@@ -1,35 +1,81 @@
 /*
-  Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' static.cloudflareinsights.com challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://app.greenweb.org https://s3.nl-ams.scw.cloud https://www.skills.sh; font-src 'self'; connect-src 'self' cloudflareinsights.com; frame-src 'self' www.openstreetmap.org challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://contact-form.8k9dgysp29.workers.dev https://review-form.8k9dgysp29.workers.dev
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-site
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
+  Link: </rss.xml>; rel="alternate"; type="application/rss+xml"
+  Link: </atom.xml>; rel="alternate"; type="application/atom+xml"
+  Link: </feed.json>; rel="alternate"; type="application/feed+json"
   Cache-Control: public, max-age=0, must-revalidate
 
 /_astro/*
-  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-# HTML pages: add charset=utf-8 to Content-Type (a14y http.content-type-html).
-# All pages use trailing-slash URLs, so "/" and "/*/" match only HTML.
-/
-  Content-Type: text/html; charset=utf-8
-
-/*/
-  Content-Type: text/html; charset=utf-8
-
-# Markdown files and page mirrors (scripts/generate-markdown-mirrors.ts).
-/*.md
-  Content-Type: text/markdown; charset=utf-8
-
-# Each mirror points search engines back at its HTML page.
-/index.md
-  Link: <https://anglesite.dwk.io/>; rel="canonical"
-
-/*/index.md
-  Link: <https://anglesite.dwk.io/:splat/>; rel="canonical"
-
-# security.txt (RFC 9116) asks for text/plain with charset=utf-8.
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
+
+/.well-known/mta-sts.txt
+  Content-Type: text/plain; charset=utf-8
+
+/.well-known/site.standard.publication
+  Content-Type: text/plain; charset=utf-8
+
+/.well-known/http-message-signatures-directory
+  Content-Type: application/http-message-signatures-directory+json
+
+/.well-known/following.opml
+  Content-Type: text/x-opml; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/resume/
+  X-Robots-Tag: noindex
+
+/resume.md
+  X-Robots-Tag: noindex
+
+/community/about/
+  X-Robots-Tag: noindex
+
+/community/about.md
+  X-Robots-Tag: noindex
+
+/community/members/
+  X-Robots-Tag: noindex
+
+/community/members.md
+  X-Robots-Tag: noindex
+
+/community/timeline/
+  X-Robots-Tag: noindex
+
+/community/timeline.md
+  X-Robots-Tag: noindex
+
+/contact/
+  X-Robots-Tag: noindex
+
+/contact.md
+  X-Robots-Tag: noindex
+
+/review/
+  X-Robots-Tag: noindex
+
+/review.md
+  X-Robots-Tag: noindex
+
+/events/sample-event/
+  X-Robots-Tag: noindex
+
+/events/sample-event.md
+  X-Robots-Tag: noindex
+
+/reviews/sample-review/
+  X-Robots-Tag: noindex
+
+/reviews/sample-review.md
+  X-Robots-Tag: noindex

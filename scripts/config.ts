@@ -1,42 +1,115 @@
-/**
- * Shared .site-config parser.
- *
- * Reads KEY=value pairs from a flat config file (one per line).
- * Used by setup, cleanup, check-prereqs, pre-deploy-check, and generate-images.
- *
- * @module
- */
-
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-/** Default path to the site config file. */
-const DEFAULT_CONFIG_PATH = resolve(process.cwd(), ".site-config");
+export function readConfigFromString(content: string, key: string): string | undefined {
+  const safeKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return content.match(new RegExp(`^${safeKey}=(.+)$`, "m"))?.[1]?.trim();
+}
+
+const _defaultConfigPath = resolve(process.cwd(), ".site-config");
+let _cache: Record<string, string> | null = null;
 
 /**
- * Read a value from a KEY=value config file.
- *
- * @param key - The key to look up
- * @param configPath - Path to the config file (defaults to `.site-config` in cwd)
- * @returns The trimmed value, or undefined if not found or file missing
+ * The site's `.site-config` as it was when the server bundle was built, for code that renders on
+ * request in a Worker, which has no site files to read (#2133). An EmDash site's Astro config
+ * defines it; anywhere else it is undefined and the file is read instead.
  */
+declare const __ANGLESITE_SITE_CONFIG__: string | undefined;
+
+function bundledConfig(): string | undefined {
+  return typeof __ANGLESITE_SITE_CONFIG__ === "string" ? __ANGLESITE_SITE_CONFIG__ : undefined;
+}
+
+function loadDefaultConfig(): Record<string, string> {
+  if (_cache !== null) return _cache;
+  const result: Record<string, string> = {};
+  const content = existsSync(_defaultConfigPath) ? readFileSync(_defaultConfigPath, "utf-8") : bundledConfig();
+  if (content !== undefined) {
+    for (const line of content.split("\n")) {
+      const eq = line.indexOf("=");
+      if (eq > 0) {
+        const k = line.slice(0, eq).trim();
+        const v = line.slice(eq + 1).trim();
+        if (k) result[k] = v;
+      }
+    }
+  }
+  _cache = result;
+  return _cache;
+}
+
 export function readConfig(
   key: string,
-  configPath: string = DEFAULT_CONFIG_PATH,
+  configPath?: string,
 ): string | undefined {
-  if (!existsSync(configPath)) return undefined;
-  const content = readFileSync(configPath, "utf-8");
-  return readConfigFromString(content, key);
+  if (configPath !== undefined && configPath !== _defaultConfigPath) {
+    if (!existsSync(configPath)) return undefined;
+    return readConfigFromString(readFileSync(configPath, "utf-8"), key);
+  }
+  return loadDefaultConfig()[key];
+}
+
+/** Applies the "en" fallback used by {@link siteLang}; split out so the default is unit-testable
+ * without touching disk. */
+export function resolveLang(value: string | undefined): string {
+  return value?.trim() || "en";
 }
 
 /**
- * Parse a KEY=value string and return the value for the given key.
- * Pure function — no I/O.
+ * The site's BCP 47 language tag for `<html lang>` (WCAG 2.2 SC 3.1.1). Falls back to "en" for a
+ * site scaffolded before this key existed, or with `LANG` cleared by hand.
  */
-export function readConfigFromString(
-  content: string,
-  key: string,
-): string | undefined {
-  const match = content.match(new RegExp(`^${key}=(.+)$`, "m"));
-  return match?.[1]?.trim();
+export function siteLang(): string {
+  return resolveLang(readConfig("LANG"));
+}
+
+// Config values are free-form strings, but the booking/donation widgets accept a
+// closed set of provider literals. These narrow at runtime so an unrecognized
+// `.site-config` value (e.g. a typo) becomes `undefined` — which the widgets
+// render as "nothing" — instead of being cast straight through and silently
+// mismatching the widget's expected provider.
+
+export type BookingProvider = "cal" | "calendly";
+export type DonationsProvider = "stripe" | "liberapay" | "github-sponsors";
+export type ContactProvider = "cloudflare" | "formspree" | "mailto";
+export type TrackingProvider = "plausible" | "fathom" | "ga4";
+export type PodcastProvider = "spotify" | "transistor";
+export type BuyButtonProvider = "stripe" | "polar";
+
+export function asBookingProvider(
+  value: string | undefined,
+): BookingProvider | undefined {
+  return value === "cal" || value === "calendly" ? value : undefined;
+}
+
+export function asDonationsProvider(
+  value: string | undefined,
+): DonationsProvider | undefined {
+  return value === "stripe" || value === "liberapay" || value === "github-sponsors"
+    ? value
+    : undefined;
+}
+
+export function asContactProvider(
+  value: string | undefined,
+): ContactProvider | undefined {
+  return value === "cloudflare" || value === "formspree" || value === "mailto" ? value : undefined;
+}
+
+export function asTrackingProvider(
+  value: string | undefined,
+): TrackingProvider | undefined {
+  return value === "plausible" || value === "fathom" || value === "ga4" ? value : undefined;
+}
+
+export function asPodcastProvider(
+  value: string | undefined,
+): PodcastProvider | undefined {
+  return value === "spotify" || value === "transistor" ? value : undefined;
+}
+
+export function asBuyButtonProvider(
+  value: string | undefined,
+): BuyButtonProvider | undefined {
+  return value === "stripe" || value === "polar" ? value : undefined;
 }

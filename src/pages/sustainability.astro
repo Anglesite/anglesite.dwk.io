@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Content } from "../data/anglesite-carbon-whitepaper.md";
+import { compiledContent } from "../data/anglesite-carbon-whitepaper.md";
+
+// The headings start with a number ("1. Context"), and the publish check of the Mac app wants each
+// id to start with a letter.
+const whitepaper = (await compiledContent())
+  .replace(/ id="(?=\d)/g, ' id="section-')
+  .replace(/ href="#(?=\d)/g, ' href="#section-');
 ---
 
 <BaseLayout
@@ -24,7 +30,7 @@ import { Content } from "../data/anglesite-carbon-whitepaper.md";
     </ul>
   </div>
 
-  <Content />
+  <Fragment set:html={whitepaper} />
 </BaseLayout>
 
 <style is:global>

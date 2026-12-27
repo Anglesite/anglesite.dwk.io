@@ -1,68 +1,74 @@
 :root {
   color-scheme: light dark;
 
-  /* Colors — Bento Quiet: ink + indigo on warm-off-white, single accent */
+  /* The names that Anglesite's Design Settings, themes and blocks read and change. Change the
+     look here. The second group below gives the same values the names that this site's own pages
+     use, so one change reaches both. */
   --color-primary: #3552d4;
-  --color-on-primary: #ffffff; /* text on --color-primary backgrounds (6.5:1) */
-  --color-bg: #f4f3ef;
-  --color-text: #1a1d24;
-  --color-muted: #6b6f78;
+  --color-accent: #3552d4;
+  --color-background: #f4f3ef;
   --color-surface: #ffffff;
-  --color-border: #dcdad4;
-
-  /* Fonts — Plus Jakarta Sans for everything, JetBrains Mono for metadata */
+  --color-text: #1a1d24;
+  --color-text-muted: #6b6f78;
+  --color-link: var(--color-primary);
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
   --font-heading: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
-
-  /* Type scale — Bento Quiet. Body 0.9375rem, hero clamps. */
-  --font-size-sm: 0.8125rem;
-  --font-size-base: 0.9375rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 1.75rem;
-  --font-size-4xl: 2.875rem;
-
-  /* Spacing — Bento Quiet 4px base */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-section-md: 3.5rem; /* tablet section padding */
-  --space-2xl: 5rem; /* section padding */
-
-  /* Bento layout */
-  --bento-gap: 1rem;       /* 16px */
-  --bento-pad: 1.75rem;    /* 28px module internal padding */
-
-  /* Layout */
-  --max-width: 80rem; /* 1280px */
-  --page-padding: 80px;
-  --page-padding-mobile: 24px;
-
-  /* Radius */
+  --spacing-unit: 0.25rem;
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
-  --radius-pill: 9999px;
-
-  /* Shadows — Bento Quiet uses hairlines, not elevation */
+  --font-size-body: 1rem;
+  --line-height-body: 1.6;
+  --font-size-h1: 2.875rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.25rem;
   --shadow-sm: none;
   --shadow-md: none;
+  --content-width: 80rem;
+
+  /* This site's own names. */
+  --color-bg: var(--color-background);
+  --color-muted: var(--color-text-muted);
+  --color-on-primary: #ffffff;
+  --color-border: #dcdad4;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: var(--font-size-h3);
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: var(--font-size-h2);
+  --font-size-4xl: var(--font-size-h1);
+  --space-xs: var(--spacing-unit);
+  --space-sm: calc(var(--spacing-unit) * 2);
+  --space-md: calc(var(--spacing-unit) * 4);
+  --space-lg: calc(var(--spacing-unit) * 6);
+  --space-xl: calc(var(--spacing-unit) * 10);
+  --space-section-md: calc(var(--spacing-unit) * 14);
+  --space-2xl: calc(var(--spacing-unit) * 20);
+  --bento-gap: 1rem;
+  --bento-pad: 1.75rem;
+  --max-width: var(--content-width);
+  --page-padding: 80px;
+  --page-padding-mobile: 24px;
+  --radius-pill: 9999px;
 }
 
-/* Dark mode — same Bento Quiet system, ink-on-warm-off-white inverted.
-   Indigo lightens for AA contrast on the dark background. */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-primary: #8da3f7;
-    --color-on-primary: #14161b; /* white on light indigo is 2.4:1 — fails AA; ink is 7.6:1 */
-    --color-bg: #14161b;
-    --color-text: #e8e6e0;
-    --color-muted: #9da1ab;
+    --color-accent: #8da3f7;
+    --color-background: #14161b;
     --color-surface: #1d1f26;
+    --color-text: #e8e6e0;
+    --color-text-muted: #9da1ab;
+    --color-link-dark: #8da3f7;
+    --color-link: var(--color-link-dark);
+    --color-success: #4ade80;
+    --color-danger: #f87171;
+    --color-on-primary: #14161b;
     --color-border: #2c2f37;
   }
 }
@@ -145,7 +151,7 @@ h4 { font-size: var(--font-size-lg); }
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-link);
 }
 
 a:focus-visible {
@@ -509,7 +515,8 @@ header nav a.nav-eyebrow {
 /* .bento-grid .card h3 handles the heading override */
 
 /* Footer */
-footer {
+.site-footer,
+.site-identity {
   margin-top: var(--space-xl);
   padding: var(--space-lg) 0 var(--space-md);
   border-top: 1px solid var(--color-border);
@@ -518,15 +525,17 @@ footer {
   text-align: center;
 }
 
-footer a {
+.site-footer a,
+.site-identity a {
   color: var(--color-muted);
 }
 
-footer a:hover {
+.site-footer a:hover,
+.site-identity a:hover {
   color: var(--color-primary);
 }
 
-footer img {
+.site-footer img {
   margin-inline: auto;
   margin-top: var(--space-md);
 }
@@ -926,16 +935,6 @@ footer img {
 }
 
 /* Reduced motion — respect user preference */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
 
 /* Print */
 @media print {
@@ -966,5 +965,135 @@ footer img {
 
   @page {
     margin: 2cm;
+  }
+}
+
+/* The skip link's target takes focus from a script, not from the keyboard. */
+main:focus {
+  outline: none;
+}
+
+/* The app's identity line comes after this site's footer links, so it needs no second rule. */
+.site-identity {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Lists of posts, and one post. */
+.h-feed ul:not(.tags) {
+  padding: 0;
+  list-style: none;
+}
+
+.h-feed .h-entry {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.h-entry .e-content {
+  max-width: 44rem;
+  margin: var(--space-sm) 0;
+}
+
+.h-entry .e-content > * + * {
+  margin-top: var(--space-md);
+}
+
+.h-entry time {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* The line at the top of each page: this copy was made with the Mac app. */
+.beta-notice {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Embed cards (#682). Global rather than scoped: the remark plugin injects this markup as an
+   HTML string, which Astro's scoped-style attributes never reach. */
+.embed-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 2);
+  margin-block: calc(var(--spacing-unit) * 6);
+  padding: calc(var(--spacing-unit) * 4);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md, none);
+}
+
+.embed-card__author {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 2);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.embed-card__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.embed-card__handle {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.embed-card__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.embed-card__media,
+.embed-card__video {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.embed-card__video {
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.embed-card__play {
+  font-size: 1.5rem;
+  color: var(--color-link);
+}
+
+.embed-card__permalink {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* A video card's permalink wraps the thumbnail and the play glyph, so the whole thing is one
+   click target. It stacks its children the way the card itself does. */
+.embed-card__permalink--thumbnail {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 2);
+  text-decoration: none;
+}
+
+/* Neutralize animation for visitors who ask for reduced motion — including anything
+   integrations or future components add on top of this sheet. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
