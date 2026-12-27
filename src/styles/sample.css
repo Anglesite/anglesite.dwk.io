@@ -228,6 +228,10 @@ html.sample body {
 }
 
 /* Visit page */
+.sample address {
+  font-style: normal;
+}
+
 .sample-map {
   margin-top: var(--space-md);
 }
