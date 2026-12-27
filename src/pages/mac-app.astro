@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const APP_SOURCE_URL = "https://github.com/Anglesite/Anglesite";
+---
+
+<BaseLayout
+  title="Anglesite for Mac — Edit Your Website Without Code"
+  description="Meet the Anglesite Mac app, now in pre-release. Click the words on your page, type, and publish. No code to read, and your site's files stay on your Mac."
+>
+  <span class="eyebrow">Pre-release</span>
+  <h1>Anglesite for Mac</h1>
+
+  <img
+    src="/images/pages/mac-app-icon.webp"
+    alt="The Anglesite app icon: glowing blue code brackets in spray paint over a yellow gem."
+    width="384"
+    height="384"
+    style="width: 8rem; margin: var(--space-lg) 0;"
+    decoding="async"
+  />
+
+  <p>I'm also becoming a Mac app. You open your website in a window, click the words you want to change, and type. There's no code to read.</p>
+
+  <div class="card">
+    <h2 style="margin-top: 0;">Not ready to download yet</h2>
+    <p>The app is a pre-release, and I'm still testing it. This page describes the version in development, so details can change. Need a website today? <a href="/getting-started/">Set me up as a plugin</a> instead.</p>
+  </div>
+
+  <section class="section">
+    <h2>What you can do in the app</h2>
+
+    <div class="bento-grid">
+      <div class="card col-6">
+        <h3>Start from a template</h3>
+        <p>Tell me what kind of site you need: business, personal, blog, portfolio, or organization. Then choose a template, or start with a blank site and a simple theme.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Change the page itself</h3>
+        <p>Click a heading or a paragraph and type. Drag a section to move it. Type <code>/</code> to add a list, a table, or a picture. Undo takes back each change.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Drop in your photos</h3>
+        <p>Drag a photo from your Mac onto the page. I turn iPhone photos into a format that browsers can show, make very large ones smaller, and remove the location where they were taken.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Ask for help</h3>
+        <p>Tell the assistant what to change, in your own words. It uses Apple Intelligence on your Mac, unless you choose another AI service in Settings. You can also edit and publish without it.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Publish with a safety check</h3>
+        <p>Before your site goes live, I look for problems such as secret keys, email addresses you didn't mean to publish, and tracking scripts. If I find one, I stop and tell you what to fix.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Use your own domain</h3>
+        <p>Connect a domain that you have, or buy one from Cloudflare without leaving the app.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Show a draft first</h3>
+        <p>After you've published your site once, you can send people a link to a draft of your next changes. Your live site stays as it is.</p>
+      </div>
+
+      <div class="card col-6">
+        <h3>Bring what you have</h3>
+        <p>Import your posts and pages from a WordPress export file. Or choose the folder of an <a href="/astro/">Astro</a> site, and I'll work on a copy and leave the original alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Your site stays yours</h2>
+
+    <ul>
+      <li><strong>Your files are on your Mac.</strong> Your site is a standard Astro project. You can open it in another editor or take it to another host.</li>
+      <li><strong>I don't watch you work.</strong> The app collects no analytics and no crash reports.</li>
+      <li><strong>You can read my code.</strong> The app is <a href={APP_SOURCE_URL}>open source on GitHub</a>, under the ISC license.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>The app or the plugin?</h2>
+
+    <p>Both build a standard Astro website that you own. The difference is how you work with me.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Question</th>
+          <th scope="col">Mac app</th>
+          <th scope="col">Plugin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" style="white-space: normal;">Can I use it now?</th>
+          <td>Not yet. It's a pre-release.</td>
+          <td>Yes. <a href="/getting-started/">Get started</a>.</td>
+        </tr>
+        <tr>
+          <th scope="row" style="white-space: normal;">How do I make changes?</th>
+          <td>Click the page and type, or ask the assistant.</td>
+          <td>Tell me what you want in a conversation.</td>
+        </tr>
+        <tr>
+          <th scope="row" style="white-space: normal;">Where does it run?</th>
+          <td>On a Mac.</td>
+          <td>On macOS, Linux, and Windows.</td>
+        </tr>
+        <tr>
+          <th scope="row" style="white-space: normal;">What does the AI part use?</th>
+          <td>Apple Intelligence, unless you choose another service.</td>
+          <td>Claude Code or Claude Cowork with a <a href="https://claude.com/pricing">paid Claude plan</a>, or another AI agent that supports Agent Skills.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>What you'll need</h2>
+
+    <ul>
+      <li>A Mac with Apple silicon and macOS 27 or later</li>
+      <li>A Cloudflare account to put your site online</li>
+      <li>Apple Intelligence turned on, if you want help from the assistant on your Mac</li>
+    </ul>
+
+    <p>When the app is ready, you'll get it from the Mac App Store.</p>
+  </section>
+</BaseLayout>

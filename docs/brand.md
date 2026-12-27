@@ -58,6 +58,7 @@ Geometric bracket + bar mark (`</ >` ligature) in indigo `#3552d4`. References t
 
 - **Home** (`/`) — value prop, bento grid (Build / Grow / Trust), audience, CTA
 - **About** (`/about`) — why it exists, what makes it different, open source, who built it
+- **Mac App** (`/mac-app`) — the Mac app, in pre-release: features, app or plugin, requirements
 - **Getting Started** (`/getting-started`) — installation, prerequisites
 - **Documentation** (`/documentation`) — reference docs for all slash commands
 - **See it live** (`/live`) — the features that run on this site, with links to try them and to their code
