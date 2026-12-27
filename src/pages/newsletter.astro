@@ -6,7 +6,7 @@ const jsonLd = {
   "@type": "WebPage",
   name: "Email Newsletters — Send Posts via Anglesite",
   description:
-    "Send your blog posts as email newsletters automatically. Anglesite connects to Buttondown or Mailchimp — write once, deliver everywhere.",
+    "Turn a blog post into an email newsletter. Anglesite adds the signup form and drafts the email. You send it from Buttondown or Mailchimp.",
   url: new URL("/newsletter", Astro.site).toString(),
   isPartOf: {
     "@type": "WebSite",
@@ -18,33 +18,33 @@ const jsonLd = {
 
 <BaseLayout
   title="Email Newsletters — Send Posts via Anglesite"
-  description="Send your blog posts as email newsletters automatically. Anglesite connects to Buttondown or Mailchimp — write once, deliver everywhere."
+  description="Turn a blog post into an email newsletter. Anglesite adds the signup form and drafts the email. You send it from Buttondown or Mailchimp."
   jsonLd={jsonLd}
 >
   <section class="hero">
     <h1>Write once.<br />Reach everyone.</h1>
-    <p>Your blog posts can go straight to your subscribers' inboxes — automatically. No copy-pasting, no separate newsletter tool to learn. Write on your site, and I handle the delivery.</p>
+    <p>Turn a blog post into an email for your subscribers. I add the signup form to your site and draft each email from your post. You send it from Buttondown or Mailchimp, so nothing goes out until you say so.</p>
   </section>
 
   <section class="section">
     <h2>How it works</h2>
-    <p>From blog post to inbox in four steps. You only do the first one.</p>
+    <p>From blog post to inbox in four steps. You write the post and send the email. I do the work in between.</p>
     <div class="steps">
       <div class="step">
         <h3>Write a blog post</h3>
-        <p>Write your post in the Keystatic editor like normal. When you're ready to send it as a newsletter, add <code>sendNewsletter: true</code> to the frontmatter — or just tell me "send this one as a newsletter."</p>
+        <p>Write your post in the Keystatic editor like normal. If you want to email it, tick <strong>Send to Newsletter</strong>. That marks the post with <code>sendNewsletter: true</code>. It does not send anything.</p>
       </div>
       <div class="step">
-        <h3>I ask before sending</h3>
-        <p>During deploy, I'll show you which posts are flagged for newsletter delivery and ask for confirmation. Nothing goes out without your approval.</p>
+        <h3>Ask me for the email</h3>
+        <p>Publish the post, then run <code>/anglesite:newsletter</code> and tell me which post to email. I draft a subject line, a short intro, and a link to the full post, and I show you the draft.</p>
       </div>
       <div class="step">
-        <h3>The newsletter sends</h3>
-        <p>Your blog post is formatted as a clean email and sent to all subscribers through your newsletter platform. The post's content is the email — no extra writing needed.</p>
+        <h3>You send it</h3>
+        <p>Paste the draft into a new email in Buttondown or Mailchimp. There you can preview it, choose who gets it, and send it from your own account.</p>
       </div>
       <div class="step">
-        <h3>Syndication is tracked</h3>
-        <p>After sending, the newsletter URL is added to the post's <code>syndication</code> field, and <code>sendNewsletter</code> is set back to <code>false</code> so it's not sent again.</p>
+        <h3>I keep track</h3>
+        <p>Tell me when the email is out. I add its web link to the post's <code>syndication</code> field, if your platform gives you one, and set <code>sendNewsletter</code> back to <code>false</code> so I don't offer the post again.</p>
       </div>
     </div>
   </section>
@@ -62,19 +62,19 @@ const jsonLd = {
         <p>Your newsletter API key never appears in your website code. A Cloudflare Worker proxies signup requests — subscribers interact with your domain, not a third-party service directly.</p>
       </div>
       <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg> Subscriber count</h3>
-        <p>When you ask "how is my site doing?" I include your current subscriber count alongside your traffic stats. Watch your audience grow over time.</p>
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg> New signups</h3>
+        <p>When you ask "how is my site doing?" I include the new signups from your form alongside your traffic stats. Your total subscriber count is on your Buttondown or Mailchimp dashboard.</p>
       </div>
       <div class="card">
-        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg> One workflow</h3>
-        <p>No switching between your site and a newsletter dashboard. Write → deploy → send. It's all one flow, managed from the same conversation.</p>
+        <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg> You press send</h3>
+        <p>I never email your subscribers when you publish your site. You send each newsletter yourself, from your own newsletter account.</p>
       </div>
     </div>
   </section>
 
   <section class="section">
     <h2>Choose your platform</h2>
-    <p>I support two newsletter services. Both have free tiers that work for most sites.</p>
+    <p>I support two newsletter services. Both have a free tier for a small list.</p>
     <div class="feature-grid">
       <div class="card">
         <h3><a href="https://buttondown.com/">Buttondown</a></h3>
@@ -83,14 +83,14 @@ const jsonLd = {
           <li>Clean, minimal email formatting</li>
           <li>No tracking pixels by default</li>
           <li>Markdown-native</li>
-          <li>Built-in paid newsletter support</li>
-          <li>RSS-to-email automation</li>
+          <li>Paid newsletter support (paid add-on)</li>
+          <li>RSS-to-email automation (paid add-on)</li>
         </ul>
         <p style="margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--font-size-sm);">Recommended for most Anglesite sites — it shares the same values.</p>
       </div>
       <div class="card">
         <h3><a href="https://mailchimp.com/">Mailchimp</a></h3>
-        <p>The industry standard. More features, more complexity. Free for up to 500 contacts.</p>
+        <p>The industry standard. More features, more complexity. Free for up to 250 contacts.</p>
         <ul>
           <li>Rich email templates and drag-and-drop editor</li>
           <li>Audience segmentation</li>
@@ -121,7 +121,7 @@ const jsonLd = {
 
   <section class="section" style="text-align: center;">
     <h2>Start building your audience</h2>
-    <p>I'll set up the subscribe page, connect your newsletter platform, and configure auto-sending — all in one conversation. Just say "set up a newsletter."</p>
+    <p>I'll set up the subscribe page and connect your newsletter platform, all in one conversation. Run <code>/anglesite:newsletter</code> to start.</p>
     <a href="/getting-started/" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
   </section>
 </BaseLayout>
