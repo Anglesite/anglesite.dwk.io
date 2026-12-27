@@ -13,12 +13,16 @@ Full guide: <https://anglesite.dwk.io/getting-started/>
 
 ### Claude Desktop (Code or Cowork tab)
 
+Both tabs need a [paid Claude plan](https://claude.com/pricing). Anglesite itself is free.
+
 1. Click **+** in the prompt box, then **Plugins**, then **Manage plugins**.
 2. Click **Add**, then **Add marketplace**.
 3. Enter `Anglesite/anglesite-skills` and click **Sync**.
 4. Click **Install** on the Anglesite plugin.
 
 ### Claude Code terminal
+
+Claude Code needs a paid Claude plan or an Anthropic Console account.
 
 ```sh
 claude plugin marketplace add Anglesite/anglesite-skills
