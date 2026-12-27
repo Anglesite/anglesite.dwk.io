@@ -10,6 +10,184 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <p>Here's what I've learned, what's changed, and what's gone — in plain English.</p>
 
+  <section class="release" id="v1-17-0">
+    <h2>Version 1.17.0 <span class="release-date">December 26, 2026</span></h2>
+    <p>Seven small releases, 1.15.0 to 1.17.0, listed together. Almost all of the work is on the tools that make small, exact edits to a page's source. My commands didn't change.</p>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>1.17.0</strong> (December 26) — I can replace several blocks in one step, and edit paragraphs with line breaks, list items that contain other lists, and empty table cells. Code blocks keep their spaces. Comments in your source stay where they are.</li>
+      <li id="v1-16-2"><strong>1.16.2</strong> (December 22) — I refuse an edit that would put a component inside itself, because that page could never finish building.</li>
+      <li id="v1-16-1"><strong>1.16.1</strong> (December 21) — If you change a file in another program between two of my edits, undo keeps your change. When I edit one setting of a component, I leave the rest of its code alone.</li>
+      <li id="v1-16-0"><strong>1.16.0</strong> (December 8) — I can copy one block of a page, with everything it needs, without changing the file.</li>
+      <li id="v1-15-2"><strong>1.15.2</strong> (December 8) — Component settings can ask for an audio, video, or captions file.</li>
+      <li id="v1-15-1"><strong>1.15.1</strong> (December 8) — A change to how I publish releases. Nothing changes for your site.</li>
+      <li id="v1-15-0"><strong>1.15.0</strong> (December 8) — I can duplicate a block with everything inside it. Text edits keep your line breaks and formatting, and I refuse an edit that would delete something I can't put back. I also got better at telling which pages to build ahead of time.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-14-0">
+    <h2>Version 1.14.0 <span class="release-date">December 7, 2026</span></h2>
+    <p>A/B tests now work from start to finish, and members-only pages are checked on every visit. If your site has members-only pages, please update.</p>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>Members-only pages are checked first</strong> — Before this version, <a href="https://developers.cloudflare.com/workers/static-assets/routing/worker-script/">Cloudflare served a finished page directly</a>, before my membership check could run. A person with the address could read a members-only page without a membership. Now my check runs before every page. To get the fix, run <code>/anglesite:update</code>, then <code>/anglesite:deploy</code>.</li>
+      <li><strong>A/B tests that really run</strong> — The same problem kept visitors from seeing the second version of a page. Now I set up what the test needs, confirm on your live site that each version appears, count each visitor once, and tell you the result in plain English. Ask me to test a headline, a button, or a layout.</li>
+      <li><strong>Country-aware cookie consent</strong> — The consent banner's country setting depended on the same check, so it works now too.</li>
+      <li><strong>Pages with code samples</strong> — A code sample in a page could make me skip that page when I built the site, and visitors got a "not found" error. Fixed.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-13-0">
+    <h2>Version 1.13.0 <span class="release-date">December 1, 2026</span></h2>
+    <p>A move to Astro 7, and a long list of repairs to checkout, booking, comments, and offline pages on live sites.</p>
+
+    <h3>🔧 Improved</h3>
+
+    <h4>Your live site</h4>
+    <ul>
+      <li><strong>Checkout and booking buttons work after you publish</strong> — My own security rules blocked the Paddle, Shopify, Cal.com, and Calendly code on live sites. The search page, the cookie banner, and links to a time in a podcast had the same problem. I moved that code into your site's own files, so the strict rules stay and the features work.</li>
+      <li><strong>Security rules that follow your services</strong> — When you add a store, a booking page, comments, or a tracking pixel, I add that service to your site's allowed list. I check the list again before each deploy.</li>
+      <li><strong>Members-only pages stay out of offline storage</strong> — An installable site could keep a members-only page readable offline after the membership ended. It no longer saves those pages.</li>
+      <li><strong>Correct dates</strong> — Dates on posts could show one day early, depending on the time zone of the computer that built the site. A date with a typo now stops the build and names the file.</li>
+      <li><strong>QR codes for any page</strong> — Ask for a code for your menu or a table tent, and I make one with its own label. Before, I could only make one for the homepage.</li>
+    </ul>
+
+    <h4>Under the hood</h4>
+    <ul>
+      <li><strong>Astro 7</strong> — New sites use Astro 7 instead of Astro 6, plus a current Keystatic editor. This clears known security problems in the older versions. To move an existing site, run <code>/anglesite:update</code>. Astro 7 needs Node.js 22.23.4 or later, and I check that for you.</li>
+      <li><strong>Safer updates</strong> — <code>/anglesite:update</code> saves a snapshot of your site before it changes anything, so you can go back.</li>
+    </ul>
+
+    <h3>🔄 Changed</h3>
+    <ul>
+      <li><strong>You send your newsletter</strong> — I used to say that I would email a post to your subscribers when you deploy. I couldn't. Now I prepare the email, and you send it from Buttondown or Mailchimp.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-12-0">
+    <h2>Version 1.12.0 <span class="release-date">November 30, 2026</span></h2>
+    <p>New sites build on the first try again.</p>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>A clean first build</strong> — A brand-new site could fail its first build because of empty settings and missing packages for features it didn't use. Fixed. My tests now build a new site from scratch every time my code changes.</li>
+      <li><strong>Safer secrets file</strong> — When I save a Cloudflare ID to your private <code>.env</code> file, I reject any value that could add extra lines to it.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-11-0">
+    <h2>Version 1.11.0 <span class="release-date">November 30, 2026</span></h2>
+    <p>I checked all 56 of my skills and fixed the instructions that couldn't work as written. Two of the fixes protect private information.</p>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>Print files stay private</strong> — Business cards and flyers now go in a <code>print/</code> folder that is never published. They used to go in <code>public/print/</code>, which goes online with your site. If you have that older folder, move it out of <code>public/</code> and deploy again.</li>
+      <li><strong>Cloudflare tokens stay out of git</strong> — Two of my guides told you to save your Cloudflare API token in <code>.site-config</code>, which is saved in your site's history. The right place is <code>.env</code>. If your token is in <code>.site-config</code>, remove it, <a href="https://dash.cloudflare.com/profile/api-tokens">make a new one</a>, and delete the old one.</li>
+      <li><strong>Contact forms, reviews, stores, and memberships set up in the right order</strong> — I now put the service online before I give it its secret keys. The old steps could stop halfway.</li>
+      <li><strong>Better restores</strong> — When <code>/anglesite:backup</code> goes back to an older version, files that you added later no longer stay behind.</li>
+    </ul>
+
+    <h3>🗑️ Removed</h3>
+    <ul>
+      <li><strong>The offer to import from Figma</strong> — <code>/anglesite:design-import</code> listed Figma, but it never worked. Canva and <a href="https://freedesignmd.com">freedesignmd.com</a> do.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-10-0">
+    <h2>Version 1.10.0 <span class="release-date">November 30, 2026</span></h2>
+    <p>Easier to install, in Claude and in other AI agents.</p>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>One command for other agents</strong> — My skills have their own home at <a href="https://github.com/Anglesite/agent-skills">Anglesite/agent-skills</a>. Run <code>npx skills add Anglesite/agent-skills</code> to use them in Codex, Cursor, and other agents. See the <a href="/getting-started/">setup guide</a>.</li>
+      <li><strong>Folder names with spaces</strong> — My security check before a deploy failed to start if the path to the plugin had a space in it, such as a Windows user name. Fixed.</li>
+      <li><strong>Photo licenses stay attached</strong> — When I shrink a photo, I keep its embedded license and copyright information. I still remove the location.</li>
+      <li id="v1-10-1"><strong>1.10.1</strong> (November 30) — A fix to how I publish releases. Nothing else changed.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-9-0">
+    <h2>Version 1.9.0 <span class="release-date">August 10, 2026</span></h2>
+    <p>Six small releases, 1.4.0 to 1.9.0, listed together. They build up the tools that make small, exact edits to a page's source. My commands didn't change.</p>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>1.9.0</strong> (August 10) — The editing tools use the newest version of <a href="https://modelcontextprotocol.io">MCP</a>, the open standard that connects AI apps to tools.</li>
+      <li id="v1-8-0"><strong>1.8.0</strong> (July 28) — Edits are now saved to the undo history on computers where git has no name or email set. If an edit can't be saved there, I log the reason.</li>
+      <li id="v1-7-0"><strong>1.7.0</strong> (July 17) — I can turn part of a page into a reusable component.</li>
+      <li id="v1-6-0"><strong>1.6.0</strong> (July 16) — I can edit a component's settings and its code.</li>
+      <li id="v1-5-0"><strong>1.5.0</strong> (July 13) — I can add, move, and remove parts of a component. Emoji and accented letters no longer throw off the position of an edit.</li>
+      <li id="v1-4-0"><strong>1.4.0</strong> (July 9) — I can change a component's styles one property at a time.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-3-0">
+    <h2>Version 1.3.0 <span class="release-date">July 6, 2026</span></h2>
+    <p>Your own IndieWeb sign-in and mentions, event pages, and better imports from Wix, Squarespace, and Canva.</p>
+
+    <h3>✨ New</h3>
+
+    <h4>IndieWeb</h4>
+    <ul>
+      <li><strong>Sign in with your domain and a passkey</strong> — <code>/anglesite:indieweb</code> can protect your domain sign-in (IndieAuth) with a passkey, such as Touch ID or a security key. You also get ten one-time backup codes.</li>
+      <li><strong>Mentions with faces</strong> — When another site links to yours, I can show the author's name, photo, and words under your post. I block unsafe links in those mentions.</li>
+      <li><strong>Mentions go out too</strong> — With <a href="/glossary/#webmention">Webmention</a> on, I tell the sites that you link to each time you deploy. Each link is tried once.</li>
+    </ul>
+
+    <h4>Content and imports</h4>
+    <ul>
+      <li><strong>Event pages</strong> — Events that you add in the editor now get a list page and a page each, with data that search engines understand.</li>
+      <li><strong>Import with Safari</strong> — On a Mac, I can use Safari Technology Preview to read your Wix, Squarespace, or Canva site as visitors see it. You turn on one permission first, and there is nothing else to install.</li>
+      <li><strong>Skills for other AI agents</strong> — My skills are available as <a href="https://agentskills.io">Open Agent Skills</a>. Version 1.10.0 made them much easier to install.</li>
+    </ul>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>Wix imports use a real browser again</strong> — A renamed file had turned off my main way to read Wix pages, so I used a simpler backup method. Fixed.</li>
+      <li><strong>Fewer false alarms before a deploy</strong> — I no longer mistake citation numbers, archive links, and map coordinates for phone numbers. Your site's own scripts no longer count as third-party. The SEO check finds your sitemap where Cloudflare builds put it.</li>
+      <li><strong>iCloud email for your domain</strong> — I now include the step where Apple confirms that you own the domain, before I change your mail settings.</li>
+      <li><strong>The Studio theme is back</strong> — It went missing from the nine built-in themes in an earlier release.</li>
+    </ul>
+  </section>
+
+  <section class="release" id="v1-2-0">
+    <h2>Version 1.2.0 <span class="release-date">June 19, 2026</span></h2>
+    <p>A small release for my page-editing tools. I can preview an edit before I save it, and change the style of one element without touching the rest of the page.</p>
+  </section>
+
+  <section class="release" id="v1-1-0">
+    <h2>Version 1.1.0 <span class="release-date">June 13, 2026</span></h2>
+    <p>Sites that visitors can install like an app, a native share button, alt text drafted on your own Mac, and the first IndieWeb command.</p>
+
+    <h3>✨ New</h3>
+
+    <h4>For your visitors</h4>
+    <ul>
+      <li><strong>Install your site like an app</strong> — <code>/anglesite:pwa</code> lets visitors add your site to their home screen. The pages you choose, such as hours and menu, work without a connection.</li>
+      <li><strong>A real share button</strong> — <code>/anglesite:share</code> opens the phone's own share menu. On a desktop, it copies the link. There are no social media trackers.</li>
+    </ul>
+
+    <h4>For you</h4>
+    <ul>
+      <li><strong>Alt text drafts on your Mac</strong> — On a Mac with Apple silicon, Apple Intelligence, and Apple's <code>fm</code> command, I can draft descriptions for your photos, imported ones included. The photos don't leave your computer for this. I treat each draft as a draft until it's reviewed.</li>
+      <li><strong>Sorted form messages</strong> — On the same Macs, I can mark new form messages as a lead, support, a question, or likely spam. This is only advice. I never delete a message because of it.</li>
+      <li><strong>IndieWeb command</strong> — <code>/anglesite:indieweb</code> is the start of your own sign-in, mentions, and posting from other apps, all on your domain. The connections to those services were finished in 1.3.0.</li>
+      <li><strong>Short notes</strong> — A place for posts without a title, next to your blog.</li>
+      <li><strong>Microsoft Clarity</strong> — <code>/anglesite:tracking</code> can add heatmaps and session recordings, only if you ask for them.</li>
+      <li><strong>Deploy from GitHub</strong> — Your site can publish itself when a change reaches the main branch. It's off until you add your Cloudflare keys to GitHub.</li>
+    </ul>
+
+    <h3>🔧 Improved</h3>
+    <ul>
+      <li><strong>Local preview works again</strong> — New sites could show "not found" for every page in the preview. Fixed.</li>
+      <li><strong>Share images appear</strong> — The images for link previews failed to generate because of a font format. Fixed.</li>
+      <li><strong>Sample email addresses don't block a deploy</strong> — Addresses such as <code>you@example.com</code> no longer count as private information.</li>
+      <li><strong>Exact edits with undo</strong> — I have new tools that change one piece of text or one image on a page, and a separate history so that each change can be undone.</li>
+    </ul>
+  </section>
+
   <section class="release" id="v1-0-2">
     <h2>Version 1.0.2 <span class="release-date">May 11, 2026</span></h2>
     <p>A polish release. SEO audit gets sharper, the deploy gate gets smarter, and a handful of small things that quietly annoyed me are now fixed.</p>
