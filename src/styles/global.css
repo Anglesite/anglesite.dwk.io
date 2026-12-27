@@ -402,13 +402,20 @@ header nav a.nav-eyebrow {
   display: block;
 }
 
+.hero-figure figcaption {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
 @media (max-width: 1023px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-lg);
   }
 
-  .hero-image {
+  .hero-figure {
     order: -1;
   }
 }

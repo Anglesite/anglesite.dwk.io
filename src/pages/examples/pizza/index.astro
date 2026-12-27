@@ -1,0 +1,64 @@
+---
+import SampleLayout from "../../../layouts/SampleLayout.astro";
+import SampleNotes from "../../../components/SampleNotes.astro";
+import PizzaDrawing from "../../../components/PizzaDrawing.astro";
+import { shop, getMenu, getEvents, formatDate } from "../../../lib/sample-shop";
+
+const { groups } = await getMenu();
+const favorites = groups.find((g) => g.section.id === "pizzas")?.items.slice(0, 3) ?? [];
+const { weekly, upcoming } = await getEvents();
+const next = upcoming[0] ?? weekly[0];
+---
+
+<SampleLayout
+  title="Home"
+  description="A sample restaurant website by Anglesite, with a menu, a menu for the table, events, opening hours, and a map."
+>
+  <section class="sample-hero">
+    <div>
+      <h1>{shop.name}</h1>
+      <p class="sample-lead">{shop.tagline}</p>
+      <div class="sample-actions">
+        <a class="btn btn-primary" href={`${shop.base}menu/`}>See the menu</a>
+        <a class="btn btn-secondary" href={`${shop.base}visit/`}>Plan your visit</a>
+      </div>
+    </div>
+    <PizzaDrawing />
+  </section>
+
+  <div class="sample-facts">
+    <section class="card">
+      <h2>Open daily</h2>
+      <p>{shop.hours}</p>
+    </section>
+    <section class="card">
+      <h2>Find us</h2>
+      <p>{shop.street}, {shop.town}<br /><a href={`${shop.base}visit/`}>Hours, address, and map</a></p>
+    </section>
+    {next && (
+      <section class="card">
+        <h2>Next event</h2>
+        <p>{next.data.title}: {next.data.recurring ?? formatDate(next.data.date)}, {next.data.time}<br /><a href={`${shop.base}events/`}>All events</a></p>
+      </section>
+    )}
+  </div>
+
+  <section class="sample-section">
+    <h2 class="menu-section-heading">From the menu</h2>
+    <div class="menu-items">
+      {favorites.map((item) => (
+        <article class="menu-item">
+          <h3 class="menu-item-name">{item.data.name}</h3>
+          <span class="menu-item-price">{item.data.price}</span>
+          <p class="menu-item-description">{item.data.description}</p>
+        </article>
+      ))}
+    </div>
+    <p style="margin-top: var(--space-lg);"><a href={`${shop.base}menu/`}>See the full menu</a></p>
+  </section>
+
+  <SampleNotes code="src/pages/examples/pizza/index.astro">
+    <p>This page takes the dishes from the menu and the next event from the event list. When you change one of them, this page changes too, so you write each fact one time.</p>
+    <p>"Esempio" is Italian for "example". Start with the <a href="/website-types/restaurant/">restaurant guide</a> to see what I plan for a real one.</p>
+  </SampleNotes>
+</SampleLayout>

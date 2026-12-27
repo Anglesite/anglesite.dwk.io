@@ -1,0 +1,33 @@
+---
+/**
+ * The "How I made this page" box at the end of each sample page: what the
+ * page does, the command, the code, and the business data as readable text.
+ */
+interface Props {
+  /** Repo path of the page's code. */
+  code: string;
+  /** The command that adds this to another site, if there is one. */
+  command?: string;
+  /** JSON-LD that a real business page would carry. Shown as text only. */
+  markup?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { code, command, markup } = Astro.props;
+const CODE = "https://github.com/Anglesite/anglesite.dwk.io/blob/main";
+---
+
+<section class="sample-notes" aria-labelledby="sample-notes-title">
+  <h2 id="sample-notes-title">How I made this page</h2>
+  <slot />
+  <p>
+    {command ? <>To get this on your site, use <code>{command}</code>. </> : "To get this on your site, just ask me. "}
+    <a href={`${CODE}/${code}`}>Read the code</a>
+  </p>
+  {markup && (
+    <details>
+      <summary>What search engines read on a real site</summary>
+      <p>On a real restaurant's site, I put this data in the page. Search engines can then show the facts next to the name. Here it is only text, because this restaurant is not real.</p>
+      <pre tabindex="0"><code>{JSON.stringify(markup, null, 2)}</code></pre>
+    </details>
+  )}
+</section>

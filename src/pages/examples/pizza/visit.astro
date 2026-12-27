@@ -1,0 +1,42 @@
+---
+import SampleLayout from "../../../layouts/SampleLayout.astro";
+import SampleNotes from "../../../components/SampleNotes.astro";
+import { shop, restaurantJsonLd } from "../../../lib/sample-shop";
+---
+
+<SampleLayout
+  title="Visit"
+  description="Opening hours, address, and map of a sample pizza restaurant. Anglesite makes this page for each business with a place to visit."
+>
+  <h1>Visit us</h1>
+  <p class="sample-lead">Look for the red door next to the bakery. Bicycles can stay in the yard.</p>
+
+  <div class="sample-facts sample-section">
+    <section class="card">
+      <h2>Hours</h2>
+      <p>Open daily<br />{shop.hours}</p>
+    </section>
+    <section class="card">
+      <h2>Address</h2>
+      <address>{shop.street}<br />{shop.town}</address>
+    </section>
+    <section class="card">
+      <h2>Contact</h2>
+      <p>{shop.phone} (nobody has this number)<br /><a href="/contact-forms/">How my contact form works</a></p>
+    </section>
+  </div>
+
+  <section class="sample-section">
+    <h2>Map</h2>
+    <p>Sampletown is not on any map. This one shows <a href={shop.mapLink}>Parys Mountain in Wales</a>, where the mineral anglesite was <a href="https://museum.wales/articles/1236/Minerals-first-discovered-in-Wales/">first found</a>. It has no pizza.</p>
+    <details class="sample-map">
+      <summary>Open the map</summary>
+      <iframe title="Map of Parys Mountain, Wales" src={shop.mapUrl} loading="lazy"></iframe>
+      <p>Map from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </details>
+  </section>
+
+  <SampleNotes code="src/pages/examples/pizza/visit.astro" markup={restaurantJsonLd(Astro.site)}>
+    <p>Give me your address and hours one time, and I use the same facts on each page. The map comes from OpenStreetMap. It loads only when you open it, so OpenStreetMap does not see visitors who don't need the map.</p>
+  </SampleNotes>
+</SampleLayout>

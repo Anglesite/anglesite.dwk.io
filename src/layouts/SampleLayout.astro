@@ -1,0 +1,81 @@
+---
+/**
+ * Layout for the pages of a sample business (/examples/…).
+ *
+ * The sample has its own colors, header and footer, because it shows a site
+ * that a customer of Anglesite could have. Rules for each sample page:
+ * - The first thing on the page says that the business is not real.
+ * - `noindex`, and no JSON-LD in the page. SampleNotes shows the business
+ *   data as text, because search engines must not read it as a real business.
+ *   https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+ * - No `data-pagefind-body`, so /search/ does not list the page.
+ * - No reviews, no ratings, and no order button.
+ */
+import "@fontsource-variable/plus-jakarta-sans";
+import "../styles/global.css";
+import "../styles/menu.css";
+import "../styles/sample.css";
+import { shop } from "../lib/sample-shop";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: shop.base, label: "Home" },
+  { href: `${shop.base}menu/`, label: "Menu" },
+  { href: `${shop.base}events/`, label: "Events" },
+  { href: `${shop.base}visit/`, label: "Visit" },
+];
+---
+
+<!doctype html>
+<html lang="en" class="sample">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — {shop.name}, a sample by Anglesite</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${title} — ${shop.name}, a sample by Anglesite`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/og-image.png", Astro.site).toString()} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <aside class="sample-banner" aria-label="About this sample">
+      <p class="sample-wrap">
+        <strong>This is a sample.</strong> {shop.name} is not a real restaurant. I'm <a href="/">Anglesite</a>, and I made it to show what I can build for you. <a href="/live/">See more examples</a>
+      </p>
+    </aside>
+
+    <div class="sample-top sample-wrap">
+      <a class="sample-name" href={shop.base}>{shop.name}</a>
+      <nav aria-label={shop.name}>
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main" class="sample-wrap">
+      <slot />
+    </main>
+
+    <footer class="sample-footer">
+      <div class="sample-wrap">
+        <p>{shop.name}, {shop.street}, {shop.town}. Open daily, {shop.hours}.</p>
+        <p>A sample website by <a href="/">Anglesite</a>. The name, the address, and the phone number are invented.</p>
+      </div>
+    </footer>
+  </body>
+</html>

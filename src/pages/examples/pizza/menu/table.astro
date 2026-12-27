@@ -1,0 +1,221 @@
+---
+/**
+ * The table menu: the page that a guest opens with the QR code on the table.
+ * Same content files as the menu page. The links and the menu work without
+ * JavaScript; the script adds the diet filter, the current section and the
+ * "back to top" button.
+ *
+ * No JSON-LD here: see the rules in SampleLayout.astro.
+ */
+import KioskLayout from "../../../../layouts/KioskLayout.astro";
+import { shop, getMenu } from "../../../../lib/sample-shop";
+
+const { groups } = await getMenu();
+const diets = [...new Set(groups.flatMap((g) => g.items.flatMap((i) => i.data.dietary)))].sort();
+const label = (tag: string) => tag.replace(/-/g, " ");
+---
+
+<KioskLayout
+  title="Table menu"
+  description="The table menu of a sample restaurant by Anglesite. Guests open it with the QR code on their table."
+  siteName={`${shop.name}, a sample by Anglesite`}
+  image="/og-image.png"
+>
+  <header class="kiosk-topbar">
+    <a class="kiosk-topbar__name" href={shop.base}>{shop.name}</a>
+    <a class="sample-label" href="#sample-note">Sample, not a real restaurant</a>
+  </header>
+
+  <nav class="kiosk-tabs" aria-label="Menu sections">
+    {groups.map(({ section }) => (
+      <a class="kiosk-tabs__tab" href={`#${section.id}`}>{section.data.name}</a>
+    ))}
+  </nav>
+
+  <main class="kiosk-content" id="main">
+    <h1 class="kiosk-title">Table menu</h1>
+
+    <div class="kiosk-filters" role="group" aria-label="Show only dishes that are">
+      {diets.map((tag) => (
+        <button class="kiosk-filter" type="button" aria-pressed="false" data-diet={tag}>{label(tag)}</button>
+      ))}
+    </div>
+    <p class="kiosk-status" role="status"></p>
+
+    {groups.map(({ section, items }) => (
+      <section class="kiosk-section" id={section.id}>
+        <div class="kiosk-section__header">
+          <h2 class="kiosk-section__title">{section.data.name}</h2>
+        </div>
+        {items.map((item) => (
+          <article class="kiosk-item" data-diets={item.data.dietary.join(" ")}>
+            <div class="kiosk-item__info">
+              <h3 class="kiosk-item__name">{item.data.name}</h3>
+              {item.data.description && <p class="kiosk-item__description">{item.data.description}</p>}
+              {item.data.dietary.length > 0 && (
+                <div class="kiosk-tags">
+                  {item.data.dietary.map((tag) => <span class="kiosk-tag">{label(tag)}</span>)}
+                </div>
+              )}
+            </div>
+            {item.data.price && <span class="kiosk-item__price">{item.data.price}</span>}
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <section class="kiosk-note" id="sample-note">
+      <h2>This is a sample</h2>
+      <p>{shop.name} is not a real restaurant. I'm <a href="/">Anglesite</a>, and I made this page to show a menu for the table. It has no app to install, and nobody has to touch a paper menu. <a href={`${shop.base}menu/`}>See the full menu page</a>, or <a href="/live/">see more examples</a>.</p>
+    </section>
+  </main>
+
+  <button class="kiosk-fab" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+</KioskLayout>
+
+<script>
+  // "Back to top" button
+  const fab = document.querySelector<HTMLButtonElement>(".kiosk-fab");
+  if (fab) {
+    const update = () => {
+      const visible = window.scrollY > 300;
+      fab.classList.toggle("is-visible", visible);
+      fab.tabIndex = visible ? 0 : -1;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    fab.addEventListener("click", () => window.scrollTo({ top: 0 }));
+  }
+
+  // Mark the section that is on the screen
+  const sections = document.querySelectorAll<HTMLElement>(".kiosk-section");
+  const tabs = document.querySelectorAll<HTMLAnchorElement>(".kiosk-tabs__tab");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const tab of tabs) {
+          const current = tab.hash === `#${entry.target.id}`;
+          tab.classList.toggle("is-active", current);
+          if (current) tab.setAttribute("aria-current", "true");
+          else tab.removeAttribute("aria-current");
+        }
+      }
+    },
+    { rootMargin: "-30% 0px -70% 0px" },
+  );
+  sections.forEach((section) => observer.observe(section));
+
+  // Diet filter: a dish must match each diet that is on
+  const bar = document.querySelector(".kiosk-filters");
+  const status = document.querySelector(".kiosk-status");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".kiosk-filter");
+  bar?.classList.add("is-active");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+      const wanted = [...buttons]
+        .filter((b) => b.getAttribute("aria-pressed") === "true")
+        .map((b) => b.dataset.diet ?? "");
+      let shown = 0;
+      for (const section of sections) {
+        let inSection = 0;
+        for (const item of section.querySelectorAll<HTMLElement>(".kiosk-item")) {
+          const diets = (item.dataset.diets ?? "").split(" ");
+          item.hidden = !wanted.every((diet) => diets.includes(diet));
+          if (!item.hidden) inSection++;
+        }
+        section.hidden = inSection === 0;
+        shown += inSection;
+      }
+      if (status) {
+        status.textContent = wanted.length === 0 ? "" : shown === 1 ? "1 dish" : `${shown} dishes`;
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  /* The restaurant's colors, and no page margins (global.css adds them). */
+  html[data-theme="kiosk"]:root {
+    --color-primary: #f2a08a;
+    --color-accent: #f2a08a;
+    --kiosk-fab-text: #1d1411;
+    --font-heading: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    background-color: var(--kiosk-bg);
+  }
+
+  @media (prefers-color-scheme: light) {
+    html[data-theme="kiosk"]:root {
+      --color-primary: #a3321f;
+      --color-accent: #a3321f;
+      --kiosk-fab-text: #ffffff;
+    }
+  }
+
+  html[data-theme="kiosk"] body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .kiosk-topbar {
+    margin: 0;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .kiosk-topbar__name {
+    color: var(--kiosk-text);
+    text-decoration: none;
+  }
+
+  .sample-label {
+    flex-shrink: 0;
+    font-size: var(--font-size-sm);
+    color: var(--kiosk-text);
+  }
+
+  .kiosk-title {
+    margin-top: var(--space-md);
+  }
+
+  main .kiosk-filter[aria-pressed="true"] {
+    color: var(--kiosk-fab-text);
+  }
+
+  .kiosk-filter,
+  .kiosk-tag {
+    text-transform: none;
+  }
+
+  .kiosk-filter::first-letter,
+  .kiosk-tag::first-letter {
+    text-transform: uppercase;
+  }
+
+  .kiosk-status {
+    min-height: 1.5em;
+    font-size: var(--font-size-sm);
+    color: var(--kiosk-muted);
+  }
+
+  .kiosk-item[hidden],
+  .kiosk-section[hidden] {
+    display: none;
+  }
+
+  .kiosk-note {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--kiosk-border);
+  }
+
+  .kiosk-note h2 {
+    margin-top: 0;
+    font-size: var(--font-size-lg);
+  }
+</style>

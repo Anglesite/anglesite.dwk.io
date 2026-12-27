@@ -66,7 +66,6 @@ const DIETARY_MAP: Record<string, string> = {
   vegetarian: "https://schema.org/VegetarianDiet",
   vegan: "https://schema.org/VeganDiet",
   "gluten-free": "https://schema.org/GlutenFreeDiet",
-  "dairy-free": "https://schema.org/DairyFree",
   halal: "https://schema.org/HalalDiet",
   kosher: "https://schema.org/KosherDiet",
   "low-calorie": "https://schema.org/LowCalorieDiet",
@@ -86,8 +85,10 @@ export function mapDietaryTag(tag: string): string | undefined {
 
 /**
  * Build a Schema.org MenuItem object for a single menu item.
- * Omits `offers` when no price is set. Omits `suitableForDiet`
- * when no recognized dietary tags are present.
+ * `offers` needs a plain number and a currency
+ * (https://schema.org/price), so it is set only for a price like "$12" or
+ * "$12.50", not for a range or "Market Price". Omits `suitableForDiet` when
+ * no recognized dietary tags are present.
  */
 export function buildMenuItemJsonLd(
   item: MenuItemData,
@@ -102,10 +103,12 @@ export function buildMenuItemJsonLd(
     ld.description = item.description;
   }
 
-  if (item.price) {
+  const price = item.price?.trim().match(/^\$(\d+(?:\.\d{2})?)$/)?.[1];
+  if (price) {
     ld.offers = {
       "@type": "Offer",
-      price: item.price,
+      price,
+      priceCurrency: "USD",
     };
   }
 
