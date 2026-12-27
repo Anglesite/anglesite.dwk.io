@@ -39,6 +39,7 @@ See `docs/design-system.md` for the full type/spacing/radius/bento grid referenc
 
 - `/` — Marketing home page: hero opener / How I work (3-col bento steps) / What I can do (Build, Grow, Trust sub-bentos) / Who I'm for (audience) / inverted CTA
 - `/about` — Product philosophy, what makes it different, open source, who built it
+- `/mac-app` — The Anglesite Mac app, marked as a pre-release: what it does, how it differs from the plugin, and what it needs. It gives no release date, price or download link. Check it against the Help pages in [Anglesite/Anglesite](https://github.com/Anglesite/Anglesite) (`Resources/Anglesite.help`) when the app changes. The icon, `public/images/pages/mac-app-icon.webp`, comes from the app's `AppIcon.appiconset`
 - `/getting-started` — Installation, prerequisites
 - `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes, written by hand in `src/pages/releases.astro`. Each release is a `<section class="release" id="vX-Y-Z">` with an `<h2>Version X.Y.Z <span class="release-date">Month D, YYYY</span></h2>` and a summary `<p>`. `src/pages/rss.xml.ts` reads these sections into `/rss.xml` (one item per release, linked to its anchor); the build fails if a section does not match this format
