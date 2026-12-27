@@ -14,6 +14,7 @@ import react from "@astrojs/react";
 import markdoc from "@astrojs/markdoc";
 import keystatic from "@keystatic/astro";
 import sitemap from "@astrojs/sitemap";
+import pagefind from "astro-pagefind";
 import anglesiteToolbar from "./src/integrations/anglesite-toolbar";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -101,6 +102,9 @@ export default defineConfig({
       // Form error pages are noindex: keep them out of the sitemap.
       filter: (page) => !/\/(contact|review)\/error\//.test(page),
     }),
+    // Writes the search index for /search/ into the build output. It needs
+    // static HTML, so it does nothing useful in dev (server output).
+    ...(isDev ? [] : [pagefind()]),
   ],
   vite: {
     server: { https: getHttpsConfig() },

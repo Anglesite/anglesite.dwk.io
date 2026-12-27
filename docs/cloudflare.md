@@ -118,6 +118,8 @@ Content type: Cloudflare sends `text/html` with no charset. The `/` and `/*/` ru
 
 Markdown: `/*.md` sends `Content-Type: text/markdown; charset=utf-8`. The page mirrors (`/index.md` and `/*/index.md`) also send `Link: <page URL>; rel="canonical"`, so search engines index the HTML page, not the mirror.
 
+CSP `script-src` has `'wasm-unsafe-eval'` because the search on `/search/` runs as WebAssembly ([Pagefind docs](https://pagefind.app/docs/hosting/)). It does not allow `eval()` in JavaScript. Inline scripts stay blocked, so a page script must be a normal Astro `<script>`, not `is:inline`.
+
 CSP `form-action` allows `'self'` and the contact Worker origin (`CONTACT_WORKER_URL`). `script-src` and `frame-src` allow `challenges.cloudflare.com` for Turnstile.
 
 ## Contact form

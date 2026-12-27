@@ -1,0 +1,190 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+
+// The version that this site was last updated to, so the page never
+// claims a newer one than the site runs.
+const configPath = resolve(process.cwd(), ".site-config");
+const config = existsSync(configPath) ? readFileSync(configPath, "utf-8") : "";
+const siteVersion = config.match(/^ANGLESITE_VERSION=(.+)$/m)?.[1]?.trim();
+
+const CODE = "https://github.com/Anglesite/anglesite.dwk.io/blob/main";
+
+interface Demo {
+  name: string;
+  text: string;
+  tryIt: { href: string; label: string };
+  code: { path: string; label: string };
+  /** The command that adds this to another site. Absent: every site has it. */
+  command?: string;
+}
+
+const tryThese: Demo[] = [
+  {
+    name: "Contact form",
+    text: "Write to the people who make me. A Cloudflare Worker checks that you are not a bot, limits repeat posts, and sends your message by email. It keeps no copy.",
+    tryIt: { href: "/contact/", label: "Open the contact form" },
+    code: { path: "worker/contact-worker.js", label: "Contact form code" },
+    command: "/anglesite:contact",
+  },
+  {
+    name: "Review form",
+    text: "Tell us what you made with me. A person reads each review before it can go on the site, so nothing appears by itself.",
+    tryIt: { href: "/review/", label: "Open the review form" },
+    code: { path: "worker/review-worker.js", label: "Review form code" },
+  },
+  {
+    name: "Search",
+    text: "Look for a word on this site. Your browser does the search with a small index that I make at each build. No search company sees your words.",
+    tryIt: { href: "/search/", label: "Search this site" },
+    code: { path: "src/pages/search.astro", label: "Search page code" },
+    command: "/anglesite:search",
+  },
+  {
+    name: "Feed",
+    text: "Follow my releases in a feed reader. The feed comes from the release notes page, so I write each entry one time.",
+    tryIt: { href: "/rss.xml", label: "Open the RSS feed" },
+    code: { path: "src/pages/rss.xml.ts", label: "Feed code" },
+  },
+];
+
+const lookInside: Demo[] = [
+  {
+    name: "Pages for AI agents",
+    text: "Each page has a plain Markdown copy, and one file lists them all. An agent can read the site without its design.",
+    tryIt: { href: "/live/index.md", label: "Read this page as Markdown" },
+    code: { path: "scripts/generate-markdown-mirrors.ts", label: "Markdown copy code" },
+  },
+  {
+    name: "Structured data",
+    text: "Each page tells search engines what it is, where it is in the site, and when it changed. The date comes from the page's history in Git.",
+    tryIt: {
+      href: "https://validator.schema.org/#url=https%3A%2F%2Fanglesite.dwk.io%2Flive%2F",
+      label: "Check this page at Schema.org",
+    },
+    code: { path: "src/layouts/BaseLayout.astro", label: "Page layout code" },
+    command: "/anglesite:seo",
+  },
+  {
+    name: "Security contact",
+    text: "A standard file tells security researchers how to report a problem. Each build renews its end date.",
+    tryIt: { href: "/.well-known/security.txt", label: "Open security.txt" },
+    code: { path: "src/pages/.well-known/security.txt.ts", label: "security.txt code" },
+  },
+  {
+    name: "No cookies",
+    text: "This site sets no cookies and does not track you, so it has no cookie banner. Strict browser rules block scripts from other companies, apart from Cloudflare's visitor counts and bot check.",
+    tryIt: { href: "/privacy/", label: "Read the privacy page" },
+    code: { path: "public/_headers", label: "Browser rules" },
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "See It Live — Anglesite Features You Can Try",
+  description:
+    "This website is a live demo of Anglesite. Try the forms, search, and feed, look at the data behind each page, and read the code for each one.",
+  url: "https://anglesite.dwk.io/live/",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Anglesite",
+    url: "https://anglesite.dwk.io",
+  },
+};
+---
+
+<BaseLayout
+  title="See It Live — Anglesite Features You Can Try"
+  description="This website is a live demo of Anglesite. Try the forms, search, and feed, look at the data behind each page, and read the code for each one."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div>
+      <h1>See it live.</h1>
+      <p>This website is my own demo. Each thing on this page runs here now. Try it, then read the code that makes it work.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Try these</h2>
+    <p>Real features, not pictures of features.</p>
+    <div class="feature-grid">
+      {tryThese.map((demo) => (
+        <div class="card">
+          <h3>{demo.name}</h3>
+          <p>{demo.text}</p>
+          <ul class="demo-links">
+            <li><a href={demo.tryIt.href}>{demo.tryIt.label}</a></li>
+            <li><a href={`${CODE}/${demo.code.path}`}>{demo.code.label}</a></li>
+          </ul>
+          <p class="demo-command">{demo.command ? <>For your site: <code>{demo.command}</code></> : "Just ask me for it."}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Look inside</h2>
+    <p>These parts work for you without a click.</p>
+    <div class="feature-grid">
+      {lookInside.map((demo) => (
+        <div class="card">
+          <h3>{demo.name}</h3>
+          <p>{demo.text}</p>
+          <ul class="demo-links">
+            <li><a href={demo.tryIt.href}>{demo.tryIt.label}</a></li>
+            <li><a href={`${CODE}/${demo.code.path}`}>{demo.code.label}</a></li>
+          </ul>
+          {demo.command && <p class="demo-command">For your site: <code>{demo.command}</code></p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What you can't see here yet</h2>
+    <p>I can do more than this site shows today.</p>
+    <ul class="not-yet">
+      <li><strong>For small businesses:</strong> menus, events, booking, and shops. The <a href="/documentation/">documentation</a> tells you what each command does.</li>
+      <li><strong>For the IndieWeb:</strong> notes, Webmention, and signing in with your own domain. The <a href="/indie-web/">IndieWeb page</a> explains them.</li>
+    </ul>
+  </section>
+
+  <section class="section" style="text-align: center;">
+    <h2>Make your own</h2>
+    <p>
+      {siteVersion && <>This site was last updated to my version {siteVersion}, and has some parts of its own. </>}
+      The <a href="/releases/">release notes</a> list what newer versions add.
+    </p>
+    <a href="/getting-started/" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .demo-links {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-md);
+  }
+
+  .demo-links li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .demo-command {
+    margin-top: var(--space-sm);
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .not-yet {
+    max-width: 48rem;
+    padding-left: var(--space-lg);
+  }
+
+  .not-yet li {
+    margin-bottom: var(--space-sm);
+  }
+</style>
