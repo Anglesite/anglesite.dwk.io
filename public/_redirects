@@ -10,3 +10,7 @@
 # The newsletter signup was removed (no newsletter service). /subscribe/ is now a follow page.
 /subscribe/thanks /subscribe/ 301
 /subscribe/thanks/ /subscribe/ 301
+
+# There is no list page for the samples: "See it live" links to them.
+/examples /live/ 302
+/examples/ /live/ 302

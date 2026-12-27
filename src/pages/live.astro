@@ -49,6 +49,36 @@ const tryThese: Demo[] = [
   },
 ];
 
+// Pages of the sample restaurant (src/pages/examples/pizza/).
+const sampleShop: Demo[] = [
+  {
+    name: "Menu",
+    text: "Read the menu as a web page, with a label for each diet. The owner changes a dish in an editor, not in a PDF.",
+    tryIt: { href: "/examples/pizza/menu/", label: "Open the menu" },
+    code: { path: "src/pages/examples/pizza/menu/index.astro", label: "Menu code" },
+    command: "/anglesite:menu",
+  },
+  {
+    name: "Table menu",
+    text: "Guests scan a QR code on the table and get a menu for the phone. Tap a diet to see only the dishes that fit.",
+    tryIt: { href: "/examples/pizza/menu/table/", label: "Open the table menu" },
+    code: { path: "src/pages/examples/pizza/menu/table.astro", label: "Table menu code" },
+    command: "/anglesite:menu",
+  },
+  {
+    name: "Events",
+    text: "See what is on, with the next event first. Past events leave the page the next time I build the site.",
+    tryIt: { href: "/examples/pizza/events/", label: "Open the events" },
+    code: { path: "src/pages/examples/pizza/events.astro", label: "Events code" },
+  },
+  {
+    name: "Hours, address, and map",
+    text: "Find the place and the opening hours. The map comes from OpenStreetMap and loads only when you open it.",
+    tryIt: { href: "/examples/pizza/visit/", label: "Open the visit page" },
+    code: { path: "src/pages/examples/pizza/visit.astro", label: "Visit page code" },
+  },
+];
+
 const lookInside: Demo[] = [
   {
     name: "Pages for AI agents",
@@ -85,7 +115,7 @@ const jsonLd = {
   "@type": "WebPage",
   name: "See It Live — Anglesite Features You Can Try",
   description:
-    "This website is a live demo of Anglesite. Try the forms, search, and feed, look at the data behind each page, and read the code for each one.",
+    "This website is a live demo of Anglesite. Try the forms, the search, and a sample restaurant with a menu and events. Then read the code for each one.",
   url: "https://anglesite.dwk.io/live/",
   isPartOf: {
     "@type": "WebSite",
@@ -97,7 +127,7 @@ const jsonLd = {
 
 <BaseLayout
   title="See It Live — Anglesite Features You Can Try"
-  description="This website is a live demo of Anglesite. Try the forms, search, and feed, look at the data behind each page, and read the code for each one."
+  description="This website is a live demo of Anglesite. Try the forms, the search, and a sample restaurant with a menu and events. Then read the code for each one."
   jsonLd={jsonLd}
 >
   <section class="hero">
@@ -112,6 +142,24 @@ const jsonLd = {
     <p>Real features, not pictures of features.</p>
     <div class="feature-grid">
       {tryThese.map((demo) => (
+        <div class="card">
+          <h3>{demo.name}</h3>
+          <p>{demo.text}</p>
+          <ul class="demo-links">
+            <li><a href={demo.tryIt.href}>{demo.tryIt.label}</a></li>
+            <li><a href={`${CODE}/${demo.code.path}`}>{demo.code.label}</a></li>
+          </ul>
+          <p class="demo-command">{demo.command ? <>For your site: <code>{demo.command}</code></> : "Just ask me for it."}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>A sample restaurant</h2>
+    <p><a href="/examples/pizza/">Esempio Pizza</a> is not a real restaurant. I made it to show what a small business gets from me.</p>
+    <div class="feature-grid">
+      {sampleShop.map((demo) => (
         <div class="card">
           <h3>{demo.name}</h3>
           <p>{demo.text}</p>
@@ -147,7 +195,7 @@ const jsonLd = {
     <h2>What you can't see here yet</h2>
     <p>I can do more than this site shows today.</p>
     <ul class="not-yet">
-      <li><strong>For small businesses:</strong> menus, events, booking, and shops. The <a href="/documentation/">documentation</a> tells you what each command does.</li>
+      <li><strong>For small businesses:</strong> booking and shops. The <a href="/documentation/">documentation</a> tells you what each command does.</li>
       <li><strong>For the IndieWeb:</strong> notes, Webmention, and signing in with your own domain. The <a href="/indie-web/">IndieWeb page</a> explains them.</li>
     </ul>
   </section>

@@ -52,6 +52,14 @@ const compliance = parseBullets(
 );
 const contentIdeas = getFirstParagraph(guide.sections["Content ideas"] ?? "");
 const keyDates = parseBullets(guide.sections["Key dates"] ?? "");
+/** Finished samples of a website type: pages below src/pages/examples/. */
+const samples: Record<string, { href: string; text: string }> = {
+  restaurant: {
+    href: "/examples/pizza/",
+    text: "See a sample pizza restaurant, with a menu, events, and hours",
+  },
+};
+const sample = samples[type.slug];
 const hasDesign = design.mood || design.colors || design.typography;
 ---
 
@@ -63,6 +71,14 @@ const hasDesign = design.mood || design.colors || design.typography;
 
   <h1>{guide.title || type.name}</h1>
   {guide.intro && <div class="intro" set:html={mdBlocks(guide.intro)} />}
+
+  {
+    sample && (
+      <p>
+        <a href={sample.href} class="btn btn-secondary">{sample.text}</a>
+      </p>
+    )
+  }
 
   {
     pages.length > 0 && (

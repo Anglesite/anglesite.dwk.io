@@ -62,6 +62,7 @@ Geometric bracket + bar mark (`</ >` ligature) in indigo `#3552d4`. References t
 - **Getting Started** (`/getting-started`) — installation, prerequisites
 - **Documentation** (`/documentation`) — reference docs for all slash commands
 - **See it live** (`/live`) — the features that run on this site, with links to try them and to their code
+- **Sample restaurant** (`/examples/pizza`) — Esempio Pizza, an invented business that shows the menu, table menu, events, and visit pages; it has its own warm colors and serif headings
 - **Releases** (`/releases`) — user-friendly release notes from the CHANGELOG
 - **Website types** (`/website-types`) — 56 industry-specific site types
 - **GitHub** (external) — source code, issues, contributions

@@ -1,0 +1,29 @@
+---
+/** The pizza on the sample restaurant's home page. Decorative. */
+const slices = [0, 45, 90, 135];
+const rounds = [
+  [200, 92], [274, 128], [306, 204], [268, 280], [196, 306], [122, 270], [94, 196], [132, 124], [200, 176], [236, 222], [166, 230],
+];
+const leaves = [
+  [236, 98, 20], [310, 160, 80], [226, 262, 140], [152, 306, 10], [88, 238, 60], [166, 146, 110], [276, 236, 35],
+];
+---
+
+<svg class="pizza" viewBox="0 0 400 400" aria-hidden="true">
+  <circle cx="200" cy="200" r="186" fill="#c98a45" />
+  <circle cx="200" cy="200" r="172" fill="#dfa55c" />
+  <circle cx="200" cy="200" r="152" fill="#b23a24" />
+  <circle cx="200" cy="200" r="144" fill="#f3cf7a" />
+  {rounds.map(([x, y]) => (
+    <g>
+      <circle cx={x} cy={y} r="21" fill="#9c2f1f" />
+      <circle cx={x} cy={y} r="17" fill="#c04a33" />
+    </g>
+  ))}
+  {leaves.map(([x, y, turn]) => (
+    <path d="M-16 0Q0-13 16 0Q0 13-16 0Z" fill="#4d6b2c" transform={`translate(${x} ${y}) rotate(${turn})`} />
+  ))}
+  {slices.map((turn) => (
+    <line x1="12" y1="200" x2="388" y2="200" stroke="#fbf6ee" stroke-opacity=".75" stroke-width="3" transform={`rotate(${turn + 22.5} 200 200)`} />
+  ))}
+</svg>

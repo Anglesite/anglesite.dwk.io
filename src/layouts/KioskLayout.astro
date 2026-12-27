@@ -79,7 +79,9 @@ const hasFavicon = existsSync(resolve(process.cwd(), "public/favicon.svg"));
       <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
 
-    <style>
+    <!-- is:global: without it, Astro limits these rules to the layout's own
+         elements, and the page in the slot gets no styles. -->
+    <style is:global>
       @import "../styles/global.css";
       @import "../styles/kiosk.css";
     </style>

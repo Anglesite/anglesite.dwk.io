@@ -99,8 +99,9 @@ export default defineConfig({
     ...(isDev ? [keystatic(), anglesiteToolbar()] : []),
     sitemap({
       serialize: makeLastmodSerializer(),
-      // Form error pages are noindex: keep them out of the sitemap.
-      filter: (page) => !/\/(contact|review)\/error\//.test(page),
+      // Form error pages and sample businesses are noindex: keep them out
+      // of the sitemap.
+      filter: (page) => !/\/((contact|review)\/error|examples)\//.test(page),
     }),
     // Writes the search index for /search/ into the build output. It needs
     // static HTML, so it does nothing useful in dev (server output).

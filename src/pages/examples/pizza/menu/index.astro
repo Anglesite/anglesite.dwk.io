@@ -1,0 +1,67 @@
+---
+import SampleLayout from "../../../../layouts/SampleLayout.astro";
+import SampleNotes from "../../../../components/SampleNotes.astro";
+import { shop, getMenu, dietaryLabels } from "../../../../lib/sample-shop";
+import { generateRestaurantMenusJsonLd } from "../../../../../scripts/menu";
+
+const { menus, sections, items, menu, groups } = await getMenu();
+
+const markup = generateRestaurantMenusJsonLd(shop.name, menus, sections, items);
+---
+
+<SampleLayout
+  title="Menu"
+  description="The menu of a sample pizza restaurant: starters, pizzas, salads, desserts, and drinks, with a label for each diet."
+>
+  <div class="menu-header">
+    <h1>Menu</h1>
+    <p>{menu.data.description}</p>
+  </div>
+
+  <nav class="menu-nav" aria-label="Menu sections">
+    {groups.map(({ section }) => <a href={`#${section.id}`}>{section.data.name}</a>)}
+  </nav>
+
+  {groups.map((group) => (
+    <section class="menu-section" id={group.section.id}>
+      <h2 class="menu-section-heading">{group.section.data.name}</h2>
+      {group.section.data.description && (
+        <p class="menu-section-description">{group.section.data.description}</p>
+      )}
+      <div class="menu-items">
+        {group.items.map((item) => (
+          <article class="menu-item">
+            <h3 class="menu-item-name">{item.data.name}</h3>
+            {item.data.price && <span class="menu-item-price">{item.data.price}</span>}
+            {item.data.description && <p class="menu-item-description">{item.data.description}</p>}
+            {item.data.dietary.length > 0 && (
+              <div class="dietary-tags">
+                {item.data.dietary.map((tag) => (
+                  <span class="dietary-badge" data-diet={tag}>
+                    <img src={`/images/dietary/${tag}.svg`} alt="" class="dietary-icon" width="16" height="16" />
+                    {dietaryLabels[tag] ?? tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <p class="allergen-disclaimer">Tell us about your allergies before you order. We use wheat, milk, and nuts in one kitchen.</p>
+
+  <section class="card sample-table-menu">
+    <img src="/images/qr/sample-table-menu.svg" alt="QR code for the table menu" width="328" height="328" />
+    <div>
+      <h2>At the table</h2>
+      <p>Each table has this code. Scan it with your phone to open the <a href={`${shop.base}menu/table/`}>table menu</a>.</p>
+    </div>
+  </section>
+
+  <SampleNotes code="src/pages/examples/pizza/menu/index.astro" command="/anglesite:menu" markup={markup}>
+    <p>This menu is a web page, not a PDF. It fits a phone, a screen reader can read it, and it prints on paper. Give me a PDF or a photo of your menu, and I make the page from it.</p>
+    <p>Each dish is a small file that you change in an editor. This kitchen has a pumpkin pizza too, but its file says that it is not available now, so you don't see it.</p>
+  </SampleNotes>
+</SampleLayout>

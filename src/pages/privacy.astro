@@ -79,7 +79,8 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
   <ul>
     <li>No cookies are set by this site.</li>
     <li>No third-party JavaScript runs in your browser — no ad scripts, no
-    social-media trackers, no tag managers.</li>
+    social-media trackers, no tag managers. (The one map on this site is the
+    exception, and only if you open it. See below.)</li>
     <li>No newsletter mailing list. (If we add one later, it will be
     opt-in only.)</li>
     <li>No data is sold or shared with advertisers.</li>
@@ -92,6 +93,13 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
     Loading that image lets their server see your IP address and which page
     you were on. We include it because it verifies the site is hosted on
     renewable energy.
+  </p>
+  <p>
+    The <a href="/examples/pizza/visit/">visit page of our sample restaurant</a>
+    has a map from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>.
+    The map loads only when you open it. Then OpenStreetMap runs its own code
+    in the map's frame and its servers see your IP address, under the
+    <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation's privacy policy</a>.
   </p>
 
   <h2>Your rights</h2>

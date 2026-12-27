@@ -1,0 +1,68 @@
+---
+import SampleLayout from "../../../layouts/SampleLayout.astro";
+import SampleNotes from "../../../components/SampleNotes.astro";
+import { shop, getEvents, formatDate, isoDateTime } from "../../../lib/sample-shop";
+
+const { weekly, upcoming } = await getEvents();
+
+const markup = upcoming.map(({ data }) => ({
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: data.title,
+  description: data.description,
+  startDate: isoDateTime(data.date, data.time),
+  endDate: isoDateTime(data.date, data.endTime),
+  location: {
+    "@type": "Restaurant",
+    name: shop.name,
+    address: { "@type": "PostalAddress", streetAddress: shop.street, addressLocality: shop.town },
+  },
+}));
+---
+
+<SampleLayout
+  title="Events"
+  description="The events of a sample pizza restaurant: a dough class, a quiz night, and more. Past events leave the page by themselves."
+>
+  <h1>Events</h1>
+  <p class="sample-lead">Come for a slice, stay for the evening.</p>
+
+  {upcoming.length > 0 && (
+    <section class="sample-section">
+      <h2>Coming up</h2>
+      <ul class="sample-events">
+        {upcoming.map(({ data }) => (
+          <li>
+            <p class="sample-when">
+              <time datetime={isoDateTime(data.date, data.time)}>{formatDate(data.date)}</time>
+              <span>{data.time} to {data.endTime}</span>
+            </p>
+            <div>
+              <h3>{data.title}</h3>
+              <p>{data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="sample-section">
+    <h2>Each week</h2>
+    <ul class="sample-events">
+      {weekly.map(({ data }) => (
+        <li>
+          <p class="sample-when">{data.recurring}<span>{data.time} to {data.endTime}</span></p>
+          <div>
+            <h3>{data.title}</h3>
+            <p>{data.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <SampleNotes code="src/pages/examples/pizza/events.astro" markup={markup}>
+    <p>Each event is a small file with a title, a date, and a time. I put them in order. When I build the site again, the events in the past go away, and the next one moves to the home page.</p>
+  </SampleNotes>
+</SampleLayout>
