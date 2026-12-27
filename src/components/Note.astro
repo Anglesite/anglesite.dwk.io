@@ -1,0 +1,70 @@
+---
+/**
+ * One note, marked up as an `h-entry` so that other sites can read who wrote
+ * it, when, and what it answers. https://microformats.org/wiki/h-entry
+ */
+import { render } from "astro:content";
+import { noteDate, noteTitle, type Note } from "../lib/notes";
+
+interface Props {
+  note: Note;
+  /** `h1` on the note's own page, `h2` in the list. */
+  heading: "h1" | "h2";
+}
+
+const { note, heading: Heading } = Astro.props;
+const { data } = note;
+const { Content } = await render(note);
+const permalink = `/notes/${note.id}/`;
+
+const about = [
+  { url: data.inReplyTo, label: "In reply to", property: "u-in-reply-to" },
+  { url: data.repostOf, label: "Repost of", property: "u-repost-of" },
+  { url: data.likeOf, label: "Likes", property: "u-like-of" },
+  { url: data.bookmarkOf, label: "Bookmark of", property: "u-bookmark-of" },
+].filter((item) => item.url);
+---
+
+<article class="h-entry note">
+  {/* A date is not the note's name, so only a real title gets p-name. */}
+  <Heading class={data.title ? "p-name" : undefined}>
+    {Heading === "h1" ? noteTitle(note) : <a href={permalink}>{noteTitle(note)}</a>}
+  </Heading>
+
+  {about.map(({ url, label, property }) => (
+    <p>{label} <a href={url} class={property}>{url}</a></p>
+  ))}
+
+  {data.image && <img src={data.image} alt={data.imageAlt ?? ""} class="u-photo" />}
+
+  <div class="e-content"><Content /></div>
+
+  <p class="note-meta">
+    <a href="https://dwk.io" class="p-author h-card">David W. Keith</a> &middot;
+    <a href={permalink} class="u-url"><time class="dt-published" datetime={data.publishDate.toISOString().slice(0, 10)}>{noteDate(note)}</time></a>
+    {data.syndication.map((url) => (
+      <> &middot; <a href={url} class="u-syndication" rel="syndication">{new URL(url).hostname}</a></>
+    ))}
+  </p>
+</article>
+
+<style>
+  .note {
+    max-width: 42rem;
+  }
+
+  h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  .note-meta {
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>
