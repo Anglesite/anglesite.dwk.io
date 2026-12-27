@@ -8,11 +8,20 @@
  * No JSON-LD here: see the rules in SampleLayout.astro.
  */
 import KioskLayout from "../../../../layouts/KioskLayout.astro";
-import { shop, getMenu } from "../../../../lib/sample-shop";
+import "@fontsource-variable/plus-jakarta-sans";
+import { shop, getMenu, dietaryLabels } from "../../../../lib/sample-shop";
 
 const { groups } = await getMenu();
-const diets = [...new Set(groups.flatMap((g) => g.items.flatMap((i) => i.data.dietary)))].sort();
-const label = (tag: string) => tag.replace(/-/g, " ");
+const label = (tag: string) => dietaryLabels[tag] ?? tag;
+
+// The diets that a guest can filter by. "Spicy" and "Contains alcohol" are
+// labels to warn the guest, not diets.
+const diets = ["vegetarian", "vegan", "gluten-free", "dairy-free"].filter((diet) =>
+  groups.some((g) => g.items.some((i) => i.data.dietary.includes(diet))),
+);
+/** A vegan dish has no meat and no milk, so the other two filters find it too. */
+const fits = (tags: string[]) =>
+  tags.includes("vegan") ? [...new Set([...tags, "vegetarian", "dairy-free"])] : tags;
 ---
 
 <KioskLayout
@@ -48,14 +57,14 @@ const label = (tag: string) => tag.replace(/-/g, " ");
           <h2 class="kiosk-section__title">{section.data.name}</h2>
         </div>
         {items.map((item) => (
-          <article class="kiosk-item" data-diets={item.data.dietary.join(" ")}>
+          <article class="kiosk-item" data-diets={fits(item.data.dietary).join(" ")}>
             <div class="kiosk-item__info">
               <h3 class="kiosk-item__name">{item.data.name}</h3>
               {item.data.description && <p class="kiosk-item__description">{item.data.description}</p>}
               {item.data.dietary.length > 0 && (
-                <div class="kiosk-tags">
-                  {item.data.dietary.map((tag) => <span class="kiosk-tag">{label(tag)}</span>)}
-                </div>
+                <ul class="kiosk-tags">
+                  {item.data.dietary.map((tag) => <li class="kiosk-tag">{label(tag)}</li>)}
+                </ul>
               )}
             </div>
             {item.data.price && <span class="kiosk-item__price">{item.data.price}</span>}
@@ -187,14 +196,9 @@ const label = (tag: string) => tag.replace(/-/g, " ");
     color: var(--kiosk-fab-text);
   }
 
-  .kiosk-filter,
-  .kiosk-tag {
-    text-transform: none;
-  }
-
-  .kiosk-filter::first-letter,
-  .kiosk-tag::first-letter {
-    text-transform: uppercase;
+  .kiosk-tags {
+    list-style: none;
+    padding: 0;
   }
 
   .kiosk-status {

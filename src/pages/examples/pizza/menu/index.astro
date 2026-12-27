@@ -1,23 +1,10 @@
 ---
 import SampleLayout from "../../../../layouts/SampleLayout.astro";
 import SampleNotes from "../../../../components/SampleNotes.astro";
-import { shop, getMenu } from "../../../../lib/sample-shop";
+import { shop, getMenu, dietaryLabels } from "../../../../lib/sample-shop";
 import { generateRestaurantMenusJsonLd } from "../../../../../scripts/menu";
 
 const { menus, sections, items, menu, groups } = await getMenu();
-
-const dietaryLabels: Record<string, string> = {
-  vegetarian: "Vegetarian",
-  vegan: "Vegan",
-  "gluten-free": "Gluten-free",
-  "dairy-free": "Dairy-free",
-  "nut-free": "Nut-free",
-  halal: "Halal",
-  kosher: "Kosher",
-  spicy: "Spicy",
-  raw: "Raw",
-  "contains-alcohol": "Contains alcohol",
-};
 
 const markup = generateRestaurantMenusJsonLd(shop.name, menus, sections, items);
 ---

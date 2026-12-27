@@ -167,7 +167,17 @@ html.sample body {
   margin-top: var(--space-2xl);
 }
 
+@media (min-width: 64rem) {
+  .sample-favorites {
+    --menu-columns: 3;
+  }
+}
+
 /* Menu page */
+.menu-item {
+  align-content: start;
+}
+
 .menu-section {
   scroll-margin-top: 5rem;
 }

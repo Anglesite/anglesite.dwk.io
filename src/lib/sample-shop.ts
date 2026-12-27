@@ -54,6 +54,20 @@ export async function getMenu() {
   };
 }
 
+/** What the menu calls each dietary tag. */
+export const dietaryLabels: Record<string, string> = {
+  vegetarian: "Vegetarian",
+  vegan: "Vegan",
+  "gluten-free": "Gluten-free",
+  "dairy-free": "Dairy-free",
+  "nut-free": "Nut-free",
+  halal: "Halal",
+  kosher: "Kosher",
+  spicy: "Spicy",
+  raw: "Raw",
+  "contains-alcohol": "Contains alcohol",
+};
+
 /** Weekly events, and dated events from today on (at the time of the build). */
 export async function getEvents() {
   const today = new Date();
