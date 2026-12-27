@@ -39,6 +39,7 @@ See `docs/design-system.md` for the full type/spacing/radius/bento grid referenc
 
 - `/` — Marketing home page: hero opener / How I work (3-col bento steps) / What I can do (Build, Grow, Trust sub-bentos) / Who I'm for (audience) / inverted CTA
 - `/about` — Product philosophy, what makes it different, open source, who built it
+- `/live` — "See it live": the features that run on this site, each with a link to try it and a link to its code. Two arrays in `src/pages/live.astro` (`tryThese`, `lookInside`) drive the cards. List only what works on this site today. Move an item out of "What you can't see here yet" when the site shows it. Linked from the home page hero and the footer
 - `/getting-started` — Installation, prerequisites
 - `/documentation` — Reference docs for all 10 slash commands
 - `/releases` — User-friendly release notes, written by hand in `src/pages/releases.astro`. Each release is a `<section class="release" id="vX-Y-Z">` with an `<h2>Version X.Y.Z <span class="release-date">Month D, YYYY</span></h2>` and a summary `<p>`. `src/pages/rss.xml.ts` reads these sections into `/rss.xml` (one item per release, linked to its anchor); the build fails if a section does not match this format
@@ -46,6 +47,7 @@ See `docs/design-system.md` for the full type/spacing/radius/bento grid referenc
 - `/contact` — Contact form. It posts to the contact Worker (`worker/contact-worker.js`), which redirects to `/contact/thanks/` on success, or to `/contact/error/<reason>/` on failure (`invalid`, `verification`, `rate-limit`, `send`). The error pages come from `src/pages/contact/error/[reason].astro` and are `noindex`. See `docs/workflows/contact.md`.
 - `/review` — Review form. Posts to the review Worker (`worker/review-worker.js`); redirects to `/review/thanks/` or `/review/error/<reason>/` (noindex). Error pages share `src/components/FormErrorPage.astro` with the contact error pages. Each reason has a `description` (the meta description: 160 characters or fewer, and it names the form, so no two pages share one) and a longer `summary` that shows on the page. See `docs/workflows/testimonials.md`.
 - `/subscribe` — Follow page: site RSS (release notes and posts) and the plugin's GitHub releases Atom feed. No signup form (no newsletter service). `/subscribe/thanks/` redirects here.
+- `/search` — Search box from [`astro-pagefind`](https://github.com/shishkin/astro-pagefind). The integration in `astro.config.ts` writes the index to `/pagefind/` at build time, so search works in a build or a preview, not in `astro dev`. The Content Security Policy needs `'wasm-unsafe-eval'` for it (see `docs/cloudflare.md`)
 - `/website-types` — All 56 industry-specific site types with brief descriptions; each links to `/website-types/[slug]` subpages rendering the full SMB guide from `docs/smb/`
 - GitHub (external link) — Source code, issues, contributions
 

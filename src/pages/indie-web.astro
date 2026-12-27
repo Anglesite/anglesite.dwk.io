@@ -28,7 +28,7 @@ const jsonLd = {
 
 <BaseLayout
   title="The IndieWeb — POSSE and Microformats in Anglesite"
-  description="Own your content, own your identity. Learn how IndieWeb principles protect you from platform lock-in and how Anglesite implements them for every site it builds."
+  description="Own your content, own your identity. Learn how IndieWeb principles protect you from platform lock-in, and what Anglesite does for you on each one."
   jsonLd={jsonLd}
 >
   <section class="hero">
@@ -98,13 +98,13 @@ const jsonLd = {
       <div class="card">
         <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> IndieAuth</h3>
         <p>Sign in to other websites using your own domain — no password, no third-party account needed. Your website <em>is</em> your identity. It's like "Sign in with Google," except you're the identity provider.</p>
-        <p><strong>What I do:</strong> I set up the <code>rel="me"</code> links and authorization endpoints that make IndieAuth work. You can sign in to IndieWeb services using your domain.</p>
+        <p><strong>What I do:</strong> When you ask for it with <code>/anglesite:indieweb</code>, I put a sign-in service on your own domain. Then you can sign in to IndieWeb services with your address. It needs a custom domain and a GitHub repository for your site.</p>
         <p><a href="https://indieauth.net">Learn about IndieAuth</a></p>
       </div>
       <div class="card">
         <h3><svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg> Webmention</h3>
         <p>A way for websites to notify each other when they're mentioned — like @-mentions, but across the entire web. When someone links to your post, your site can know about it and display it as a comment, like, or repost.</p>
-        <p><strong>What I do:</strong> I include Webmention support so your site can receive notifications when other sites link to you. Cross-site conversations without a central platform.</p>
+        <p><strong>What I do:</strong> When you ask for it with <code>/anglesite:indieweb</code>, I put a Webmention inbox on your own domain. When another site links to one of your posts or notes, its reply shows below that post. Cross-site conversations without a central platform.</p>
         <p><a href="https://webmention.net">Learn about Webmention</a></p>
       </div>
       <div class="card">
@@ -131,7 +131,7 @@ const jsonLd = {
 
   <section class="section" style="text-align: center;">
     <h2>Ready to own your corner of the web?</h2>
-    <p>I set up all of these IndieWeb technologies automatically. You don't need to understand the plumbing — just tell me what you want, and I'll make your site a first-class citizen of the open web.</p>
+    <p>Microformats, <code>rel="me"</code> links, and RSS are on every site I build. IndieAuth and Webmention are ready when you want them: run <code>/anglesite:indieweb</code>, and I set them up on your own domain.</p>
     <a href="/getting-started/" class="btn btn-primary" style="margin-top: var(--space-md);">Get started</a>
     <p style="margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--font-size-sm);">Learn more about the IndieWeb movement at <a href="https://indieweb.org">indieweb.org</a>.</p>
   </section>

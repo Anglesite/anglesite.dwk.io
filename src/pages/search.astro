@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Search from "astro-pagefind/components/Search.astro";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -13,8 +14,14 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "this site";
   description={`Search ${siteName} for pages, blog posts, release notes, and more. Powered by Pagefind, indexed at build time, runs entirely in your browser.`}
 >
   <h1>Search</h1>
-  <div id="search" data-pagefind-ignore></div>
-
+  {/* no-worker: the site CSP has no worker-src, and Pagefind starts its web
+      worker from a blob: URL. Without the worker it searches in the page. */}
+  <div class="site-search" data-pagefind-ignore>
+    <Search
+      searchboxOptions={{ placeholder: "Search this site", "show-sub-results": true }}
+      configOptions={{ "no-worker": true }}
+    />
+  </div>
 
   <section>
     <h2>How search works</h2>
@@ -30,30 +37,26 @@ const siteName = config.match(/^SITE_NAME=(.+)$/m)?.[1]?.trim() ?? "this site";
   </noscript>
 
   <style>
-    /* Theme Pagefind's default UI to match site colors.
-       Variables are set on #search (not :root) so Astro's scoped styles
-       apply correctly — the widget inherits them via CSS cascade. */
-    #search {
+    /* Theme Pagefind's search box with the site's colors. The --pf-* names
+       come from @pagefind/component-ui; the box inherits them from here. */
+    .site-search {
       margin-block: var(--space-lg);
-      --pagefind-ui-scale: 1;
-      --pagefind-ui-primary: var(--color-primary);
-      --pagefind-ui-text: var(--color-text);
-      --pagefind-ui-background: var(--color-bg);
-      --pagefind-ui-border: var(--color-border);
-      --pagefind-ui-tag: var(--color-surface);
-      --pagefind-ui-border-width: 1px;
-      --pagefind-ui-border-radius: var(--radius-md);
-      --pagefind-ui-font: var(--font-body);
+      --pf-text: var(--color-text);
+      --pf-text-secondary: var(--color-muted);
+      --pf-text-muted: var(--color-muted);
+      --pf-background: var(--color-surface);
+      --pf-border: var(--color-border);
+      --pf-border-focus: var(--color-primary);
+      --pf-hover: var(--color-bg);
+      --pf-skeleton: var(--color-border);
+      --pf-skeleton-shine: var(--color-bg);
+      --pf-mark: var(--color-text);
+      --pf-outline-focus: var(--color-primary);
+      --pf-font: var(--font-body);
+      --pf-border-radius: var(--radius-sm);
+      --pf-input-height: 3rem;
+      --pf-searchbox-max-width: 40rem;
+      --pf-searchbox-dropdown-max-height: 28rem;
     }
   </style>
-
-  <script is:inline>
-    async function initSearch() {
-      try {
-        const pagefind = await import("/pagefind/pagefind-ui.js");
-        new pagefind.PagefindUI({ element: "#search", showSubResults: true });
-      } catch { /* pagefind not yet indexed — runs after first build */ }
-    }
-    initSearch();
-  </script>
 </BaseLayout>
