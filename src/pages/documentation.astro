@@ -470,9 +470,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section id="membership">
     <h3><code>/anglesite:membership</code></h3>
     <p><strong>I add a paywall or membership tier.</strong></p>
-    <p>Gate posts, pages, or whole sections behind a Polar or Memberful subscription. Free-tier members, paid tiers, and pay-what-you-want all work. Gated content is generated at build time — no client-side guessing about who's logged in.</p>
+    <p>Gate whole pages, or sections within a page. You can offer free access to people on your Buttondown or Mailchimp newsletter list, paid access with a Stripe subscription, or both. I check for membership on Cloudflare before the page is sent, so there's no client-side guessing about who's a member.</p>
     <h4>Prerequisites</h4>
-    <p>An account with a membership provider (Polar or Memberful).</p>
+    <p>A deployed site on a custom domain. Free access needs a newsletter set up with <a href="#newsletter"><code>/anglesite:newsletter</code></a>. Paid access needs a Stripe account.</p>
   </section>
 
   <section id="menu">
