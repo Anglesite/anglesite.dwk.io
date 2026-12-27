@@ -5,7 +5,8 @@
  * copy as its canonical URL and stays out of this site's sitemap. A page that is not listed here
  * is this site's own, and keeps its own address.
  *
- * When you add a page to both sites, add its path here.
+ * When you add a page to both sites, add its path here. Both sites have a page at /live/, but each
+ * one shows its own features, so it is not in this list.
  */
 export const MAIN_SITE = "https://anglesite.dwk.io";
 
@@ -27,6 +28,7 @@ const SHARED_PAGES = new Set([
   "/import/",
   "/indie-web/",
   "/location/",
+  "/mac-app/",
   "/newsletter/",
   "/privacy/",
   "/releases/",
