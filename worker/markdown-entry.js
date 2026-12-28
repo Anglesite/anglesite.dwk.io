@@ -8,7 +8,8 @@
  * request goes to site-entry.js as before.
  *
  * wrangler.jsonc `assets.run_worker_first` limits this Worker to page URLs
- * ("/" and "/*\/") and "/webmention". Files (/_astro/*, images, .md, .xml) skip the Worker.
+ * ("/" and "/*\/"), "/webmention" and "/webmention/photo/*". Files (/_astro/*, images, .md, .xml)
+ * skip the Worker.
  *
  * Kept separate from site-entry.js so `/anglesite:update` can replace that
  * template file without losing this.
