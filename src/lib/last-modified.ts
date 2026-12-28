@@ -14,6 +14,7 @@
  */
 
 import { execSync } from "node:child_process";
+import { existsSync, readdirSync } from "node:fs";
 
 let cache: Map<string, string> | null = null;
 
@@ -58,6 +59,10 @@ export function sourceFiles(pathname: string): string[] {
   // Dynamic route: /website-types/<slug>/ renders docs/smb/<slug>.md
   const wt = trimmed.match(/^website-types\/([^/]+)$/);
   if (wt) out.push("src/pages/website-types/[slug].astro", `docs/smb/${wt[1]}.md`);
+  // The list at /notes/ shows every note.
+  if (trimmed === "notes" && existsSync("src/content/notes")) {
+    out.push(...readdirSync("src/content/notes").map((file) => `src/content/notes/${file}`));
+  }
   out.push(...(EXTRA_SOURCES[trimmed] ?? []));
   return out;
 }

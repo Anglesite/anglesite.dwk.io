@@ -1,0 +1,73 @@
+---
+/**
+ * `/notes/` (all notes) and `/notes/<note>/` (one note). One route makes both,
+ * so a site without notes has no empty list page.
+ */
+import type { GetStaticPaths } from "astro";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NoteEntry from "../../components/Note.astro";
+import { noteSummary, noteTitle, publishedNotes, type Note } from "../../lib/notes";
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+  const notes = await publishedNotes();
+  if (notes.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { notes } },
+    ...notes.map((note) => ({ params: { slug: note.id }, props: { notes: [note] } })),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = { notes: Note[] };
+
+const { notes } = Astro.props;
+const single = Astro.params.slug !== undefined;
+
+const configPath = resolve(process.cwd(), ".site-config");
+const config = existsSync(configPath) ? readFileSync(configPath, "utf-8") : "";
+const webmentionEnabled = /^INDIEWEB_WEBMENTION=true$/m.test(config);
+
+const page = single
+  ? { title: `${noteTitle(notes[0])} — Anglesite Notes`, description: noteSummary(notes[0]) }
+  : {
+      title: "Notes — Short Posts About Anglesite",
+      description: `Short posts from the person who makes Anglesite. Follow them in a feed reader${webmentionEnabled ? ", or reply from your own website" : ""}.`,
+    };
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  {single ? (
+    <>
+      <NoteEntry note={notes[0]} heading="h1" />
+      {webmentionEnabled && (
+        <p class="reply">
+          <strong>Reply from your own website:</strong> publish a post that links to this page, then send a <a href="/glossary/#webmention">Webmention</a>. Your reply shows here after a person approves it.
+        </p>
+      )}
+      {/* worker/site-entry.js puts the approved replies here. */}
+      <div id="webmentions"></div>
+      <p><a href="/notes/">All notes</a></p>
+    </>
+  ) : (
+    <div class="h-feed">
+      <h1 class="p-name">Notes</h1>
+      <p>Short posts from the person who makes me. <a href="/subscribe/">Follow them in a feed reader</a>.</p>
+      {notes.map((note) => <NoteEntry note={note} heading="h2" />)}
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .reply,
+  #webmentions {
+    max-width: 42rem;
+    margin-top: var(--space-lg);
+  }
+
+  .h-feed :global(.note) {
+    margin-top: var(--space-xl);
+  }
+</style>

@@ -47,9 +47,9 @@ function safeGlob(opts: { base: string }) {
   }
   return {
     name: "empty-content-loader",
-    load: async () => {
-      // Intentionally empty: the directory has no entries yet.
-    },
+    // Forget entries from an earlier build: after the last file is deleted,
+    // Astro's cache would still point at it and the build would fail.
+    load: async ({ store }: { store: { clear: () => void } }) => store.clear(),
   };
 }
 
@@ -68,6 +68,23 @@ const posts = defineCollection({
     syndication: z.array(z.string().url()).default([]),
     tier: z.enum(["public", "premium"]).default("public"),
     publicPreview: z.number().int().min(0).default(2),
+  }),
+});
+
+/** Short posts, often without a title. Pages: `src/pages/notes/`. */
+const notes = defineCollection({
+  loader: safeGlob({ base: "./src/content/notes" }),
+  schema: z.object({
+    publishDate: z.string().transform((str) => new Date(str)),
+    title: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    inReplyTo: z.string().url().optional(),
+    bookmarkOf: z.string().url().optional(),
+    likeOf: z.string().url().optional(),
+    repostOf: z.string().url().optional(),
+    syndication: z.array(z.string().url()).default([]),
+    draft: z.boolean().default(false),
   }),
 });
 
@@ -224,6 +241,7 @@ const experiments = defineCollection({
 
 export const collections = {
   posts,
+  notes,
   services,
   team,
   testimonials,

@@ -1,7 +1,7 @@
 /**
  * RSS feed endpoint — generates `/rss.xml` at build time.
  *
- * Includes all published (non-draft) blog posts and every release from the
+ * Includes all published (non-draft) blog posts and notes, and every release from the
  * release notes page, sorted newest-first. Discovered via
  * `<link rel="alternate">` in the base layout `<head>`.
  *
@@ -18,6 +18,7 @@
 
 import rss, { type RSSFeedItem } from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { noteSummary, publishedNotes } from "../lib/notes";
 import type { APIContext } from "astro";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -67,7 +68,7 @@ function releaseItems(site: URL): RSSFeedItem[] {
  * Astro API route handler that returns the RSS XML document.
  *
  * @param context - Astro API context (provides `site` from `astro.config.ts`)
- * @returns RSS XML response with posts and releases
+ * @returns RSS XML response with posts, notes, and releases
  */
 export async function GET(context: APIContext) {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
@@ -79,7 +80,15 @@ export async function GET(context: APIContext) {
     link: `/blog/${post.id}/`,
   }));
 
-  const items = [...postItems, ...releaseItems(context.site!)].sort(
+  // Most notes have no title. RSS permits an item with a description only.
+  const noteItems: RSSFeedItem[] = (await publishedNotes()).map((note) => ({
+    ...(note.data.title && { title: note.data.title }),
+    description: noteSummary(note, 500),
+    pubDate: note.data.publishDate,
+    link: `/notes/${note.id}/`,
+  }));
+
+  const items = [...postItems, ...noteItems, ...releaseItems(context.site!)].sort(
     (a, b) => (b.pubDate?.getTime() ?? 0) - (a.pubDate?.getTime() ?? 0),
   );
 

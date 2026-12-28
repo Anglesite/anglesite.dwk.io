@@ -21,7 +21,8 @@
     "not_found_handling": "404-page",
     // Run the Worker only for page URLs. Files (/_astro/*, images, .md)
     // skip it and stay free. Each Worker run counts toward the Workers
-    // request limit (100,000 a day on the free plan).
-    "run_worker_first": ["/", "/*/"]
+    // request limit (100,000 a day on the free plan). "/webmention" receives
+    // replies from other sites; it does nothing until WEBMENTION_INBOX is set.
+    "run_worker_first": ["/", "/*/", "/webmention"]
   }
 }

@@ -1,6 +1,6 @@
 /**
  * Cloudflare Worker entry: Markdown content negotiation, then the template's
- * site-entry.js (membership, A/B tests, consent), unchanged.
+ * site-entry.js (membership, A/B tests, consent, IndieWeb), unchanged.
  *
  * When a request for a page asks for Markdown (`Accept: text/markdown`),
  * this returns the page's Markdown mirror (/path/index.md, written by
@@ -8,7 +8,7 @@
  * request goes to site-entry.js as before.
  *
  * wrangler.jsonc `assets.run_worker_first` limits this Worker to page URLs
- * ("/" and "/*\/"). Files (/_astro/*, images, .md, .xml) skip the Worker.
+ * ("/" and "/*\/") and "/webmention". Files (/_astro/*, images, .md, .xml) skip the Worker.
  *
  * Kept separate from site-entry.js so `/anglesite:update` can replace that
  * template file without losing this.
@@ -43,6 +43,10 @@ export default {
     out.headers.append("Vary", "Accept");
     return out;
   },
+
+  // Checks the webmentions that POST /webmention put in the queue. Cloudflare
+  // calls this only when wrangler.jsonc has a queue consumer.
+  queue: site.queue,
 };
 
 /**
