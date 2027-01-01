@@ -48,6 +48,13 @@ const tryThese: Demo[] = [
     code: { path: "src/components/Note.astro", label: "Note code" },
   },
   {
+    name: "Replies from your website",
+    text: "Write a post on your own website that links to one of the notes, then send a Webmention. Your reply shows below the note after a person approves it.",
+    tryIt: { href: "/notes/hello/", label: "Reply to the first note" },
+    code: { path: "worker/webmention-inbox.js", label: "Reply code" },
+    command: "/anglesite:indieweb",
+  },
+  {
     name: "Feed",
     text: "Follow my releases and the notes in a feed reader. The feed comes from the same pages that you read here, so each entry is written one time.",
     tryIt: { href: "/rss.xml", label: "Open the RSS feed" },
@@ -202,7 +209,7 @@ const jsonLd = {
     <p>I can do more than this site shows today.</p>
     <ul class="not-yet">
       <li><strong>For small businesses:</strong> booking and shops. The <a href="/documentation/">documentation</a> tells you what each command does.</li>
-      <li><strong>For the IndieWeb:</strong> replies from other websites (Webmention), and signing in with your own domain. The <a href="/indie-web/">IndieWeb page</a> explains them.</li>
+      <li><strong>For the IndieWeb:</strong> signing in with your own domain, and posting from other apps. The <a href="/indie-web/">IndieWeb page</a> explains more.</li>
     </ul>
   </section>
 

@@ -23,9 +23,10 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
   <p>
     {siteName} is a static website. It sets no cookies, runs no third-party
     JavaScript, and tracks no one across the web. The only personal data we
-    receive is what you send us through the contact form or the review form —
-    such as your name, your email address, and your message or review. We use
-    it only to reply, or to show a review you chose to send.
+    receive is what you send us through the contact form, the review form, or
+    a reply from your own website — such as your name, your email address, and
+    your message, review, or reply. We use it only to answer you, or to show a
+    review or a reply that you chose to send.
   </p>
 
   <h2>What this site collects</h2>
@@ -55,6 +56,23 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
     testimonial, with the name you gave. The review form uses the same
     Cloudflare code and Turnstile spam check as the contact form. To change or
     remove a review, use the <a href="/contact/">contact form</a>.
+  </p>
+
+  <h3>Replies from your own website</h3>
+  <p>
+    You can reply to our <a href="/notes/">notes</a> with a post on your own
+    website, and tell this site about it with a
+    <a href="/glossary/#webmention">Webmention</a>. This site then reads your
+    post and keeps a copy of what the post says in public: its address, its
+    type and date, its text (1,000 characters at most), and the name, website,
+    and photo of its author. The copy is in a Cloudflare database. We do not
+    ask for your email address.
+  </p>
+  <p>
+    A person reads each reply before it shows below the note. A reply that we
+    do not approve is not public. We keep a reply until you or we remove it. To
+    remove yours, delete your post, or its link to our note, and send the
+    Webmention again. You can also use the <a href="/contact/">contact form</a>.
   </p>
 
   <h3>Server logs</h3>
@@ -104,8 +122,8 @@ const contactEmail = config.match(/^PII_EMAIL_ALLOW=(.+)$/m)?.[1]?.trim().split(
 
   <h2>Your rights</h2>
   <p>
-    Because we only receive data when you choose to send it through the
-    contact form, asserting your rights is simple: contact us and we'll
+    Because we only receive data when you choose to send it through a form or
+    a reply, asserting your rights is simple: contact us and we'll
     tell you what we have, correct it, or delete it. We will respond within
     30 days.
   </p>
