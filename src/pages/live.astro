@@ -42,8 +42,14 @@ const tryThese: Demo[] = [
     command: "/anglesite:search",
   },
   {
+    name: "Notes",
+    text: "Read short posts from the person who makes me. Each one has labels in its code that tell other websites who wrote it, and when.",
+    tryIt: { href: "/notes/", label: "Read the notes" },
+    code: { path: "src/components/Note.astro", label: "Note code" },
+  },
+  {
     name: "Feed",
-    text: "Follow my releases in a feed reader. The feed comes from the release notes page, so I write each entry one time.",
+    text: "Follow my releases and the notes in a feed reader. The feed comes from the same pages that you read here, so each entry is written one time.",
     tryIt: { href: "/rss.xml", label: "Open the RSS feed" },
     code: { path: "src/pages/rss.xml.ts", label: "Feed code" },
   },
@@ -196,7 +202,7 @@ const jsonLd = {
     <p>I can do more than this site shows today.</p>
     <ul class="not-yet">
       <li><strong>For small businesses:</strong> booking and shops. The <a href="/documentation/">documentation</a> tells you what each command does.</li>
-      <li><strong>For the IndieWeb:</strong> notes, Webmention, and signing in with your own domain. The <a href="/indie-web/">IndieWeb page</a> explains them.</li>
+      <li><strong>For the IndieWeb:</strong> replies from other websites (Webmention), and signing in with your own domain. The <a href="/indie-web/">IndieWeb page</a> explains them.</li>
     </ul>
   </section>
 

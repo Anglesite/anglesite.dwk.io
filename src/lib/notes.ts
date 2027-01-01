@@ -8,10 +8,16 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Note = CollectionEntry<"notes">;
 
-/** Notes for the live site, newest first. Drafts show only in `astro dev`. */
+/**
+ * Notes for the live site, newest first. Drafts show only in `astro dev`.
+ * The editor stores no time, so notes of one day sort by file name, Z to A.
+ */
 export async function publishedNotes(): Promise<Note[]> {
   const notes = await getCollection("notes", ({ data }) => !import.meta.env.PROD || !data.draft);
-  return notes.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+  return notes.sort(
+    (a, b) =>
+      b.data.publishDate.getTime() - a.data.publishDate.getTime() || b.id.localeCompare(a.id),
+  );
 }
 
 /** "December 27, 2026". The editor stores a date without a time, so UTC. */
