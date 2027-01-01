@@ -53,12 +53,18 @@ function safeGlob(opts: { base: string }) {
   };
 }
 
+/**
+ * A date. Keystatic saves `publishDate: 2026-12-31` without quotes, which YAML
+ * reads as a `Date`. A date with quotes is a string.
+ */
+const dateField = () => z.union([z.string(), z.date()]).pipe(z.coerce.date());
+
 const posts = defineCollection({
   loader: safeGlob({ base: "./src/content/posts" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    publishDate: z.string().transform((str) => new Date(str)),
+    publishDate: dateField(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -75,7 +81,7 @@ const posts = defineCollection({
 const notes = defineCollection({
   loader: safeGlob({ base: "./src/content/notes" }),
   schema: z.object({
-    publishDate: z.string().transform((str) => new Date(str)),
+    publishDate: dateField(),
     title: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
@@ -118,7 +124,7 @@ const testimonials = defineCollection({
     author: z.string(),
     quote: z.string(),
     attribution: z.string().optional(),
-    date: z.string().transform((str) => new Date(str)).optional(),
+    date: dateField().optional(),
     rating: z.number().min(1).max(5).optional(),
   }),
 });
@@ -138,7 +144,7 @@ const events = defineCollection({
   loader: safeGlob({ base: "./src/content/events" }),
   schema: z.object({
     title: z.string(),
-    date: z.string().transform((str) => new Date(str)),
+    date: dateField(),
     time: z.string().optional(),
     endTime: z.string().optional(),
     location: z.string().optional(),
@@ -231,7 +237,7 @@ const experiments = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    date: z.string().transform((str) => new Date(str)),
+    date: dateField(),
     tags: z.array(z.string()).default([]),
     library: z.string().optional(),
     thumbnail: z.string().optional(),
