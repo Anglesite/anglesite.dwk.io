@@ -9,6 +9,28 @@
   // The adapter leaves main, assets.binding and assets.run_worker_first out
   // of dist/client/wrangler.json; scripts/add-worker-entry.ts adds them back.
   "main": "worker/markdown-entry.js",
+  // The address that replies must name. Without it, /webmention refuses all of them.
+  "vars": {
+    "SITE_URL": "https://anglesite.dwk.io"
+  },
+  // Replies from other sites (docs/cloudflare.md, "Webmention"). /webmention
+  // puts each one in the queue. The Worker then reads the sender's page and
+  // keeps the reply in the database, hidden until the owner approves it.
+  "d1_databases": [
+    {
+      "binding": "WEBMENTION_INBOX",
+      "database_name": "anglesite-webmention",
+      "database_id": "49916c81-2d05-4966-9857-16091ff9a762"
+    }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "WEBMENTION_QUEUE", "queue": "anglesite-webmention" }
+    ],
+    "consumers": [
+      { "queue": "anglesite-webmention", "max_batch_size": 10, "max_retries": 3 }
+    ]
+  },
   "compatibility_flags": [
     "global_fetch_strictly_public",
     "nodejs_compat"
@@ -23,7 +45,7 @@
     // skip it and stay free. Each Worker run counts toward the Workers
     // request limit (100,000 a day on the free plan). "/webmention" receives
     // replies from other sites, and "/webmention/photo/*" serves the photos of
-    // their authors. Both do nothing until WEBMENTION_INBOX is set.
+    // their authors.
     "run_worker_first": ["/", "/*/", "/webmention", "/webmention/photo/*"]
   }
 }
